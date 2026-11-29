@@ -1,10 +1,10 @@
-# <img src="docs/assets/repository-cover.png" alt="机房采购核验助手" width="100%">
+# <img src="https://github.com/yuantt812/lab-procurement/releases/download/v1.0.0/repository-cover.png" alt="机房采购核验助手" width="100%">
 
 一套给高校设备科用的采购工作台。仓管按调拨单验收设备，采购岗跟进拒收，项目负责人根据同一版库存、报价和施工排期，核对每间机房还能装多少个工位、要花多少钱。
 
 **[课程报告 PDF](https://github.com/yuantt812/lab-procurement/releases/download/v1.0.0/course-report.pdf)**　·　[完整提交包](https://github.com/yuantt812/lab-procurement/releases/download/v1.0.0/course-submission.zip)　·　[运行与复现](docs/运行与复现.md)
 
-[![到货清单和所选调拨单。四笔待签收，三笔到期未登记，一笔今日应到。点击查看完整界面。](docs/assets/receiving-register.png)](evidence/followup/01-到货跟单.png)
+[![到货清单和所选调拨单。四笔待签收，三笔到期未登记，一笔今日应到。点击查看完整界面。](https://github.com/yuantt812/lab-procurement/releases/download/v1.0.0/receiving-register.png)](evidence/followup/01-到货跟单.png)
 
 ## 两台显示器拒收之后
 
