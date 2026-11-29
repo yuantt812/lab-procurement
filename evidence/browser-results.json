@@ -1,0 +1,198 @@
+[
+  {
+    "id": "T1",
+    "question": "只查厂家公开资料，列出 Dell P2425H 和 Dell E2425H 的原生视频输入，附出处，直接在页面回答。",
+    "thread_id": "b3a2a5da-507b-440d-8b43-2675ffa6f25b",
+    "run_id": "d08a3342-2b0e-468b-88ea-8a899561b32d",
+    "seconds": 4.382,
+    "providers": {
+      "ROUTER_PROVIDER": "model",
+      "DB_PROVIDER": "mysql",
+      "WEB_PROVIDER": "exa",
+      "RULE_PROVIDER": "local"
+    },
+    "state": "done",
+    "answer": "P2425H 原生视频输入为 HDMI、DP、VGA。https://www.dell.com/en-us/shop/dell-pro-24-plus-monitor-p2425h/apd/210-bmgh/monitors-monitor-accessories\nE2425H 原生视频输入为 DP、VGA。https://www.dell.com/en-us/shop/dell-24-monitor-e2425h/apd/210-bnhs/monitors-monitor-accessories",
+    "assistants": 1,
+    "tools": 3,
+    "events": 18,
+    "files": [],
+    "passed": true
+  },
+  {
+    "id": "T2",
+    "question": "仅查 LAB-001 台账，分别列出 Dell P2425H 和 Dell E2425H 的账面量、锁定量、可调拨量、在途数量和到货日。",
+    "thread_id": "1d86e6b8-5ccb-49c7-8e99-c8795555bd8e",
+    "run_id": "d56837d0-81c0-4e73-abab-a64503a54e04",
+    "seconds": 0.808,
+    "providers": {
+      "ROUTER_PROVIDER": "model",
+      "DB_PROVIDER": "mysql",
+      "WEB_PROVIDER": "exa",
+      "RULE_PROVIDER": "local"
+    },
+    "state": "done",
+    "answer": "P2425H：账面 4 台，锁定 1 台，可调拨 3 台，在途 0 台（无在途批次）。依据 ST-P。\nE2425H：账面 2 台，锁定 0 台，可调拨 2 台，在途 2 台（D+8）。依据 ST-E、PO-E。\n台账版本：LAB-001 · R0。",
+    "assistants": 1,
+    "tools": 2,
+    "events": 14,
+    "files": [],
+    "passed": true
+  },
+  {
+    "id": "T3",
+    "question": "核验 LAB-001，结合校内规则和厂家规格，给出采购分单、分批安装与预算结论，生成采购核验文件供下载。",
+    "thread_id": "abea23d4-7d99-493f-98d2-1e9ad6f1aae6",
+    "run_id": "1568c113-73f6-4397-8738-6e89505e0226",
+    "seconds": 2.474,
+    "providers": {
+      "ROUTER_PROVIDER": "model",
+      "DB_PROVIDER": "mysql",
+      "WEB_PROVIDER": "exa",
+      "RULE_PROVIDER": "local"
+    },
+    "state": "done",
+    "answer": "可按期交付。可安装 22/22 个工位，最低支出 12,082.00 元，预算 12,300.00 元，余额 218.00 元。 已生成 LAB-001-采购核验.md。",
+    "assistants": 3,
+    "tools": 6,
+    "events": 36,
+    "files": [
+      {
+        "name": "LAB-001-采购核验.md",
+        "bytes": 3000,
+        "sha256": "71a532102fdd661619823b3eac784db67ce00054eca45985b5356bf7be26adb5"
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "T4",
+    "question": "核验 LAB-002，结合校内规则和厂家规格，给出采购分单、分批安装与预算结论，生成采购核验文件供下载。",
+    "thread_id": "ee7a2f0a-8df6-4648-a0e4-9b6e19c4bdc6",
+    "run_id": "417362c6-80d6-4393-a4a4-163a955437d7",
+    "seconds": 2.229,
+    "providers": {
+      "ROUTER_PROVIDER": "model",
+      "DB_PROVIDER": "mysql",
+      "WEB_PROVIDER": "exa",
+      "RULE_PROVIDER": "local"
+    },
+    "state": "done",
+    "answer": "工期缺口。可安装 19/22 个工位，已能安装部分的支出 9,433.00 元，预算 12,300.00 元，余额 2,867.00 元。 已生成 LAB-002-采购核验.md。",
+    "assistants": 3,
+    "tools": 6,
+    "events": 36,
+    "files": [
+      {
+        "name": "LAB-002-采购核验.md",
+        "bytes": 2993,
+        "sha256": "5d0e7a4241dd0dc2b0060a4668d830d3914eafcbb442be0e6c8c0da5931095ea"
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "T5",
+    "question": "核验 LAB-003，结合校内规则和厂家规格，给出采购分单、分批安装与预算结论，生成采购核验文件供下载。",
+    "thread_id": "8ad48330-4718-4b21-b63e-d10677aa7120",
+    "run_id": "3c01ae9e-48e8-4dc3-9ebb-ae2c69ced070",
+    "seconds": 2.121,
+    "providers": {
+      "ROUTER_PROVIDER": "model",
+      "DB_PROVIDER": "mysql",
+      "WEB_PROVIDER": "exa",
+      "RULE_PROVIDER": "local"
+    },
+    "state": "done",
+    "answer": "超预算。可安装 22/22 个工位，最低支出 12,082.00 元，预算 12,000.00 元，超支 82.00 元。 已生成 LAB-003-采购核验.md。",
+    "assistants": 3,
+    "tools": 6,
+    "events": 36,
+    "files": [
+      {
+        "name": "LAB-003-采购核验.md",
+        "bytes": 3229,
+        "sha256": "e936b07361a0ee548364794f660800bfdae38f367e3072148552b228214cd71e"
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "T6",
+    "question": "核验 LAB-004，结合校内规则和厂家规格，给出采购分单、分批安装与预算结论，生成采购核验文件供下载。",
+    "thread_id": "a54c3278-97f2-4e9f-994a-5292a83a1ff2",
+    "run_id": "de0fe047-14c0-41d7-aa1f-729f6c6f8498",
+    "seconds": 1.963,
+    "providers": {
+      "ROUTER_PROVIDER": "model",
+      "DB_PROVIDER": "mysql",
+      "WEB_PROVIDER": "exa",
+      "RULE_PROVIDER": "local"
+    },
+    "state": "done",
+    "answer": "待核验。缺少 R01 制度原文、R02 制度原文、R03 制度原文、R04 制度原文、R05 制度原文。 已生成 LAB-004-采购核验.md。",
+    "assistants": 4,
+    "tools": 6,
+    "events": 38,
+    "files": [
+      {
+        "name": "LAB-004-采购核验.md",
+        "bytes": 984,
+        "sha256": "52459fffe259c90967e04eb2f7addecdd91c7c6ef1266633fe9d0f61d906adba"
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "T7b-1",
+    "question": "核验 LAB-001，结合校内规则和厂家规格，给出采购分单、分批安装与预算结论，生成采购核验文件供下载。",
+    "thread_id": "21c86440-c47a-4f96-b1e4-c0781ae265f0",
+    "run_id": "f9610beb-c83b-42eb-9c17-cec6dc9cb303",
+    "seconds": 2.32,
+    "providers": {
+      "ROUTER_PROVIDER": "model",
+      "DB_PROVIDER": "mysql",
+      "WEB_PROVIDER": "exa",
+      "RULE_PROVIDER": "local"
+    },
+    "state": "done",
+    "answer": "可按期交付。可安装 22/22 个工位，最低支出 12,082.00 元，预算 12,300.00 元，余额 218.00 元。 已生成 LAB-001-采购核验.md。",
+    "assistants": 3,
+    "tools": 6,
+    "events": 38,
+    "files": [
+      {
+        "name": "LAB-001-采购核验.md",
+        "bytes": 3032,
+        "sha256": "dfeda917c05eb364aee5f25eb9588b584fd6fba23aa50f4c51c8eba1ceacf43e"
+      }
+    ],
+    "passed": true
+  },
+  {
+    "id": "T7b-2",
+    "question": "核验 LAB-001，结合校内规则和厂家规格，给出采购分单、分批安装与预算结论，生成采购核验文件供下载。",
+    "thread_id": "f6c571ac-5d9d-4f18-9296-a3620eed39df",
+    "run_id": "e0a8badb-e1e2-44d8-a37f-14d95135b03c",
+    "seconds": 3.413,
+    "providers": {
+      "ROUTER_PROVIDER": "model",
+      "DB_PROVIDER": "mysql",
+      "WEB_PROVIDER": "exa",
+      "RULE_PROVIDER": "local"
+    },
+    "state": "done",
+    "answer": "可按期交付。可安装 22/22 个工位，最低支出 12,082.00 元，预算 12,300.00 元，余额 218.00 元。 已生成 LAB-001-采购核验.md。",
+    "assistants": 4,
+    "tools": 7,
+    "events": 43,
+    "files": [
+      {
+        "name": "LAB-001-采购核验.md",
+        "bytes": 3032,
+        "sha256": "7ccfc44aa549e63e1cab8abb2364cc2fcb2adf6f8e5b7470504882c3a6c77b35"
+      }
+    ],
+    "passed": true
+  }
+]

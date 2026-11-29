@@ -1,0 +1,20 @@
+{
+  "id": "T1",
+  "question": "只查厂家公开资料，列出 Dell P2425H 和 Dell E2425H 的原生视频输入，附出处，直接在页面回答。",
+  "thread_id": "b3a2a5da-507b-440d-8b43-2675ffa6f25b",
+  "run_id": "d08a3342-2b0e-468b-88ea-8a899561b32d",
+  "seconds": 4.382,
+  "providers": {
+    "ROUTER_PROVIDER": "model",
+    "DB_PROVIDER": "mysql",
+    "WEB_PROVIDER": "exa",
+    "RULE_PROVIDER": "local"
+  },
+  "state": "done",
+  "answer": "P2425H 原生视频输入为 HDMI、DP、VGA。https://www.dell.com/en-us/shop/dell-pro-24-plus-monitor-p2425h/apd/210-bmgh/monitors-monitor-accessories\nE2425H 原生视频输入为 DP、VGA。https://www.dell.com/en-us/shop/dell-24-monitor-e2425h/apd/210-bnhs/monitors-monitor-accessories",
+  "assistants": 1,
+  "tools": 3,
+  "events": 18,
+  "files": [],
+  "passed": true
+}

@@ -1,0 +1,28 @@
+{
+  "captured_at": "2026-11-29T10:16:33.566Z",
+  "thread_id": "abea23d4-7d99-493f-98d2-1e9ad6f1aae6",
+  "run_id": "1568c113-73f6-4397-8738-6e89505e0226",
+  "mode": "从零游标回放原服务端事件，下载并校验原交付件，使用当前前端重新截图",
+  "original_seconds": 2.474,
+  "events_matched_json": 36,
+  "assistants": 3,
+  "tools": 6,
+  "download": {
+    "name": "LAB-001-采购核验.md",
+    "bytes": 3000,
+    "sha256": "71a532102fdd661619823b3eac784db67ce00054eca45985b5356bf7be26adb5"
+  },
+  "posts": [],
+  "browser_errors": [],
+  "images": [
+    "browser.png",
+    "result-panel.png"
+  ],
+  "visual_assets": {
+    "index.html": "515d62a59a39365d19bd0b09633cc23ba6e75708e845e7d765b823b038f0b921",
+    "shell.css": "59237a32b14607d5afef2ec3af9ecbed6375eecde21219507794513929a92440",
+    "receiving-list.css": "0be6c4d7f436ccf3eaac0bfaef3513e435eaa0d9645d677bd761f9478b7c3d7f",
+    "desk-forms.css": "38105ee30a2fd4d345065afa33222d42c776301016ea39ab56943eda74a3ab98",
+    "media/receiving-bench.webp": "89beb959217d9b6e5e56ca784350289734b47752ace64437564bb28377e629f7"
+  }
+}

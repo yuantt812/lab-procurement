@@ -1,0 +1,16 @@
+到货验收回单 HTTP 回归
+命令：.venv/bin/python tests/test_receipts.py -v
+环境：独立临时 SQLite 台账，通过 FastAPI TestClient 请求正式打印端点。
+同批 TX-E 两次各实收 2 台，第一次合格 1、拒收 1、尚待收 2；第二次合格 2、拒收 0、尚待收 0。中间插入其他批次的签收。
+分别验证首单字节稳定、源通知替换与服务重开、文本转义、历史缺项、跨会话/跨案与非签收修订。
+
+test_actor_and_receipt_note_remain_text_on_the_printed_page (__main__.PrintedReceipts.test_actor_and_receipt_note_remain_text_on_the_printed_page) ... ok
+test_historical_print_uses_frozen_notice_after_catalog_changes (__main__.PrintedReceipts.test_historical_print_uses_frozen_notice_after_catalog_changes) ... ok
+test_legacy_receipt_renders_only_information_on_its_original_record (__main__.PrintedReceipts.test_legacy_receipt_renders_only_information_on_its_original_record) ... ok
+test_other_sessions_projects_and_nonreceipt_revisions_are_scoped (__main__.PrintedReceipts.test_other_sessions_projects_and_nonreceipt_revisions_are_scoped) ... ok
+test_two_partial_receipts_keep_per_lot_remaining_and_first_print (__main__.PrintedReceipts.test_two_partial_receipts_keep_per_lot_remaining_and_first_print) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.276s
+
+OK

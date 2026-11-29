@@ -1,0 +1,174 @@
+{
+  "case": "LAB-005",
+  "providers": {
+    "ROUTER_PROVIDER": "model",
+    "DB_PROVIDER": "mysql",
+    "WEB_PROVIDER": "exa",
+    "RULE_PROVIDER": "local"
+  },
+  "runs": [
+    {
+      "run_id": "dae635e5-5d7d-460f-bdbc-d34a4b85c071",
+      "case_id": "LAB-005",
+      "revision": 0,
+      "decision": "可按期交付",
+      "total": 1397500,
+      "budget": 1420000,
+      "balance": 22500,
+      "served": 32,
+      "demand": 32,
+      "thread_id": "2b934433-b560-41c6-aa42-587aaf0159b5",
+      "finance_sha256": "793d29ce5df979c0ccbe4a0de9af0aebe69e1be474786f24cad5338852ff0647",
+      "rooms": {}
+    },
+    {
+      "run_id": "0f2dbda0-630d-4c67-97b2-b82f714e606c",
+      "case_id": "LAB-005",
+      "revision": 1,
+      "decision": "超预算",
+      "total": 1506500,
+      "budget": 1420000,
+      "balance": -86500,
+      "served": 32,
+      "demand": 32,
+      "funded_plan": {
+        "total": 1410200,
+        "budget": 1420000,
+        "balance": 9800,
+        "served": 31,
+        "demand": 32
+      },
+      "thread_id": "2b934433-b560-41c6-aa42-587aaf0159b5",
+      "finance_sha256": "ccc688791ef1dd68baf197d10d8b3ae9f4c6a643d122ddb37a273c1f95d35e6f",
+      "rooms": {
+        "东楼考场": 14,
+        "实训工坊": 8,
+        "西楼制图": 10
+      },
+      "comparison": {
+        "before": {
+          "run_id": "dae635e5-5d7d-460f-bdbc-d34a4b85c071",
+          "case_id": "LAB-005",
+          "revision": 0,
+          "decision": "可按期交付",
+          "total": 1397500,
+          "budget": 1420000,
+          "balance": 22500,
+          "served": 32,
+          "demand": 32
+        },
+        "after": {
+          "run_id": "0f2dbda0-630d-4c67-97b2-b82f714e606c",
+          "case_id": "LAB-005",
+          "revision": 1,
+          "decision": "超预算",
+          "total": 1506500,
+          "budget": 1420000,
+          "balance": -86500,
+          "served": 32,
+          "demand": 32,
+          "funded_plan": {
+            "total": 1410200,
+            "budget": 1420000,
+            "balance": 9800,
+            "served": 31,
+            "demand": 32
+          }
+        },
+        "delta": {
+          "total": 109000,
+          "budget": 0,
+          "balance": -109000,
+          "served": 0,
+          "demand": 0
+        },
+        "vendors": [
+          {
+            "vendor": "启衡",
+            "before": 898800,
+            "after": 898800,
+            "delta": 0
+          },
+          {
+            "vendor": "星联",
+            "before": 155800,
+            "after": 155800,
+            "delta": 0
+          },
+          {
+            "vendor": "运维组",
+            "before": 110000,
+            "after": 110000,
+            "delta": 0
+          },
+          {
+            "vendor": "远桥",
+            "before": 232900,
+            "after": 341900,
+            "delta": 109000
+          }
+        ],
+        "rooms": [
+          {
+            "room": "东楼考场",
+            "before": 14,
+            "after": 14,
+            "delta": 0
+          },
+          {
+            "room": "实训工坊",
+            "before": 8,
+            "after": 8,
+            "delta": 0
+          },
+          {
+            "room": "西楼制图",
+            "before": 10,
+            "after": 10,
+            "delta": 0
+          }
+        ]
+      }
+    }
+  ],
+  "changes": [
+    {
+      "request_id": "2969b341-a82e-4cd3-857a-a2b848305d6a",
+      "kind": "receipt",
+      "doc_id": "TX-E",
+      "note": "八日到校四台，通电验收发现两台失效，退回后由其他报价替补。",
+      "actor": "联考验收员",
+      "calendar_mode": "teaching_fixed",
+      "received": 4,
+      "rejected": 2,
+      "day": 8,
+      "project_start": "2026-11-21",
+      "arrival_notice": {
+        "origin_case": "LAB-005",
+        "doc_id": "TX-E",
+        "notice_no": "DH-1121-052",
+        "source_unit": "校园信息中心机房备件库",
+        "destination": "教学设备中心一楼集中收货台",
+        "sku": "E2425H",
+        "item_name": "E2425H 教学显示器",
+        "unit": "台",
+        "context": "课程情景到货通知"
+      },
+      "revision": 1,
+      "ts": 1795947403.410472,
+      "before": "待到货 4",
+      "after": "D+8 合格 2、拒收 2、待到货 0"
+    }
+  ],
+  "screenshots": [
+    "桌面到货跟单.png",
+    "收货台账.png",
+    "核验对照.png",
+    "手机到货跟单.png"
+  ],
+  "browser_errors": [],
+  "mobile_viewport": [
+    390,
+    844
+  ]
+}

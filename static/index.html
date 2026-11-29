@@ -1,0 +1,475 @@
+<!doctype html>
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#f6f6f0" name="theme-color" />
+    <title>设备采购工作台</title>
+    <link href="data:," rel="icon" />
+    <link href="/static/style.css" rel="stylesheet" />
+    <script src="/static/app.js" type="module"></script>
+    <link href="/static/exceptions.css" rel="stylesheet" />
+    <link href="/static/followup.css" rel="stylesheet" />
+    <link href="/static/shell.css" rel="stylesheet" />
+    <link href="/static/receiving-list.css" rel="stylesheet" />
+    <link href="/static/desk-forms.css" rel="stylesheet" />
+    <script src="/static/exceptions.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">跳至主要内容</a>
+    <div class="shell">
+      <div class="work">
+        <header class="ops-header">
+          <a class="ops-name" href="#/overview">
+            <span class="desk-mark" aria-hidden="true"><span data-icon="package"></span></span>
+            <span>设备采购</span>
+          </a>
+          <nav aria-label="业务导航">
+            <button data-nav="overview">到货跟单</button
+            ><button data-nav="exceptions">到货异常</button
+            ><button data-nav="ledger">现场台账</button
+            ><button data-nav="plan">项目计划</button
+            ><button data-nav="verify">核验中心</button>
+          </nav>
+          <button
+            aria-haspopup="dialog"
+            class="workspace-button"
+            id="workspaceMenu"
+            type="button"
+          >
+            <span data-icon="layers"></span
+            ><span id="workspaceName">工作区</span
+            ><span data-icon="down"></span>
+          </button>
+        </header>
+        <div class="ops-context">
+          <div class="ops-context-inner">
+            <label class="project-select"
+              ><span>项目</span
+              ><select aria-label="选择项目场景" disabled="" id="caseSelect">
+                <option>正在读取项目</option></select
+              ><span data-icon="down"></span
+            ></label>
+            <div class="business-date">
+              <span data-icon="calendar"></span
+              ><span id="businessDate">读取业务日…</span>
+            </div>
+          </div>
+        </div>
+        <main id="workspace" tabindex="-1">
+          <div hidden="" id="errorBanner" role="alert"></div>
+          <section aria-label="到货跟单" class="page intake" id="overview">
+            <header class="intake-title">
+              <div class="intake-mast">
+                <div class="intake-heading">
+                  <h1 id="intakeTitle" tabindex="-1">到货跟单</h1>
+                  <button class="plain-action" data-open="ledger" type="button">
+                    查看项目台账 <span data-icon="right"></span>
+                  </button>
+                </div>
+                <dl class="arrival-totals" id="arrivalBrief" aria-label="到货批次统计"></dl>
+              </div>
+              <div class="receiving-photo" aria-hidden="true"></div>
+            </header>
+            <div class="intake-split">
+              <div class="inbox">
+                <div class="inbox-tools">
+                  <div
+                    aria-label="按签收情况筛选"
+                    class="receipt-filters"
+                    role="group"
+                  >
+                    <button
+                      aria-pressed="true"
+                      data-receipt-filter="pending"
+                      type="button"
+                    >
+                      待收 <b>0</b></button
+                    ><button
+                      aria-pressed="false"
+                      data-receipt-filter="received"
+                      type="button"
+                    >
+                      已收 <b>0</b></button
+                    ><button
+                      aria-pressed="false"
+                      data-receipt-filter="all"
+                      type="button"
+                    >
+                      全部 <b>0</b>
+                    </button>
+                  </div>
+                  <label class="batch-search"
+                    ><span data-icon="search"></span
+                    ><input
+                      aria-label="搜索到货批次"
+                      id="arrivalSearch"
+                      placeholder="查单号或型号"
+                      type="search"
+                  /></label>
+                </div>
+                <div class="receiving-scroll">
+                  <table class="receiving-table">
+                    <thead>
+                      <tr>
+                        <th>调拨单号</th>
+                        <th>物资型号</th>
+                        <th aria-sort="ascending">应到日期 ↑</th>
+                        <th class="quantity">待收</th>
+                        <th>签收状态</th>
+                        <th>操作</th>
+                      </tr>
+                    </thead>
+                    <tbody id="arrivalRows"></tbody>
+                  </table>
+                </div>
+                <p aria-live="polite" class="inbox-foot" id="arrivalFoot"></p>
+              </div>
+              <aside
+                aria-label="批次详情"
+                class="arrival-details"
+                id="arrivalDetails"
+              ></aside>
+            </div>
+          </section>
+          <section
+            aria-label="到货异常"
+            class="page"
+            hidden=""
+            id="exceptions"
+          ></section>
+          <section aria-label="项目计划" class="page" hidden="" id="plan">
+            <div class="title-row">
+              <div>
+                <div class="project-meta">
+                  <span id="caseCode">—</span><i></i
+                  ><span class="revision-tag"></span><i></i
+                  ><span id="reviewState" role="status">正在读取核验状态</span>
+                </div>
+                <h1 id="caseTitle" tabindex="-1">正在读取项目</h1>
+              </div>
+              <div class="project-actions">
+                <button class="primary" data-open="verify" type="button">
+                  <span data-icon="verify"></span>发起核验
+                </button>
+              </div>
+            </div>
+            <dl aria-label="项目关键指标" class="metrics">
+              <div>
+                <dt>核定预算</dt>
+                <dd id="budgetNum">—</dd>
+                <small id="budgetMeta"></small>
+              </div>
+              <div>
+                <dt>需求工位</dt>
+                <dd id="seatNum">—</dd>
+                <small id="seatMeta"></small>
+              </div>
+              <div>
+                <dt>参与供应商</dt>
+                <dd id="vendorNum">—</dd>
+                <small id="vendorMeta"></small>
+              </div>
+              <div>
+                <dt>最晚施工日</dt>
+                <dd id="deadlineNum">—</dd>
+                <small id="deadlineMeta">按预约班次计算</small>
+              </div>
+            </dl>
+            <div class="dispatch-grid">
+              <section class="surface schedule-section">
+                <div class="section-head">
+                  <div>
+                    <h2>施工与到货排期</h2>
+                    <p id="phaseCount"></p>
+                  </div>
+                  <span class="time-unit"
+                    ><span class="wide-only">单位 · 项目日</span
+                    ><span class="mobile-only">项目日 D+</span></span
+                  >
+                </div>
+                <div class="schedule" id="schedule"></div>
+                <div aria-label="排期图例" class="legend">
+                  <span><i class="lg-window"></i>备料窗口</span
+                  ><span><i class="lg-job"></i>预约施工</span
+                  ><span><i class="lg-due"></i>交付截止</span
+                  ><span><i class="lg-transit"></i>预计到货</span>
+                </div>
+              </section>
+              <section class="surface constraints">
+                <div class="section-head">
+                  <div>
+                    <h2>供应约束</h2>
+                    <p>影响分单与施工的台账条件</p>
+                  </div>
+                </div>
+                <div id="supply"></div>
+              </section>
+            </div>
+            <section class="surface supplier-section">
+              <div class="section-head">
+                <div>
+                  <h2>供应商报价概览</h2>
+                  <p id="vendorSummary"></p>
+                </div>
+                <button class="inline-link" data-filter="offer" type="button">
+                  查看全部报价<span data-icon="right"></span>
+                </button>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>供应商</th>
+                      <th>报价单</th>
+                      <th>可供型号</th>
+                      <th>报价到货日</th>
+                      <th class="number">整单运费</th>
+                      <th><span class="sr">查看报价</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="vendorRows"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+          <section aria-label="现场台账" class="page" hidden="" id="ledger">
+            <div class="title-row">
+              <div>
+                <div class="project-meta">
+                  <span class="case-tag"></span><i></i
+                  ><span class="revision-tag"></span>
+                </div>
+                <h1 id="ledgerTitle" tabindex="-1">现场台账</h1>
+                <p>查阅原始单据，登记需求、供货和验收变更。</p>
+              </div>
+            </div>
+            <div class="ledger-grid">
+              <section class="surface registry">
+                <div class="section-head">
+                  <div>
+                    <h2>项目单据</h2>
+                    <p id="ledgerCount"></p>
+                  </div>
+                </div>
+                <div class="table-tools">
+                  <label class="search-field"
+                    ><span data-icon="search"></span
+                    ><input
+                      aria-label="搜索台账单据"
+                      id="rowSearch"
+                      placeholder="搜索单号、供应商、型号或机房"
+                      type="search"
+                  /></label>
+                  <label class="filter-box"
+                    ><span data-icon="filter"></span
+                    ><select aria-label="筛选单据类型" id="rowFilter"></select
+                  ></label>
+                </div>
+                <div class="table-scroll tall-table">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>单据</th>
+                        <th>类型</th>
+                        <th>标的 / 机房</th>
+                        <th>数量</th>
+                        <th>计划日</th>
+                        <th class="number">金额或单价</th>
+                        <th>供应商</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ledgerRows"></tbody>
+                  </table>
+                </div>
+              </section>
+              <div class="ledger-side">
+                <section class="surface">
+                  <div class="section-head">
+                    <div>
+                      <h2 id="changeTitle" tabindex="-1">登记现场变更</h2>
+                      <p>保存后生成新的台账版本</p>
+                    </div>
+                  </div>
+                  <form class="panel-body" id="changeForm">
+                    <div class="fields">
+                      <label
+                        >业务类型<select id="changeKind">
+                          <option value="receipt">收货与拒收</option>
+                          <option value="quote_day">供应商改期</option>
+                          <option value="demand">工位需求调整</option>
+                          <option value="budget">预算调整</option>
+                          <option value="quota">承运配额调整</option>
+                        </select></label
+                      ><label
+                        >关联单据<select id="changeDoc" required=""></select
+                      ></label>
+                    </div>
+                    <p class="field-note" id="changeCurrent"></p>
+                    <div class="fields" id="changeFields"></div>
+                    <div hidden="" id="actorField">
+                      <label for="changeActor"
+                        >签收经办人
+                        <small id="actorRequirement">选填</small></label
+                      ><input
+                        autocomplete="off"
+                        id="changeActor"
+                        maxlength="40"
+                        type="text"
+                      />
+                    </div>
+                    <label for="changeNote">经办说明</label
+                    ><textarea
+                      id="changeNote"
+                      maxlength="240"
+                      placeholder="填写变更原因或验收情况"
+                      required=""
+                      rows="2"
+                    ></textarea>
+                    <div class="form-footer">
+                      <button class="primary" id="saveChange" type="submit">
+                        <span data-icon="check"></span>登记变更</button
+                      ><span
+                        class="meta"
+                        id="changeStatus"
+                        role="status"
+                      ></span>
+                      <div id="savedException"></div>
+                    </div>
+                  </form>
+                </section>
+                <section class="surface">
+                  <div class="section-head">
+                    <div><h2>变更记录</h2></div>
+                    <span class="meta" id="historyCount"></span>
+                  </div>
+                  <div class="history" id="history"></div>
+                </section>
+              </div>
+            </div>
+          </section>
+          <section aria-label="核验中心" class="page" hidden="" id="verify">
+            <div class="title-row">
+              <div>
+                <div class="project-meta">
+                  <span class="case-tag"></span><i></i
+                  ><span class="revision-tag"></span>
+                </div>
+                <h1 id="verifyTitle" tabindex="-1">核验中心</h1>
+                <p>核对可交付工位、采购支出及不同版本的分单。</p>
+              </div>
+            </div>
+            <div class="verify-grid">
+              <div class="decision-col">
+                <section class="surface result-panel">
+                  <div class="section-head">
+                    <div>
+                      <h2>核验结论</h2>
+                      <p id="runVersion">等待提交</p>
+                    </div>
+                    <span data-icon="verify"></span>
+                  </div>
+                  <div class="panel-body">
+                    <div
+                      class="result-metrics"
+                      hidden=""
+                      id="resultMetrics"
+                    ></div>
+                    <p aria-live="polite" id="answer"></p>
+                    <dl
+                      aria-label="当前核验准备范围"
+                      class="input-scope"
+                      hidden=""
+                      id="inputScope"
+                    ></dl>
+                    <div id="files"></div>
+                    <div id="finance"></div>
+                  </div>
+                </section>
+                <section class="surface" hidden="" id="comparisonPanel">
+                  <div class="section-head">
+                    <div><h2>版本对照</h2></div>
+                    <label class="compare-label"
+                      >基准记录<select id="compareSelect"></select
+                    ></label>
+                  </div>
+                  <div class="panel-body" id="compareResult"></div>
+                </section>
+              </div>
+              <section class="surface task-form">
+                <div class="section-head">
+                  <div>
+                    <h2>本次核验</h2>
+                  </div>
+                </div>
+                <form class="panel-body" id="verifyForm">
+                  <div aria-label="任务模板" class="presets">
+                    <button data-preset="mixed" type="button">
+                      复算当前分单</button
+                    ><button data-preset="stock" type="button">
+                      查在库数量</button
+                    ><button data-preset="web" type="button">查厂家规格</button>
+                  </div>
+                  <details class="custom-task" id="customTask">
+                    <summary>自定义提问及附件</summary>
+                    <label for="question">任务说明</label
+                    ><textarea
+                      id="question"
+                      maxlength="1800"
+                      minlength="2"
+                      required=""
+                      rows="3"
+                    ></textarea
+                    ><label for="upload"
+                      >现场备注
+                      <small>可选 · UTF-8 文本 · 64 KiB 内</small></label
+                    ><input accept=".txt" id="upload" type="file" />
+                  </details>
+
+                  <div class="form-footer">
+                    <button class="primary" id="submit" type="submit">
+                      <span data-icon="play"></span>开始核验</button
+                    ><span class="meta" id="status" role="status">待提交</span>
+                  </div>
+                </form>
+              </section>
+            </div>
+            <details class="surface trace">
+              <summary class="section-head">
+                <div><strong>执行记录</strong></div>
+                <div class="trace-count">
+                  <b id="assist">0</b> 次专家调度 <i></i
+                  ><b id="tools">0</b> 次工具调用
+                </div>
+              </summary>
+              <ol aria-label="按新到旧排列的执行记录" id="log"></ol>
+            </details>
+          </section>
+        </main>
+        <dialog aria-labelledby="workspaceDialogTitle" id="workspaceDialog">
+          <div class="dialog-head">
+            <h2 id="workspaceDialogTitle">工作区</h2>
+            <button
+              aria-label="关闭工作区选择"
+              id="closeWorkspace"
+              type="button"
+            >
+              关闭
+            </button>
+          </div>
+          <p>每个工作区独立保存收货记录、异常单和核验结果。</p>
+          <div id="workspaceList"></div>
+          <button class="secondary" id="newWorkspace" type="button">
+            新建独立工作区</button
+          ><span id="workspaceStatus" role="status"></span>
+          <details class="service-details">
+            <summary>服务连接</summary>
+            <div id="online" role="status"><i></i><span>正在连接</span></div>
+            <div id="providers"></div>
+          </details>
+        </dialog>
+      </div>
+    </div>
+  </body>
+</html>

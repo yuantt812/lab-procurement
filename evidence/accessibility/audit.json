@@ -1,0 +1,1898 @@
+{
+  "viewports": {
+    "desktop": [
+      1440,
+      900
+    ],
+    "tablet": [
+      768,
+      1024
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "compact": [
+      320,
+      740
+    ]
+  },
+  "checks": [
+    {
+      "name": "desktop 跳至主要内容",
+      "passed": true,
+      "details": {
+        "first": {
+          "tag": "A",
+          "text": "跳至主要内容",
+          "width": 112
+        },
+        "after": {
+          "active": "workspace",
+          "inMain": true
+        }
+      }
+    },
+    {
+      "name": "desktop/overview 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "desktop/overview 导航选中态",
+      "passed": true,
+      "details": "到货跟单"
+    },
+    {
+      "name": "desktop/overview 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 1440,
+        "width": 1440,
+        "content": 1440,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop/overview 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop/overview 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop/overview 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop 跟单搜索锁定唯一批次",
+      "passed": true,
+      "details": {
+        "query": "TX-E"
+      }
+    },
+    {
+      "name": "desktop 打开单据后焦点进入明细",
+      "passed": true,
+      "details": {
+        "lot": "TX-E"
+      }
+    },
+    {
+      "name": "desktop/plan 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "desktop/plan 导航选中态",
+      "passed": true,
+      "details": "项目计划"
+    },
+    {
+      "name": "desktop/plan 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 1440,
+        "width": 1440,
+        "content": 1440,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop/plan 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop/plan 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop/plan 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop/exceptions 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "desktop/exceptions 导航选中态",
+      "passed": true,
+      "details": "到货异常"
+    },
+    {
+      "name": "desktop/exceptions 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 1440,
+        "width": 1440,
+        "content": 1440,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop/exceptions 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop/exceptions 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop/exceptions 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop/ledger 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "desktop/ledger 导航选中态",
+      "passed": true,
+      "details": "现场台账"
+    },
+    {
+      "name": "desktop/ledger 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 1440,
+        "width": 1440,
+        "content": 1440,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop/ledger 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop/ledger 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop/ledger 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop 空说明可定位并得到提示",
+      "passed": true,
+      "details": {
+        "invalid": true,
+        "focused": true,
+        "message": "请填写此字段。",
+        "live": ""
+      }
+    },
+    {
+      "name": "desktop 全空格说明不能入账并定位字段",
+      "passed": true,
+      "details": {
+        "focused": true,
+        "invalid": true,
+        "live": "",
+        "message": "请填写经办说明。"
+      }
+    },
+    {
+      "name": "desktop 键盘登记后服务端保存且页面播报",
+      "passed": true,
+      "details": {
+        "revision": 1,
+        "status": "已登记，当前台账 R1。",
+        "requests": 1
+      }
+    },
+    {
+      "name": "desktop/ledger-saved 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop/verify 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "desktop/verify 导航选中态",
+      "passed": true,
+      "details": "核验中心"
+    },
+    {
+      "name": "desktop/verify 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 1440,
+        "width": 1440,
+        "content": 1440,
+        "clipped": []
+      }
+    },
+    {
+      "name": "desktop/verify 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop/verify 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop/verify 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop 核验结果可朗读且报告链接有名称",
+      "passed": true,
+      "details": "超预算。可安装 32/32 个工位，最低支出 13,975.00 元，预算 13,500.00 元，超支 475.00 元。 已生成 LAB-005-采购核验.md。"
+    },
+    {
+      "name": "desktop/verified 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "desktop 浏览器前进后退可恢复对应业务页",
+      "passed": true,
+      "details": {
+        "returnedToLedger": true,
+        "afterForward": "#/verify"
+      }
+    },
+    {
+      "name": "tablet 跳至主要内容",
+      "passed": true,
+      "details": {
+        "first": {
+          "tag": "A",
+          "text": "跳至主要内容",
+          "width": 112
+        },
+        "after": {
+          "active": "workspace",
+          "inMain": true
+        }
+      }
+    },
+    {
+      "name": "tablet/overview 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "tablet/overview 导航选中态",
+      "passed": true,
+      "details": "到货跟单"
+    },
+    {
+      "name": "tablet/overview 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 768,
+        "width": 768,
+        "content": 768,
+        "clipped": []
+      }
+    },
+    {
+      "name": "tablet/overview 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet/overview 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet/overview 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet 跟单搜索锁定唯一批次",
+      "passed": true,
+      "details": {
+        "query": "TX-E"
+      }
+    },
+    {
+      "name": "tablet 打开单据后焦点进入明细",
+      "passed": true,
+      "details": {
+        "lot": "TX-E"
+      }
+    },
+    {
+      "name": "tablet/plan 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "tablet/plan 导航选中态",
+      "passed": true,
+      "details": "项目计划"
+    },
+    {
+      "name": "tablet/plan 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 768,
+        "width": 768,
+        "content": 768,
+        "clipped": []
+      }
+    },
+    {
+      "name": "tablet/plan 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet/plan 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet/plan 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet/exceptions 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "tablet/exceptions 导航选中态",
+      "passed": true,
+      "details": "到货异常"
+    },
+    {
+      "name": "tablet/exceptions 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 768,
+        "width": 768,
+        "content": 768,
+        "clipped": []
+      }
+    },
+    {
+      "name": "tablet/exceptions 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet/exceptions 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet/exceptions 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet/ledger 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "tablet/ledger 导航选中态",
+      "passed": true,
+      "details": "现场台账"
+    },
+    {
+      "name": "tablet/ledger 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 768,
+        "width": 768,
+        "content": 768,
+        "clipped": []
+      }
+    },
+    {
+      "name": "tablet/ledger 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet/ledger 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet/ledger 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet 空说明可定位并得到提示",
+      "passed": true,
+      "details": {
+        "invalid": true,
+        "focused": true,
+        "message": "请填写此字段。",
+        "live": ""
+      }
+    },
+    {
+      "name": "tablet 全空格说明不能入账并定位字段",
+      "passed": true,
+      "details": {
+        "focused": true,
+        "invalid": true,
+        "live": "",
+        "message": "请填写经办说明。"
+      }
+    },
+    {
+      "name": "tablet 键盘登记后服务端保存且页面播报",
+      "passed": true,
+      "details": {
+        "revision": 1,
+        "status": "已登记，当前台账 R1。",
+        "requests": 1
+      }
+    },
+    {
+      "name": "tablet/ledger-saved 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet/verify 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "tablet/verify 导航选中态",
+      "passed": true,
+      "details": "核验中心"
+    },
+    {
+      "name": "tablet/verify 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 768,
+        "width": 768,
+        "content": 768,
+        "clipped": []
+      }
+    },
+    {
+      "name": "tablet/verify 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet/verify 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet/verify 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet 核验结果可朗读且报告链接有名称",
+      "passed": true,
+      "details": "超预算。可安装 32/32 个工位，最低支出 13,975.00 元，预算 13,500.00 元，超支 475.00 元。 已生成 LAB-005-采购核验.md。"
+    },
+    {
+      "name": "tablet/verified 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tablet 浏览器前进后退可恢复对应业务页",
+      "passed": true,
+      "details": {
+        "returnedToLedger": true,
+        "afterForward": "#/verify"
+      }
+    },
+    {
+      "name": "mobile 跳至主要内容",
+      "passed": true,
+      "details": {
+        "first": {
+          "tag": "A",
+          "text": "跳至主要内容",
+          "width": 112
+        },
+        "after": {
+          "active": "workspace",
+          "inMain": true
+        }
+      }
+    },
+    {
+      "name": "mobile/overview 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "mobile/overview 导航选中态",
+      "passed": true,
+      "details": "到货跟单"
+    },
+    {
+      "name": "mobile/overview 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 390,
+        "width": 390,
+        "content": 390,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile/overview 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile/overview 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile/overview 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile 跟单搜索锁定唯一批次",
+      "passed": true,
+      "details": {
+        "query": "TX-E"
+      }
+    },
+    {
+      "name": "mobile 打开单据后焦点进入明细",
+      "passed": true,
+      "details": {
+        "lot": "TX-E"
+      }
+    },
+    {
+      "name": "mobile/plan 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "mobile/plan 导航选中态",
+      "passed": true,
+      "details": "项目计划"
+    },
+    {
+      "name": "mobile/plan 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 390,
+        "width": 390,
+        "content": 390,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile/plan 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile/plan 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile/plan 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile/exceptions 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "mobile/exceptions 导航选中态",
+      "passed": true,
+      "details": "到货异常"
+    },
+    {
+      "name": "mobile/exceptions 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 390,
+        "width": 390,
+        "content": 390,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile/exceptions 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile/exceptions 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile/exceptions 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile/ledger 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "mobile/ledger 导航选中态",
+      "passed": true,
+      "details": "现场台账"
+    },
+    {
+      "name": "mobile/ledger 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 390,
+        "width": 390,
+        "content": 390,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile/ledger 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile/ledger 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile/ledger 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile 空说明可定位并得到提示",
+      "passed": true,
+      "details": {
+        "invalid": true,
+        "focused": true,
+        "message": "请填写此字段。",
+        "live": ""
+      }
+    },
+    {
+      "name": "mobile 全空格说明不能入账并定位字段",
+      "passed": true,
+      "details": {
+        "focused": true,
+        "invalid": true,
+        "live": "",
+        "message": "请填写经办说明。"
+      }
+    },
+    {
+      "name": "mobile 键盘登记后服务端保存且页面播报",
+      "passed": true,
+      "details": {
+        "revision": 1,
+        "status": "已登记，当前台账 R1。",
+        "requests": 1
+      }
+    },
+    {
+      "name": "mobile/ledger-saved 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile/verify 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "mobile/verify 导航选中态",
+      "passed": true,
+      "details": "核验中心"
+    },
+    {
+      "name": "mobile/verify 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 390,
+        "width": 390,
+        "content": 390,
+        "clipped": []
+      }
+    },
+    {
+      "name": "mobile/verify 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile/verify 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile/verify 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile 核验结果可朗读且报告链接有名称",
+      "passed": true,
+      "details": "超预算。可安装 32/32 个工位，最低支出 13,975.00 元，预算 13,500.00 元，超支 475.00 元。 已生成 LAB-005-采购核验.md。"
+    },
+    {
+      "name": "mobile/verified 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "mobile 浏览器前进后退可恢复对应业务页",
+      "passed": true,
+      "details": {
+        "returnedToLedger": true,
+        "afterForward": "#/verify"
+      }
+    },
+    {
+      "name": "compact 跳至主要内容",
+      "passed": true,
+      "details": {
+        "first": {
+          "tag": "A",
+          "text": "跳至主要内容",
+          "width": 112
+        },
+        "after": {
+          "active": "workspace",
+          "inMain": true
+        }
+      }
+    },
+    {
+      "name": "compact/overview 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "compact/overview 导航选中态",
+      "passed": true,
+      "details": "到货跟单"
+    },
+    {
+      "name": "compact/overview 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 320,
+        "width": 320,
+        "content": 320,
+        "clipped": []
+      }
+    },
+    {
+      "name": "compact/overview 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact/overview 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact/overview 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact 跟单搜索锁定唯一批次",
+      "passed": true,
+      "details": {
+        "query": "TX-E"
+      }
+    },
+    {
+      "name": "compact 打开单据后焦点进入明细",
+      "passed": true,
+      "details": {
+        "lot": "TX-E"
+      }
+    },
+    {
+      "name": "compact/plan 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "compact/plan 导航选中态",
+      "passed": true,
+      "details": "项目计划"
+    },
+    {
+      "name": "compact/plan 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 320,
+        "width": 320,
+        "content": 320,
+        "clipped": []
+      }
+    },
+    {
+      "name": "compact/plan 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact/plan 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact/plan 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact/exceptions 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "compact/exceptions 导航选中态",
+      "passed": true,
+      "details": "到货异常"
+    },
+    {
+      "name": "compact/exceptions 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 320,
+        "width": 320,
+        "content": 320,
+        "clipped": []
+      }
+    },
+    {
+      "name": "compact/exceptions 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact/exceptions 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact/exceptions 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact/ledger 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "compact/ledger 导航选中态",
+      "passed": true,
+      "details": "现场台账"
+    },
+    {
+      "name": "compact/ledger 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 320,
+        "width": 320,
+        "content": 320,
+        "clipped": []
+      }
+    },
+    {
+      "name": "compact/ledger 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact/ledger 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact/ledger 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact 空说明可定位并得到提示",
+      "passed": true,
+      "details": {
+        "invalid": true,
+        "focused": true,
+        "message": "请填写此字段。",
+        "live": ""
+      }
+    },
+    {
+      "name": "compact 全空格说明不能入账并定位字段",
+      "passed": true,
+      "details": {
+        "focused": true,
+        "invalid": true,
+        "live": "",
+        "message": "请填写经办说明。"
+      }
+    },
+    {
+      "name": "compact 键盘登记后服务端保存且页面播报",
+      "passed": true,
+      "details": {
+        "revision": 1,
+        "status": "已登记，当前台账 R1。",
+        "requests": 1
+      }
+    },
+    {
+      "name": "compact/ledger-saved 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact/verify 键盘焦点",
+      "passed": true,
+      "details": {
+        "keyboard": true,
+        "outline": "solid",
+        "width": "3px",
+        "shadow": "none"
+      }
+    },
+    {
+      "name": "compact/verify 导航选中态",
+      "passed": true,
+      "details": "核验中心"
+    },
+    {
+      "name": "compact/verify 页面无横向溢出",
+      "passed": true,
+      "details": {
+        "configured": 320,
+        "width": 320,
+        "content": 320,
+        "clipped": []
+      }
+    },
+    {
+      "name": "compact/verify 导航与表单独立操作区至少 24px",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact/verify 可见表单标签",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact/verify 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact 核验结果可朗读且报告链接有名称",
+      "passed": true,
+      "details": "超预算。可安装 32/32 个工位，最低支出 13,975.00 元，预算 13,500.00 元，超支 475.00 元。 已生成 LAB-005-采购核验.md。"
+    },
+    {
+      "name": "compact/verified 可见文本采样",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "compact 浏览器前进后退可恢复对应业务页",
+      "passed": true,
+      "details": {
+        "returnedToLedger": true,
+        "afterForward": "#/verify"
+      }
+    }
+  ],
+  "contrast": [
+    {
+      "view": "desktop/overview",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 82,
+      "lowest": {
+        "text": "P2425H",
+        "ratio": 5.189,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          91,
+          105,
+          94
+        ],
+        "bg": [
+          240,
+          244,
+          233
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "desktop/plan",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 93,
+      "lowest": {
+        "text": "项目",
+        "ratio": 5.376,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          86,
+          105,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "desktop/exceptions",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 19,
+      "lowest": {
+        "text": "项目",
+        "ratio": 5.376,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          86,
+          105,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "desktop/ledger",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 121,
+      "lowest": {
+        "text": "项目",
+        "ratio": 5.376,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          86,
+          105,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "desktop/ledger-saved",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 121,
+      "lowest": {
+        "text": "项目",
+        "ratio": 5.376,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          86,
+          105,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "desktop/verify",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 35,
+      "lowest": {
+        "text": "项目",
+        "ratio": 5.376,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          86,
+          105,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "desktop/verified",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 40,
+      "lowest": {
+        "text": "项目",
+        "ratio": 5.376,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          86,
+          105,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "tablet/overview",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 78,
+      "lowest": {
+        "text": "P2425H",
+        "ratio": 5.189,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          91,
+          105,
+          94
+        ],
+        "bg": [
+          240,
+          244,
+          233
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "tablet/plan",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 86,
+      "lowest": {
+        "text": "项目",
+        "ratio": 5.376,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          86,
+          105,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "tablet/exceptions",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 19,
+      "lowest": {
+        "text": "项目",
+        "ratio": 5.376,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          86,
+          105,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "tablet/ledger",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 51,
+      "lowest": {
+        "text": "项目",
+        "ratio": 5.376,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          86,
+          105,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "tablet/ledger-saved",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 65,
+      "lowest": {
+        "text": "项目",
+        "ratio": 5.376,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          86,
+          105,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "tablet/verify",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 35,
+      "lowest": {
+        "text": "项目",
+        "ratio": 5.376,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          86,
+          105,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "tablet/verified",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 35,
+      "lowest": {
+        "text": "项目",
+        "ratio": 5.376,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          86,
+          105,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "mobile/overview",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 54,
+      "lowest": {
+        "text": "P2425H",
+        "ratio": 5.189,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          91,
+          105,
+          94
+        ],
+        "bg": [
+          240,
+          244,
+          233
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "mobile/plan",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 57,
+      "lowest": {
+        "text": "机房",
+        "ratio": 5.457,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          85,
+          101,
+          91
+        ],
+        "bg": [
+          239,
+          242,
+          233
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "mobile/exceptions",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 18,
+      "lowest": {
+        "text": "异常单 / 来源批次",
+        "ratio": 5.457,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          85,
+          101,
+          91
+        ],
+        "bg": [
+          239,
+          242,
+          233
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "mobile/ledger",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 40,
+      "lowest": {
+        "text": "台账 R0",
+        "ratio": 5.643,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          85,
+          101,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "mobile/ledger-saved",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 34,
+      "lowest": {
+        "text": "保存后生成新的台账版本",
+        "ratio": 6.123,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          85,
+          101,
+          91
+        ],
+        "bg": [
+          255,
+          254,
+          250
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "mobile/verify",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 27,
+      "lowest": {
+        "text": "台账 R1",
+        "ratio": 5.643,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          85,
+          101,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "mobile/verified",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 28,
+      "lowest": {
+        "text": "台账 R1",
+        "ratio": 5.643,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          85,
+          101,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "compact/overview",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 50,
+      "lowest": {
+        "text": "P2425H",
+        "ratio": 5.189,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          91,
+          105,
+          94
+        ],
+        "bg": [
+          240,
+          244,
+          233
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "compact/plan",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 49,
+      "lowest": {
+        "text": "机房",
+        "ratio": 5.457,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          85,
+          101,
+          91
+        ],
+        "bg": [
+          239,
+          242,
+          233
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "compact/exceptions",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 18,
+      "lowest": {
+        "text": "异常单 / 来源批次",
+        "ratio": 5.457,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          85,
+          101,
+          91
+        ],
+        "bg": [
+          239,
+          242,
+          233
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "compact/ledger",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 37,
+      "lowest": {
+        "text": "台账 R0",
+        "ratio": 5.643,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          85,
+          101,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "compact/ledger-saved",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 22,
+      "lowest": {
+        "text": "保存后生成新的台账版本",
+        "ratio": 6.123,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          85,
+          101,
+          91
+        ],
+        "bg": [
+          255,
+          254,
+          250
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "compact/verify",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 24,
+      "lowest": {
+        "text": "台账 R1",
+        "ratio": 5.643,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          85,
+          101,
+          91
+        ],
+        "bg": [
+          245,
+          245,
+          238
+        ]
+      },
+      "failures": []
+    },
+    {
+      "view": "compact/verified",
+      "calibration": [
+        21,
+        4.54,
+        4.48
+      ],
+      "sampled": 16,
+      "lowest": {
+        "text": "核验台账 R1",
+        "ratio": 6.123,
+        "required": 4.5,
+        "passes": true,
+        "fg": [
+          85,
+          101,
+          91
+        ],
+        "bg": [
+          255,
+          254,
+          250
+        ]
+      },
+      "failures": []
+    }
+  ],
+  "errors": [],
+  "started_at": "2026-11-29T10:16:24.158Z",
+  "assets": {
+    "app.js": "ea5f3c6431ddbb03ce609a068d810148e01dd7ee53745721409413f2d399417a",
+    "desk-forms.css": "38105ee30a2fd4d345065afa33222d42c776301016ea39ab56943eda74a3ab98",
+    "exceptions.css": "228d5a4ca118edf5ef784a1e284b72c11f4c1cd668b2401ec57f1e1327f0ae8e",
+    "exceptions.js": "b5e3a3fd430a267f83d426124f5338e48641dc34a4fade57f4cc2aad731391b9",
+    "followup.css": "a3fe53da91337533ccf35107dd32fd28b6f8b163f5f92658a9e40d63625e3db2",
+    "icons.js": "aa4fd8001ba0b3030ee8d646873c2ee96a849f44e76b3da7a402c7026798034d",
+    "index.html": "515d62a59a39365d19bd0b09633cc23ba6e75708e845e7d765b823b038f0b921",
+    "intake.js": "0b17a025df3d9604a05a189a9da7220f1d6271a81d9e5683cafa7ec60543f65c",
+    "ledger-view.js": "ec4c52f1ac2c113abb3be56141baef13b60e9f6fbf477dc3a48e6c39591b4bca",
+    "overview.js": "fd970c30906abc4b5fe8e7635f895e653a59f9c427a96d0888d2f625bcb0843e",
+    "receiving-list.css": "0be6c4d7f436ccf3eaac0bfaef3513e435eaa0d9645d677bd761f9478b7c3d7f",
+    "shared.js": "9cdf4e5598604a3ff404bcf3f9a9f4dacfe38eb8b0820cda87d41fe1cb1ddccf",
+    "shell.css": "59237a32b14607d5afef2ec3af9ecbed6375eecde21219507794513929a92440",
+    "style.css": "2a3464e3b46d8191fba399e244244030b4a6ca879a2d6c0924fd83c45c00bbb9",
+    "verify-view.js": "8bad00b14b1091953b324475e12ee857ebd0f4f1a00146b7d9a5aa09c823a0a0",
+    "workspaces.js": "3134c2b14bf41c0493ac7196608ee66643837fed0ee881dcc6ac1df1ec2f9bb3"
+  },
+  "browser": "156.0.8078.80",
+  "passed": true
+}

@@ -1,0 +1,23 @@
+{
+  "P2425H": {
+    "sku": "P2425H",
+    "ports": [
+      "HDMI",
+      "DP",
+      "VGA"
+    ],
+    "url": "https://www.dell.com/en-us/shop/dell-pro-24-plus-monitor-p2425h/apd/210-bmgh/monitors-monitor-accessories",
+    "excerpt": "1x HDMI 1.4 | 1x DP 1.2 | 1x VGA",
+    "captured": "2026-11-29"
+  },
+  "E2425H": {
+    "sku": "E2425H",
+    "ports": [
+      "DP",
+      "VGA"
+    ],
+    "url": "https://www.dell.com/en-us/shop/dell-24-monitor-e2425h/apd/210-bnhs/monitors-monitor-accessories",
+    "excerpt": "One DisplayPort 1.2 | One VGA connector",
+    "captured": "2026-11-29"
+  }
+}

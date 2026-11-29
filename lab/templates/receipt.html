@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$number · 到货验收回单</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#eff1f2;color:#222b2b;font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+    main{width:min(760px,calc(100% - 32px));margin:36px auto;padding:36px 45px 28px;background:white;border:1px solid #c9cfce}
+    header{border-bottom:2px solid #38443f;padding-bottom:18px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+    h1{font-size:27px;margin:3px 0;letter-spacing:.04em}.mono{font-variant-numeric:tabular-nums}.reference,footer{color:#495350;font-size:13px}
+    button{background:white;color:#27322d;border:1px solid #838c87;border-radius:4px;padding:8px 12px;font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #3867a2}
+    dl{margin:20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}dt{font-size:13px;color:#505b56}dd{margin:0;font-size:15px;overflow-wrap:anywhere}
+    h2{font-size:16px;margin:22px 0 6px}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+    th,td{padding:9px 6px;border-bottom:1px solid #c7ceca}th{font-size:13px;background:#f4f5f4}th:first-child,td:first-child{text-align:left}
+    .description{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.number{display:block;font-size:13px;color:#4d5953}.key{font-weight:650}
+    footer{padding-top:16px;margin-top:20px;border-top:1px solid #c7ceca}
+    @media(max-width:550px){main{padding:18px 13px;width:100%;margin:0}header{align-items:flex-start}h1{font-size:23px}button{font-size:13px}dl{gap:8px}table{font-size:13px}th,td{padding:6px 3px}}
+    @page{size:A4;margin:18mm}@media print{body{background:white}main{margin:0;width:100%;max-width:none;padding:0;border:0}button{display:none}tr,dl>div{break-inside:avoid}h2{break-after:avoid}}
+  </style>
+</head>
+<body><main>
+  <header><div><span class="reference">设备采购　/　验收记录</span><h1>到货验收回单</h1><div class="mono">$number</div></div><button type="button" onclick="window.print()">打印回单</button></header>
+  <dl>
+    <div><dt>采购申请</dt><dd>$case · $request</dd></div><div><dt>签收日</dt><dd>$business_date</dd></div>
+    <div><dt>原到货单</dt><dd>$doc</dd></div><div><dt>收货经办人</dt><dd>$actor</dd></div>
+    <div><dt>发货单位</dt><dd>$source</dd></div><div><dt>收货地点</dt><dd>$destination</dd></div>
+    <div><dt>到货通知</dt><dd>$notice</dd></div><div><dt>台账修订</dt><dd>R$revision</dd></div>
+  </dl>
+  <h2>本次验收</h2>
+  <table aria-label="物料收货数量"><thead><tr><th scope="col">物料</th><th scope="col">实收</th><th scope="col">合格</th><th scope="col">拒收</th><th scope="col">尚待收</th></tr></thead>
+    <tbody><tr><td><span class="key">$item</span><span class="number">$sku · 单位：$unit</span></td><td>$received</td><td>$accepted</td><td>$rejected</td><td>$remaining</td></tr></tbody>
+  </table>
+  <h2>验收说明</h2><p class="description">$note</p>
+  <footer>系统登记时间 $registered（北京时间）　·　教学采购台账</footer>
+</main></body></html>

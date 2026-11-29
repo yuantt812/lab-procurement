@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "case": "LAB-005",
+  "thread_id": "599a32dd-314a-4d10-956d-e3d523a38c34",
+  "case_revision": 1,
+  "lot": "TX-E",
+  "receipt": {
+    "request_id": "9427c069-6c91-4388-bdda-c79bd1b17617",
+    "kind": "receipt",
+    "doc_id": "TX-E",
+    "note": "开箱通电时发现两台显示器无法正常点亮，现场拒收并留存检测记录。",
+    "actor": "实验室验收岗",
+    "calendar_mode": "teaching_fixed",
+    "received": 4,
+    "rejected": 2,
+    "day": 8,
+    "project_start": "2026-11-21",
+    "arrival_notice": {
+      "origin_case": "LAB-005",
+      "doc_id": "TX-E",
+      "notice_no": "DH-1121-052",
+      "source_unit": "校园信息中心机房备件库",
+      "destination": "教学设备中心一楼集中收货台",
+      "sku": "E2425H",
+      "item_name": "E2425H 教学显示器",
+      "unit": "台",
+      "context": "课程情景到货通知"
+    },
+    "revision": 1,
+    "ts": 1795947392.308718,
+    "before": "待到货 4",
+    "after": "D+8 合格 2、拒收 2、待到货 0"
+  },
+  "issue": {
+    "id": "YC-005-0001",
+    "case_id": "LAB-005",
+    "source_revision": 1,
+    "source_request_id": "9427c069-6c91-4388-bdda-c79bd1b17617",
+    "doc_id": "TX-E",
+    "sku": "E2425H",
+    "vendor": null,
+    "day": 8,
+    "received": 4,
+    "accepted": 2,
+    "rejected": 2,
+    "reason": "开箱通电时发现两台显示器无法正常点亮，现场拒收并留存检测记录。",
+    "reported_by": "实验室验收岗",
+    "arrival_notice": {
+      "context": "课程情景到货通知",
+      "destination": "教学设备中心一楼集中收货台",
+      "doc_id": "TX-E",
+      "item_name": "E2425H 教学显示器",
+      "notice_no": "DH-1121-052",
+      "origin_case": "LAB-005",
+      "sku": "E2425H",
+      "source_unit": "校园信息中心机房备件库",
+      "unit": "台"
+    },
+    "project_start": "2026-11-21",
+    "created_at": 1795947392.308718,
+    "updated_at": 1795947403.9651132,
+    "status": "closed",
+    "assignee": "设备科采购岗",
+    "version": 3,
+    "outcome": "调出库已签认两台退回清单。采购岗归档退回单 TH-1129-02，后续补调另立单据。",
+    "history": [
+      {
+        "action": "claim",
+        "actor": "设备科采购岗",
+        "note": "",
+        "request_id": "0c02b19a-97b7-4ada-94e6-3c0c3fa68ecf",
+        "ts": 1795947402.645772,
+        "version": 1
+      },
+      {
+        "action": "progress",
+        "actor": "设备科采购岗",
+        "note": "已将故障清单交调出库，登记退回单 TH-1129-02。",
+        "request_id": "d1af95e3-6dfa-4068-bfdd-e0bacdf20982",
+        "ts": 1795947403.7674901,
+        "version": 2
+      },
+      {
+        "version": 3,
+        "action": "close",
+        "actor": "设备科采购岗",
+        "note": "调出库已签认两台退回清单。采购岗归档退回单 TH-1129-02，后续补调另立单据。",
+        "ts": 1795947403.9651132,
+        "request_id": "c9ddb953-663b-4c0c-aac8-3a7a0a30a9f4"
+      }
+    ]
+  },
+  "action_count": 3,
+  "restored_from_new_tab": true,
+  "voucher": {
+    "number": "SH-005-0001",
+    "notice_no": "DH-1121-052",
+    "file": "收货回单.pdf"
+  },
+  "inventory_before": "43fd71e2696aa87c3ffa865dceb775dcd7cbf9c84479ef3a1862318449bb4e82",
+  "inventory_after_receipt": "a82c06135784994802d2a50a1a3e69d31cd84fc0012607924fa19e2b6f06bd0c",
+  "inventory_after_closure": "a82c06135784994802d2a50a1a3e69d31cd84fc0012607924fa19e2b6f06bd0c",
+  "new_stock": [
+    {
+      "day_no": 8,
+      "doc_id": "RC-0001",
+      "edition": "",
+      "end_day": 0,
+      "kind": "stock",
+      "locked_qty": 0,
+      "port_name": "",
+      "price_cents": 0,
+      "qty": 2,
+      "room": "",
+      "sku": "E2425H",
+      "vendor": ""
+    }
+  ],
+  "screenshots": [
+    "01-到货跟单.png",
+    "02-验收与来源单.png",
+    "03-异常办结.png",
+    "异常处理单.png"
+  ],
+  "browser_errors": []
+}

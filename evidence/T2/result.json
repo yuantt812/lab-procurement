@@ -1,0 +1,20 @@
+{
+  "id": "T2",
+  "question": "仅查 LAB-001 台账，分别列出 Dell P2425H 和 Dell E2425H 的账面量、锁定量、可调拨量、在途数量和到货日。",
+  "thread_id": "1d86e6b8-5ccb-49c7-8e99-c8795555bd8e",
+  "run_id": "d56837d0-81c0-4e73-abab-a64503a54e04",
+  "seconds": 0.808,
+  "providers": {
+    "ROUTER_PROVIDER": "model",
+    "DB_PROVIDER": "mysql",
+    "WEB_PROVIDER": "exa",
+    "RULE_PROVIDER": "local"
+  },
+  "state": "done",
+  "answer": "P2425H：账面 4 台，锁定 1 台，可调拨 3 台，在途 0 台（无在途批次）。依据 ST-P。\nE2425H：账面 2 台，锁定 0 台，可调拨 2 台，在途 2 台（D+8）。依据 ST-E、PO-E。\n台账版本：LAB-001 · R0。",
+  "assistants": 1,
+  "tools": 2,
+  "events": 14,
+  "files": [],
+  "passed": true
+}

@@ -1,0 +1,52 @@
+test_binding_edition_and_citations (contracts.Contracts.test_binding_edition_and_citations) ... ok
+test_model_match_and_raw_content (contracts.Contracts.test_model_match_and_raw_content) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+OK
+
+test_budget_boundaries_and_idempotent_seed (portfolio.PortfolioTests.test_budget_boundaries_and_idempotent_seed) ... ok
+test_combined_carrier_quota_affects_supplier_choice (portfolio.PortfolioTests.test_combined_carrier_quota_affects_supplier_choice) ... ok
+test_delivery_delay_creates_a_provable_seven_seat_gap (portfolio.PortfolioTests.test_delivery_delay_creates_a_provable_seven_seat_gap) ... ok
+test_hard_budget_compares_all_21_seat_alternatives (portfolio.PortfolioTests.test_hard_budget_compares_all_21_seat_alternatives) ... ok
+test_joint_exam_matches_independent_transport_oracle (portfolio.PortfolioTests.test_joint_exam_matches_independent_transport_oracle) ... ok
+test_rejected_receipt_changes_nominal_and_funded_plans (portfolio.PortfolioTests.test_rejected_receipt_changes_nominal_and_funded_plans) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.273s
+
+OK
+
+test_budget_funded_alternative_is_computed (operations.Operations.test_budget_funded_alternative_is_computed) ... ok
+test_carrier_quota_reprices_cross_model_allocation (operations.Operations.test_carrier_quota_reprices_cross_model_allocation) ... ok
+test_case_specific_uploads_are_isolated_within_a_session (operations.Operations.test_case_specific_uploads_are_isolated_within_a_session) ... ok
+test_receipt_conserves_units_and_quarantines_overdue_balance (operations.Operations.test_receipt_conserves_units_and_quarantines_overdue_balance) ... ok
+test_registered_source_drift_prevents_a_decision (operations.Operations.test_registered_source_drift_prevents_a_decision) ... ok
+test_rejected_lot_changes_payable_plan (operations.Operations.test_rejected_lot_changes_payable_plan) ... ok
+test_revision_conflicts_and_retries (operations.Operations.test_revision_conflicts_and_retries) ... ok
+test_submission_freezes_business_revision_before_agent_execution (operations.Operations.test_submission_freezes_business_revision_before_agent_execution) ... ok
+test_three_room_acceptance_and_hard_budget (operations.Operations.test_three_room_acceptance_and_hard_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.253s
+
+OK
+
+test_concurrent_claim_and_scoped_identifiers (test_exceptions.ArrivalExceptions.test_concurrent_claim_and_scoped_identifiers) ... ok
+test_fixed_teaching_calendar_with_legacy_horizon (test_exceptions.ArrivalExceptions.test_fixed_teaching_calendar_with_legacy_horizon) ... ok
+test_guarded_state_transitions_keep_inventory_unchanged (test_exceptions.ArrivalExceptions.test_guarded_state_transitions_keep_inventory_unchanged) ... ok
+test_original_arrival_notices_and_frozen_receipt (test_exceptions.ArrivalExceptions.test_original_arrival_notices_and_frozen_receipt) ... ok
+test_source_identity_and_old_receipts (test_exceptions.ArrivalExceptions.test_source_identity_and_old_receipts) ... ok
+test_compare_reconcile_and_export (test_finance.FinanceTests.test_compare_reconcile_and_export) ... ok
+test_incompatible_incomplete_and_changed_records (test_finance.FinanceTests.test_incompatible_incomplete_and_changed_records) ... ok
+test_actor_and_receipt_note_remain_text_on_the_printed_page (test_receipts.PrintedReceipts.test_actor_and_receipt_note_remain_text_on_the_printed_page) ... ok
+test_historical_print_uses_frozen_notice_after_catalog_changes (test_receipts.PrintedReceipts.test_historical_print_uses_frozen_notice_after_catalog_changes) ... ok
+test_legacy_receipt_renders_only_information_on_its_original_record (test_receipts.PrintedReceipts.test_legacy_receipt_renders_only_information_on_its_original_record) ... ok
+test_other_sessions_projects_and_nonreceipt_revisions_are_scoped (test_receipts.PrintedReceipts.test_other_sessions_projects_and_nonreceipt_revisions_are_scoped) ... ok
+test_two_partial_receipts_keep_per_lot_remaining_and_first_print (test_receipts.PrintedReceipts.test_two_partial_receipts_keep_per_lot_remaining_and_first_print) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.546s
+
+OK

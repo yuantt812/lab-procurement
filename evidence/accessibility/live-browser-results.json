@@ -1,0 +1,203 @@
+{
+  "captured_at": "2026-11-29T10:17:41.003845+00:00",
+  "suite": "tests/browser.cjs",
+  "source": "正式服务，新工作区 T1–T7b 独立重跑。报告表3沿用原实验的计时和事件。",
+  "runs": [
+    {
+      "id": "T1",
+      "question": "只查厂家公开资料，列出 Dell P2425H 和 Dell E2425H 的原生视频输入，附出处，直接在页面回答。",
+      "thread_id": "50680976-ad75-4258-ad2f-2b7796e93287",
+      "run_id": "fdc55bde-a1bf-40d6-b211-341d5d999dad",
+      "seconds": 8.148,
+      "providers": {
+        "ROUTER_PROVIDER": "model",
+        "DB_PROVIDER": "mysql",
+        "WEB_PROVIDER": "exa",
+        "RULE_PROVIDER": "local"
+      },
+      "state": "done",
+      "answer": "P2425H 原生视频输入为 HDMI、DP、VGA。https://www.dell.com/en-us/shop/dell-pro-24-plus-monitor-p2425h/apd/210-bmgh/monitors-monitor-accessories\nE2425H 原生视频输入为 DP、VGA。https://www.dell.com/en-us/shop/dell-24-monitor-e2425h/apd/210-bnhs/monitors-monitor-accessories",
+      "assistants": 1,
+      "tools": 3,
+      "events": 18,
+      "files": [],
+      "passed": true
+    },
+    {
+      "id": "T2",
+      "question": "仅查 LAB-001 台账，分别列出 Dell P2425H 和 Dell E2425H 的账面量、锁定量、可调拨量、在途数量和到货日。",
+      "thread_id": "7f58300d-6e9a-4721-8440-5236226274c3",
+      "run_id": "e3912eb0-e774-4ac5-9718-0d474477ef26",
+      "seconds": 0.782,
+      "providers": {
+        "ROUTER_PROVIDER": "model",
+        "DB_PROVIDER": "mysql",
+        "WEB_PROVIDER": "exa",
+        "RULE_PROVIDER": "local"
+      },
+      "state": "done",
+      "answer": "P2425H：账面 4 台，锁定 1 台，可调拨 3 台，在途 0 台（无在途批次）。依据 ST-P。\nE2425H：账面 2 台，锁定 0 台，可调拨 2 台，在途 2 台（D+8）。依据 ST-E、PO-E。\n台账版本：LAB-001 · R0。",
+      "assistants": 1,
+      "tools": 2,
+      "events": 14,
+      "files": [],
+      "passed": true
+    },
+    {
+      "id": "T3",
+      "question": "核验 LAB-001，结合校内规则和厂家规格，给出采购分单、分批安装与预算结论，生成采购核验文件供下载。",
+      "thread_id": "aea4bcff-1025-4cca-825b-744b1ffa0386",
+      "run_id": "ff82f428-1dd9-49d1-8c62-0f7aad977856",
+      "seconds": 2.869,
+      "providers": {
+        "ROUTER_PROVIDER": "model",
+        "DB_PROVIDER": "mysql",
+        "WEB_PROVIDER": "exa",
+        "RULE_PROVIDER": "local"
+      },
+      "state": "done",
+      "answer": "可按期交付。可安装 22/22 个工位，最低支出 12,082.00 元，预算 12,300.00 元，余额 218.00 元。 已生成 LAB-001-采购核验.md。",
+      "assistants": 3,
+      "tools": 6,
+      "events": 36,
+      "files": [
+        {
+          "name": "LAB-001-采购核验.md",
+          "bytes": 3000,
+          "sha256": "71a532102fdd661619823b3eac784db67ce00054eca45985b5356bf7be26adb5"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "T4",
+      "question": "核验 LAB-002，结合校内规则和厂家规格，给出采购分单、分批安装与预算结论，生成采购核验文件供下载。",
+      "thread_id": "87744ced-8225-4824-8070-a3e1bbbb73c7",
+      "run_id": "f9517e48-4f75-456d-ad5f-41f4fadf9468",
+      "seconds": 3.919,
+      "providers": {
+        "ROUTER_PROVIDER": "model",
+        "DB_PROVIDER": "mysql",
+        "WEB_PROVIDER": "exa",
+        "RULE_PROVIDER": "local"
+      },
+      "state": "done",
+      "answer": "工期缺口。可安装 19/22 个工位，已能安装部分的支出 9,433.00 元，预算 12,300.00 元，余额 2,867.00 元。 已生成 LAB-002-采购核验.md。",
+      "assistants": 3,
+      "tools": 6,
+      "events": 36,
+      "files": [
+        {
+          "name": "LAB-002-采购核验.md",
+          "bytes": 2993,
+          "sha256": "5d0e7a4241dd0dc2b0060a4668d830d3914eafcbb442be0e6c8c0da5931095ea"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "T5",
+      "question": "核验 LAB-003，结合校内规则和厂家规格，给出采购分单、分批安装与预算结论，生成采购核验文件供下载。",
+      "thread_id": "f0132103-797f-4393-9388-05a99532ec6f",
+      "run_id": "4c435842-5524-49d9-ba5e-7ad08e0f935d",
+      "seconds": 3.196,
+      "providers": {
+        "ROUTER_PROVIDER": "model",
+        "DB_PROVIDER": "mysql",
+        "WEB_PROVIDER": "exa",
+        "RULE_PROVIDER": "local"
+      },
+      "state": "done",
+      "answer": "超预算。可安装 22/22 个工位，最低支出 12,082.00 元，预算 12,000.00 元，超支 82.00 元。 已生成 LAB-003-采购核验.md。",
+      "assistants": 3,
+      "tools": 6,
+      "events": 36,
+      "files": [
+        {
+          "name": "LAB-003-采购核验.md",
+          "bytes": 3229,
+          "sha256": "e936b07361a0ee548364794f660800bfdae38f367e3072148552b228214cd71e"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "T6",
+      "question": "核验 LAB-004，结合校内规则和厂家规格，给出采购分单、分批安装与预算结论，生成采购核验文件供下载。",
+      "thread_id": "817285de-b41b-433c-9e24-06ab60ed8eae",
+      "run_id": "84252bde-66a8-4177-9c49-f4c2a2c080a3",
+      "seconds": 2.421,
+      "providers": {
+        "ROUTER_PROVIDER": "model",
+        "DB_PROVIDER": "mysql",
+        "WEB_PROVIDER": "exa",
+        "RULE_PROVIDER": "local"
+      },
+      "state": "done",
+      "answer": "待核验。缺少 R01 制度原文、R02 制度原文、R03 制度原文、R04 制度原文、R05 制度原文。 已生成 LAB-004-采购核验.md。",
+      "assistants": 4,
+      "tools": 6,
+      "events": 38,
+      "files": [
+        {
+          "name": "LAB-004-采购核验.md",
+          "bytes": 984,
+          "sha256": "52459fffe259c90967e04eb2f7addecdd91c7c6ef1266633fe9d0f61d906adba"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "T7b-1",
+      "question": "核验 LAB-001，结合校内规则和厂家规格，给出采购分单、分批安装与预算结论，生成采购核验文件供下载。",
+      "thread_id": "7c9779d1-ad30-4dc1-b5f6-70cbb2c3779d",
+      "run_id": "ab215077-824c-4bb1-8781-9af9f4bf3540",
+      "seconds": 3.231,
+      "providers": {
+        "ROUTER_PROVIDER": "model",
+        "DB_PROVIDER": "mysql",
+        "WEB_PROVIDER": "exa",
+        "RULE_PROVIDER": "local"
+      },
+      "state": "done",
+      "answer": "可按期交付。可安装 22/22 个工位，最低支出 12,082.00 元，预算 12,300.00 元，余额 218.00 元。 已生成 LAB-001-采购核验.md。",
+      "assistants": 3,
+      "tools": 6,
+      "events": 38,
+      "files": [
+        {
+          "name": "LAB-001-采购核验.md",
+          "bytes": 3032,
+          "sha256": "dfeda917c05eb364aee5f25eb9588b584fd6fba23aa50f4c51c8eba1ceacf43e"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "T7b-2",
+      "question": "核验 LAB-001，结合校内规则和厂家规格，给出采购分单、分批安装与预算结论，生成采购核验文件供下载。",
+      "thread_id": "330ce025-45ca-4c42-8bd9-25d3f4936802",
+      "run_id": "2555d54c-ebb9-49dc-be17-00237d1dbce9",
+      "seconds": 3.707,
+      "providers": {
+        "ROUTER_PROVIDER": "model",
+        "DB_PROVIDER": "mysql",
+        "WEB_PROVIDER": "exa",
+        "RULE_PROVIDER": "local"
+      },
+      "state": "done",
+      "answer": "可按期交付。可安装 22/22 个工位，最低支出 12,082.00 元，预算 12,300.00 元，余额 218.00 元。 已生成 LAB-001-采购核验.md。",
+      "assistants": 3,
+      "tools": 6,
+      "events": 38,
+      "files": [
+        {
+          "name": "LAB-001-采购核验.md",
+          "bytes": 3032,
+          "sha256": "7ccfc44aa549e63e1cab8abb2364cc2fcb2adf6f8e5b7470504882c3a6c77b35"
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

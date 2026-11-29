@@ -1,0 +1,386 @@
+{
+  "case": "LAB-005",
+  "providers": {
+    "ROUTER_PROVIDER": "model",
+    "DB_PROVIDER": "mysql",
+    "WEB_PROVIDER": "exa",
+    "RULE_PROVIDER": "local"
+  },
+  "runs": [
+    {
+      "run_id": "51d610cd-1ada-418b-8769-0d4b835c3446",
+      "case_id": "LAB-005",
+      "revision": 0,
+      "decision": "可按期交付",
+      "total": 1397500,
+      "budget": 1420000,
+      "balance": 22500,
+      "served": 32,
+      "demand": 32,
+      "thread_id": "1ddd6eac-f799-4d81-8858-a911d07b532d",
+      "finance_sha256": "7a104287df69c5a1d092bcb6c2d835fe9cc207068d15844eb47ca90fafc9168a",
+      "rooms": {}
+    },
+    {
+      "run_id": "34d55c7f-3441-41cb-b80f-9da2bef0af9e",
+      "case_id": "LAB-005",
+      "revision": 1,
+      "decision": "工期缺口",
+      "total": 812400,
+      "budget": 1420000,
+      "balance": 607600,
+      "served": 25,
+      "demand": 32,
+      "thread_id": "1ddd6eac-f799-4d81-8858-a911d07b532d",
+      "finance_sha256": "2fa4fc08833b46f3c40d079dd15d7da77b46fb60d357dd2c6e311104440a8b5a",
+      "rooms": {
+        "东楼考场": 7,
+        "实训工坊": 8,
+        "西楼制图": 10
+      },
+      "comparison": {
+        "before": {
+          "run_id": "51d610cd-1ada-418b-8769-0d4b835c3446",
+          "case_id": "LAB-005",
+          "revision": 0,
+          "decision": "可按期交付",
+          "total": 1397500,
+          "budget": 1420000,
+          "balance": 22500,
+          "served": 32,
+          "demand": 32
+        },
+        "after": {
+          "run_id": "34d55c7f-3441-41cb-b80f-9da2bef0af9e",
+          "case_id": "LAB-005",
+          "revision": 1,
+          "decision": "工期缺口",
+          "total": 812400,
+          "budget": 1420000,
+          "balance": 607600,
+          "served": 25,
+          "demand": 32
+        },
+        "delta": {
+          "total": -585100,
+          "budget": 0,
+          "balance": 585100,
+          "served": -7,
+          "demand": 0
+        },
+        "vendors": [
+          {
+            "vendor": "启衡",
+            "before": 898800,
+            "after": 192000,
+            "delta": -706800
+          },
+          {
+            "vendor": "星联",
+            "before": 155800,
+            "after": 301300,
+            "delta": 145500
+          },
+          {
+            "vendor": "运维组",
+            "before": 110000,
+            "after": 86200,
+            "delta": -23800
+          },
+          {
+            "vendor": "远桥",
+            "before": 232900,
+            "after": 232900,
+            "delta": 0
+          }
+        ],
+        "rooms": [
+          {
+            "room": "东楼考场",
+            "before": 14,
+            "after": 7,
+            "delta": -7
+          },
+          {
+            "room": "实训工坊",
+            "before": 8,
+            "after": 8,
+            "delta": 0
+          },
+          {
+            "room": "西楼制图",
+            "before": 10,
+            "after": 10,
+            "delta": 0
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "70087931-db25-4316-baeb-2f05b2a7241f",
+      "case_id": "LAB-005",
+      "revision": 2,
+      "decision": "工期缺口",
+      "total": 1075600,
+      "budget": 1420000,
+      "balance": 344400,
+      "served": 28,
+      "demand": 32,
+      "thread_id": "1ddd6eac-f799-4d81-8858-a911d07b532d",
+      "finance_sha256": "5f0b8b585a28867629d4575133764ffcccfc6b5e7f9b02ba722f60f1fdf20226",
+      "rooms": {
+        "东楼考场": 10,
+        "实训工坊": 8,
+        "西楼制图": 10
+      },
+      "comparison": {
+        "before": {
+          "run_id": "34d55c7f-3441-41cb-b80f-9da2bef0af9e",
+          "case_id": "LAB-005",
+          "revision": 1,
+          "decision": "工期缺口",
+          "total": 812400,
+          "budget": 1420000,
+          "balance": 607600,
+          "served": 25,
+          "demand": 32
+        },
+        "after": {
+          "run_id": "70087931-db25-4316-baeb-2f05b2a7241f",
+          "case_id": "LAB-005",
+          "revision": 2,
+          "decision": "工期缺口",
+          "total": 1075600,
+          "budget": 1420000,
+          "balance": 344400,
+          "served": 28,
+          "demand": 32
+        },
+        "delta": {
+          "total": 263200,
+          "budget": 0,
+          "balance": -263200,
+          "served": 3,
+          "demand": 0
+        },
+        "vendors": [
+          {
+            "vendor": "启衡",
+            "before": 192000,
+            "after": 310000,
+            "delta": 118000
+          },
+          {
+            "vendor": "星联",
+            "before": 301300,
+            "after": 436300,
+            "delta": 135000
+          },
+          {
+            "vendor": "运维组",
+            "before": 86200,
+            "after": 96400,
+            "delta": 10200
+          },
+          {
+            "vendor": "远桥",
+            "before": 232900,
+            "after": 232900,
+            "delta": 0
+          }
+        ],
+        "rooms": [
+          {
+            "room": "东楼考场",
+            "before": 7,
+            "after": 10,
+            "delta": 3
+          },
+          {
+            "room": "实训工坊",
+            "before": 8,
+            "after": 8,
+            "delta": 0
+          },
+          {
+            "room": "西楼制图",
+            "before": 10,
+            "after": 10,
+            "delta": 0
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "6f8437d7-e0c1-4781-9030-76ee4e7e4bd9",
+      "case_id": "LAB-005",
+      "revision": 3,
+      "decision": "工期缺口",
+      "total": 1075600,
+      "budget": 700000,
+      "balance": -375600,
+      "served": 28,
+      "demand": 32,
+      "funded_plan": {
+        "total": 668600,
+        "budget": 700000,
+        "balance": 31400,
+        "served": 23,
+        "demand": 32
+      },
+      "thread_id": "1ddd6eac-f799-4d81-8858-a911d07b532d",
+      "finance_sha256": "ff66a9d1ec50a30a478978bba239d6c4a1de5935cf4ac9ce804268b291d406cb",
+      "rooms": {
+        "东楼考场": 10,
+        "实训工坊": 8,
+        "西楼制图": 10
+      },
+      "comparison": {
+        "before": {
+          "run_id": "70087931-db25-4316-baeb-2f05b2a7241f",
+          "case_id": "LAB-005",
+          "revision": 2,
+          "decision": "工期缺口",
+          "total": 1075600,
+          "budget": 1420000,
+          "balance": 344400,
+          "served": 28,
+          "demand": 32
+        },
+        "after": {
+          "run_id": "6f8437d7-e0c1-4781-9030-76ee4e7e4bd9",
+          "case_id": "LAB-005",
+          "revision": 3,
+          "decision": "工期缺口",
+          "total": 1075600,
+          "budget": 700000,
+          "balance": -375600,
+          "served": 28,
+          "demand": 32,
+          "funded_plan": {
+            "total": 668600,
+            "budget": 700000,
+            "balance": 31400,
+            "served": 23,
+            "demand": 32
+          }
+        },
+        "delta": {
+          "total": 0,
+          "budget": -720000,
+          "balance": -720000,
+          "served": 0,
+          "demand": 0
+        },
+        "vendors": [
+          {
+            "vendor": "启衡",
+            "before": 310000,
+            "after": 310000,
+            "delta": 0
+          },
+          {
+            "vendor": "星联",
+            "before": 436300,
+            "after": 436300,
+            "delta": 0
+          },
+          {
+            "vendor": "运维组",
+            "before": 96400,
+            "after": 96400,
+            "delta": 0
+          },
+          {
+            "vendor": "远桥",
+            "before": 232900,
+            "after": 232900,
+            "delta": 0
+          }
+        ],
+        "rooms": [
+          {
+            "room": "东楼考场",
+            "before": 10,
+            "after": 10,
+            "delta": 0
+          },
+          {
+            "room": "实训工坊",
+            "before": 8,
+            "after": 8,
+            "delta": 0
+          },
+          {
+            "room": "西楼制图",
+            "before": 10,
+            "after": 10,
+            "delta": 0
+          }
+        ]
+      }
+    }
+  ],
+  "changes": [
+    {
+      "request_id": "327fbfa0-2807-47e3-990a-bbaf20c85a0f",
+      "kind": "quote_day",
+      "doc_id": "QH-P",
+      "note": "启衡来函确认车辆延至第四天到校，错过东楼第三天班次。",
+      "value": 4,
+      "revision": 1,
+      "ts": 1795947403.2018719,
+      "before": "D+2",
+      "after": "D+4"
+    },
+    {
+      "request_id": "710f13b8-1e45-4f02-b49d-bd249246c598",
+      "kind": "receipt",
+      "doc_id": "TX-P",
+      "note": "在途显示器提前到校，四台实收，其中一台因面板损坏拒收。",
+      "actor": "联考验收员",
+      "calendar_mode": "teaching_fixed",
+      "received": 4,
+      "rejected": 1,
+      "day": 3,
+      "project_start": "2026-11-21",
+      "arrival_notice": {
+        "origin_case": "LAB-005",
+        "doc_id": "TX-P",
+        "notice_no": "DH-1121-051",
+        "source_unit": "教学设备中心显示设备周转库",
+        "destination": "教学设备中心一楼集中收货台",
+        "sku": "P2425H",
+        "item_name": "P2425H 教学显示器",
+        "unit": "台",
+        "context": "课程情景到货通知"
+      },
+      "revision": 2,
+      "ts": 1795947407.084223,
+      "before": "待到货 4",
+      "after": "D+3 合格 3、拒收 1、待到货 0"
+    },
+    {
+      "request_id": "775be59d-265c-4d90-bbf6-a5890f3c1a87",
+      "kind": "budget",
+      "doc_id": "REQ-EXAM",
+      "note": "本轮财务只批付七千元，请核对可保留的工位。",
+      "value": 700000,
+      "revision": 3,
+      "ts": 1795947413.7224991,
+      "before": "14,200.00 元",
+      "after": "7,000.00 元"
+    }
+  ],
+  "screenshots": [
+    "桌面到货跟单.png",
+    "收货台账.png",
+    "核验对照.png",
+    "手机到货跟单.png"
+  ],
+  "browser_errors": [],
+  "mobile_viewport": [
+    390,
+    844
+  ]
+}

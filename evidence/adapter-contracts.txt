@@ -1,0 +1,7 @@
+test_binding_edition_and_citations (contracts.Contracts.test_binding_edition_and_citations) ... ok
+test_model_match_and_raw_content (contracts.Contracts.test_model_match_and_raw_content) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+OK

@@ -1,0 +1,26 @@
+{
+  "id": "T3",
+  "question": "核验 LAB-001，结合校内规则和厂家规格，给出采购分单、分批安装与预算结论，生成采购核验文件供下载。",
+  "thread_id": "abea23d4-7d99-493f-98d2-1e9ad6f1aae6",
+  "run_id": "1568c113-73f6-4397-8738-6e89505e0226",
+  "seconds": 2.474,
+  "providers": {
+    "ROUTER_PROVIDER": "model",
+    "DB_PROVIDER": "mysql",
+    "WEB_PROVIDER": "exa",
+    "RULE_PROVIDER": "local"
+  },
+  "state": "done",
+  "answer": "可按期交付。可安装 22/22 个工位，最低支出 12,082.00 元，预算 12,300.00 元，余额 218.00 元。 已生成 LAB-001-采购核验.md。",
+  "assistants": 3,
+  "tools": 6,
+  "events": 36,
+  "files": [
+    {
+      "name": "LAB-001-采购核验.md",
+      "bytes": 3000,
+      "sha256": "71a532102fdd661619823b3eac784db67ce00054eca45985b5356bf7be26adb5"
+    }
+  ],
+  "passed": true
+}

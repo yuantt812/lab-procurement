@@ -1,0 +1,25 @@
+{
+  "python": "3.12.16",
+  "platform": "arm64",
+  "dependencies": {
+    "deepagents": "0.5.7",
+    "langchain": "1.5.2",
+    "langgraph": "1.2.24",
+    "fastapi": "0.165.0",
+    "uvicorn": "0.55.0",
+    "pymysql": "1.2.4",
+    "scipy": "1.18.1"
+  },
+  "mysql_server": "8.4.13",
+  "grants": [
+    "GRANT USAGE ON *.* TO `lab_reader`@`127.0.0.1`",
+    "GRANT SELECT ON `procurement_lab`.* TO `lab_reader`@`127.0.0.1`"
+  ],
+  "model": "Qwen3-0.6B-Q8_0.gguf",
+  "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "data_sha256": "b560b1ec78fda74f40a85fafa4ac95b057ab818b725908ea61bc9a6dbf34b179",
+  "seed_files_sha256": {
+    "joint-exam.csv": "28e10421439d06b6b3e6c562843ec660ab0c0a5151231d909d8fb11df7c86ae0",
+    "ledger.csv": "b560b1ec78fda74f40a85fafa4ac95b057ab818b725908ea61bc9a6dbf34b179"
+  }
+}
