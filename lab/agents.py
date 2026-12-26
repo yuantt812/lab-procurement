@@ -2,7 +2,6 @@
 
 import json
 import os
-import re
 import uuid
 from contextlib import contextmanager
 
@@ -15,6 +14,8 @@ from langchain_core.tools import tool
 
 from . import policy, sources
 from .delivery import finish
+from .operations import BaselineMismatch
+from .routing import scope_of
 from .runtime import CURRENT, PARENT, call, digest
 
 DESCRIPTIONS = {
@@ -113,18 +114,11 @@ def choose(system, prompt, choices, field, demonstrations=()):
 def detect_intent():
     run = CURRENT.get()
     q = run.question
-    if re.search("采购|分单|预算|核验|安装安排", q):
-        hint = "mixed"
-    elif re.search("台账|库存|在途|锁定", q):
-        hint = "stock"
-    elif re.search("厂家|端口|视频输入|规格|接口", q):
-        hint = "web"
-    else:
-        hint = "other"
+    scope = scope_of(q)
     router = os.getenv("ROUTER_PROVIDER", "rules")
     if router == "rules":
-        run.emit("route", intent=hint, provider="rules")
-        return hint
+        run.emit("route", intent=scope.intent, provider="rules")
+        return scope.intent
     if router not in ("model", "deepseek"):
         raise ValueError("未注册的意图路由")
     system = "你负责判断用户要交付的最终成果。如果要报价、预算、安装、分单，选择综合采购。仅查现货或在途是库存台账，仅查公开型号参数是厂家规格。按示例选择一个类别。"
@@ -135,10 +129,7 @@ def detect_intent():
         ("如何做菜？", "other"),
     ]
     guess = choose(system, q, ["other", "stock", "mixed", "web"], "category", examples)
-    explicit = re.search("只查|仅查|只读|仅查询|只查询", q) or (
-        hint == "mixed" and re.search("采购|预算|分单", q)
-    )
-    intent = hint if explicit and hint != "other" else guess
+    intent = scope.intent if scope.explicit else guess
     run.emit("route", intent=intent, provider=router, proposed=guess, corrected=guess != intent)
     return intent
 
@@ -160,6 +151,8 @@ def business(name, fn, **args):
             with call("tool_start", name, args=args):
                 result = fn(**args)
         except (KeyError, ValueError, OSError, RuntimeError, StopIteration) as exc:
+            if isinstance(exc, BaselineMismatch):
+                run.errors["baseline"] = str(exc)
             # Avoid returning provider headers or secrets. Full external failures remain visible as types.
             detail = str(exc)[:140] if isinstance(exc, ValueError) else type(exc).__name__
             return {"error": detail}
@@ -295,7 +288,7 @@ def message(name, args):
 
 def complete(run, role):
     if role == "web":
-        return set(run.skills.get(role, {})) == set(sources.MODELS)
+        return set(run.skills.get(role, {})) == set(sources.target_models(run))
     if role == "rules":
         return not run.skills.get("_policy_conflicts") and set(run.skills.get(role, {})) == set(
             sources.CLAUSES
@@ -319,6 +312,8 @@ class ProcurementPolicy(BaseChatModel):
         return ChatResult(generations=[ChatGeneration(message=reply)])
 
     def supervise(self, run):
+        if run.final:
+            return AIMessage(content=run.final)
         if not run.intent:
             run.intent = detect_intent()
         active = run.skills.pop("_active", None)
@@ -328,6 +323,8 @@ class ProcurementPolicy(BaseChatModel):
             run.emit("call_end", name=role, call_id=active["id"], ok=ok)
             if not ok:
                 run.emit("evidence_gap", source=role, attempt=run.attempts[role])
+        if "baseline" in run.errors:
+            return message("publish_result", {})
         for role in ROUTES[run.intent]:
             n = run.attempts.get(role, 0)
             if complete(run, role) or n >= 2:
@@ -344,7 +341,7 @@ class ProcurementPolicy(BaseChatModel):
                 {"subagent_type": role, "description": DESCRIPTIONS[role] + " " + run.question},
             )
         if run.intent == "other":
-            run.final = "本工作台支持机房显示器规格、库存台账与采购核验，请指明任务或申请编号。"
+            run.final = "请明确要查厂家规格、查库存，还是生成采购分单。本次未启动核验。"
         return AIMessage(content=run.final) if run.final else message("publish_result", {})
 
     def specialist(self, run, messages):
@@ -358,7 +355,7 @@ class ProcurementPolicy(BaseChatModel):
             return message("query_ledger", {})
         if role == "rules":
             return message("find_clauses" if recent else "list_assistants", {})
-        left = [sku for sku in sources.MODELS if sku not in run.skills.get("web", {})]
+        left = [sku for sku in sources.target_models(run) if sku not in run.skills.get("web", {})]
         first = left[0]
         if len(left) > 1 and os.getenv("ROUTER_PROVIDER") in ("model", "deepseek"):
             with agent_parent(run):

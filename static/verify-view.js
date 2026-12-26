@@ -320,7 +320,7 @@ export function setupVerify(getState, selectCase, lockSelect) {
   $("compareSelect").onchange = showComparison;
   async function showFiles() {
     const { thread, run: rid, case_id: code } = current;
-    if (!rid || !current.done) return;
+    if (!rid || !current.done || current.outcome !== "done") return;
     const runBase = endpoint(current);
     const [files, analyses] = await Promise.allSettled([
       api(runBase + "/files"),

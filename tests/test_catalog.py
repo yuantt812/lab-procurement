@@ -46,6 +46,15 @@ class Catalog(unittest.TestCase):
         run.emit = Mock()
         return runtime.scope(run)
 
+    def test_single_product_does_not_query_or_cache_a_second_model(self):
+        with self.run_context() as run:
+            run.intent = "web"
+            run.question = "不查 E2425H，只查 P2425H 的原生接口。"
+            with patch("lab.sources._tavily_batch", return_value={}) as batch:
+                sources.tavily_specs("P2425H")
+                batch.assert_called_once_with(["P2425H"])
+        self.assertFalse(self.cache.exists())
+
     def test_fresh_cache_is_disclosed_and_holds_only_public_evidence(self):
         with self.run_context():
             first = sources.lookup("P2425H")

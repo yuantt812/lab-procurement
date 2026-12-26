@@ -106,6 +106,45 @@ def safe_child(directory, name):
     return result
 
 
+def note_name(path):
+    """Use one extension for storage and for matching a case note to its default."""
+    if path.suffix.casefold() != ".txt":
+        raise ValueError("仅接收 UTF-8 文本备注")
+    return path.with_suffix(".txt").name
+
+
+def note_files(folder):
+    # Older versions stored the original suffix. Prefer a newer canonical upload
+    # when both names exist, including on a case-sensitive file system.
+    result = {}
+    for path in sorted(folder.glob("*")):
+        if path.name.startswith(".") or path.is_symlink() or not path.is_file():
+            continue
+        try:
+            key = note_name(path)
+        except ValueError:
+            continue
+        if key not in result or path.name == key:
+            result[key] = path
+    return result
+
+
+def output_manifest(run):
+    """Only publish writes preceding the successful terminal event."""
+    result = {}
+    with closing(db()) as conn:
+        for row in conn.execute(
+            "SELECT payload FROM events WHERE run=? AND "
+            "json_extract(payload,'$.event') IN ('file_write','task_result') ORDER BY seq", (run,)
+        ):
+            item = json.loads(row[0])
+            if item["event"] == "task_result":
+                return result if item["state"] == "done" else {}
+            if item["area"] == "output" and item["name"].endswith(".md"):
+                result[item["name"]] = item
+    return {}
+
+
 def atomic(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as staged:

@@ -1,21 +1,27 @@
+python -m unittest discover -s tests -p 'contracts.py' -v
 test_binding_edition_and_citations (contracts.Contracts.test_binding_edition_and_citations) ... ok
 test_model_match_and_raw_content (contracts.Contracts.test_model_match_and_raw_content) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.003s
+Ran 2 tests in 0.002s
 
 OK
+
+python -m unittest discover -s tests -p 'portfolio.py' -v
 test_budget_boundaries_and_idempotent_seed (portfolio.PortfolioTests.test_budget_boundaries_and_idempotent_seed) ... ok
 test_combined_carrier_quota_affects_supplier_choice (portfolio.PortfolioTests.test_combined_carrier_quota_affects_supplier_choice) ... ok
 test_delivery_delay_creates_a_provable_seven_seat_gap (portfolio.PortfolioTests.test_delivery_delay_creates_a_provable_seven_seat_gap) ... ok
 test_hard_budget_compares_all_21_seat_alternatives (portfolio.PortfolioTests.test_hard_budget_compares_all_21_seat_alternatives) ... ok
 test_joint_exam_matches_independent_transport_oracle (portfolio.PortfolioTests.test_joint_exam_matches_independent_transport_oracle) ... ok
+test_ninety_delivery_stock_receipt_and_budget_combinations (portfolio.PortfolioTests.test_ninety_delivery_stock_receipt_and_budget_combinations) ... ok
 test_rejected_receipt_changes_nominal_and_funded_plans (portfolio.PortfolioTests.test_rejected_receipt_changes_nominal_and_funded_plans) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.263s
+Ran 7 tests in 2.978s
 
 OK
+
+python -m unittest discover -s tests -p 'operations.py' -v
 test_budget_funded_alternative_is_computed (operations.Operations.test_budget_funded_alternative_is_computed) ... ok
 test_carrier_quota_reprices_cross_model_allocation (operations.Operations.test_carrier_quota_reprices_cross_model_allocation) ... ok
 test_case_specific_uploads_are_isolated_within_a_session (operations.Operations.test_case_specific_uploads_are_isolated_within_a_session) ... ok
@@ -27,12 +33,35 @@ test_submission_freezes_business_revision_before_agent_execution (operations.Ope
 test_three_room_acceptance_and_hard_budget (operations.Operations.test_three_room_acceptance_and_hard_budget) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 1.341s
+Ran 9 tests in 1.461s
 
 OK
+
+python -m unittest discover -s tests -p 'test_*.py' -v
+test_case_note_overrides_global_and_snapshot_never_changes (test_boundaries.Boundaries.test_case_note_overrides_global_and_snapshot_never_changes) ... ok
+test_conflicting_or_negative_only_scope_needs_clarification (test_boundaries.Boundaries.test_conflicting_or_negative_only_scope_needs_clarification) ... ok
+test_direct_inventory_never_reads_quotes_or_poisons_the_next_purchase (test_boundaries.Boundaries.test_direct_inventory_never_reads_quotes_or_poisons_the_next_purchase) ... ok
+test_direct_stock_submission_detects_drift (test_boundaries.Boundaries.test_direct_stock_submission_detects_drift) ... ok
+test_direct_submission_pins_the_ledger_before_dispatch (test_boundaries.Boundaries.test_direct_submission_pins_the_ledger_before_dispatch) ... ok
+test_direct_submission_stops_if_quote_changes_while_queued (test_boundaries.Boundaries.test_direct_submission_stops_if_quote_changes_while_queued) ... ok
+test_done_with_missing_evidence_can_download_only_the_review_note (test_boundaries.Boundaries.test_done_with_missing_evidence_can_download_only_the_review_note) ... ok
+test_download_checks_the_recorded_output_digest (test_boundaries.Boundaries.test_download_checks_the_recorded_output_digest) ... ok
+test_explicit_mixed_request_still_produces_a_purchase (test_boundaries.Boundaries.test_explicit_mixed_request_still_produces_a_purchase) ... ok
+test_model_cannot_expand_a_stock_snapshot_into_unpinned_procurement (test_boundaries.Boundaries.test_model_cannot_expand_a_stock_snapshot_into_unpinned_procurement) ... ok
+test_model_proposal_is_recorded_and_explicit_scope_wins (test_boundaries.Boundaries.test_model_proposal_is_recorded_and_explicit_scope_wins) ... ok
+test_negated_terms_do_not_expand_the_requested_scope (test_boundaries.Boundaries.test_negated_terms_do_not_expand_the_requested_scope) ... ok
+test_new_session_web_query_never_opens_ledger (test_boundaries.Boundaries.test_new_session_web_query_never_opens_ledger) ... ok
+test_older_uppercase_uploads_remain_readable (test_boundaries.Boundaries.test_older_uppercase_uploads_remain_readable) ... ok
+test_request_for_one_model_stays_on_that_model (test_boundaries.Boundaries.test_request_for_one_model_stays_on_that_model) ... ok
+test_restart_after_report_write_blocks_both_exports (test_boundaries.Boundaries.test_restart_after_report_write_blocks_both_exports) ... ok
+test_unavailable_baseline_does_not_create_a_queued_task (test_boundaries.Boundaries.test_unavailable_baseline_does_not_create_a_queued_task) ... ok
+test_unrecorded_output_and_wrong_session_are_not_published (test_boundaries.Boundaries.test_unrecorded_output_and_wrong_session_are_not_published) ... ok
+test_upload_suffixes_are_copied_and_read_exactly_once (test_boundaries.Boundaries.test_upload_suffixes_are_copied_and_read_exactly_once) ... ok
+test_written_report_is_private_until_success (test_boundaries.Boundaries.test_written_report_is_private_until_success) ... ok
 test_expiry_or_modification_forces_new_request (test_catalog.Catalog.test_expiry_or_modification_forces_new_request) ... ok
 test_fresh_cache_is_disclosed_and_holds_only_public_evidence (test_catalog.Catalog.test_fresh_cache_is_disclosed_and_holds_only_public_evidence) ... ok
 test_long_cooldown_stops_retry_and_never_substitutes_an_archive (test_catalog.Catalog.test_long_cooldown_stops_retry_and_never_substitutes_an_archive) ... ok
+test_single_product_does_not_query_or_cache_a_second_model (test_catalog.Catalog.test_single_product_does_not_query_or_cache_a_second_model) ... ok
 test_concurrent_claim_and_scoped_identifiers (test_exceptions.ArrivalExceptions.test_concurrent_claim_and_scoped_identifiers) ... ok
 test_fixed_teaching_calendar_with_legacy_horizon (test_exceptions.ArrivalExceptions.test_fixed_teaching_calendar_with_legacy_horizon) ... ok
 test_guarded_state_transitions_keep_inventory_unchanged (test_exceptions.ArrivalExceptions.test_guarded_state_transitions_keep_inventory_unchanged) ... ok
@@ -57,6 +86,6 @@ test_wrong_page_or_partial_table_is_not_usable (test_services.Providers.test_wro
 test_wrong_source_or_invalid_citation (test_services.Providers.test_wrong_source_or_invalid_citation) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 1.094s
+Ran 46 tests in 6.810s
 
 OK

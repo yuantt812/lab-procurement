@@ -1,0 +1,114 @@
+[
+  {
+    "question": "仅查 LAB-001 的库存和在途数量，不需要预算。",
+    "extension": null,
+    "roles": [
+      "ledger"
+    ],
+    "tools": 2,
+    "events": 13,
+    "cursors": [
+      0
+    ],
+    "files": 0,
+    "finance_http": 409,
+    "passed": true
+  },
+  {
+    "question": "只查 LAB-001 的库存，不用生成采购单。",
+    "extension": null,
+    "roles": [
+      "ledger"
+    ],
+    "tools": 2,
+    "events": 13,
+    "cursors": [
+      0
+    ],
+    "files": 0,
+    "finance_http": 409,
+    "passed": true
+  },
+  {
+    "question": "仅查厂家公开资料中两款显示器的接口，不用查库存。",
+    "extension": null,
+    "roles": [
+      "web"
+    ],
+    "tools": 3,
+    "events": 18,
+    "cursors": [
+      0
+    ],
+    "files": 0,
+    "finance_http": 409,
+    "passed": true
+  },
+  {
+    "question": "仅查库存，同时生成采购分单。",
+    "extension": null,
+    "roles": [],
+    "tools": 0,
+    "events": 4,
+    "cursors": [
+      0
+    ],
+    "files": 0,
+    "finance_http": 409,
+    "passed": true
+  },
+  {
+    "question": "核验 LAB-001 并生成采购分单",
+    "extension": "txt",
+    "roles": [
+      "ledger",
+      "rules",
+      "web"
+    ],
+    "tools": 6,
+    "events": 41,
+    "cursors": [
+      0,
+      8
+    ],
+    "files": 1,
+    "finance_http": 200,
+    "passed": true
+  },
+  {
+    "question": "核验 LAB-001 并生成采购分单",
+    "extension": "TXT",
+    "roles": [
+      "ledger",
+      "rules",
+      "web"
+    ],
+    "tools": 6,
+    "events": 41,
+    "cursors": [
+      0,
+      8
+    ],
+    "files": 1,
+    "finance_http": 200,
+    "passed": true
+  },
+  {
+    "question": "核验 LAB-001 并生成采购分单",
+    "extension": "Txt",
+    "roles": [
+      "ledger",
+      "rules",
+      "web"
+    ],
+    "tools": 6,
+    "events": 41,
+    "cursors": [
+      0,
+      8
+    ],
+    "files": 1,
+    "finance_http": 200,
+    "passed": true
+  }
+]

@@ -4,9 +4,9 @@ from datetime import datetime, timezone
 
 from . import policy
 from .operations import canonical
-from .runtime import CURRENT, digest
+from .runtime import CURRENT, digest, note_files
 from .solver import solve
-from .sources import MODELS, ledger_from_file
+from .sources import MODELS, ledger_from_file, target_models
 
 
 def money(cents):
@@ -88,10 +88,12 @@ def finish():
         public.append(f"本次复用 Tavily 于 {captured} 取得的厂家规格，未重新请求网页。")
     elif have.get("_tavily_delay") and len(specs) < len(MODELS):
         public.append(f"Tavily 限流，服务建议等待 {have['_tavily_delay']} 秒后重试。")
+    if run.intent == "stock" and "baseline" in run.errors:
+        return "待核验。" + run.errors["baseline"]
     if run.intent in ("web", "stock"):
         lines = public if run.intent == "web" else (inventory(rows) if rows else [])
         missing = (
-            [m for m in MODELS if m not in specs]
+            [m for m in target_models(run) if m not in specs]
             if run.intent == "web"
             else ([] if rows else ["库存单据"])
         )
@@ -123,10 +125,13 @@ def finish():
         json.dumps(checked, ensure_ascii=False, indent=2).encode(),
     )
     notes = []
-    for path in sorted((run.root / "input").glob("*.txt")):
+    for path in sorted(note_files(run.root / "input").values()):
         notes.append(run.file("read", "input", path.name).decode("utf8"))
     lines = [f"# {run.case} 教学机房采购核验", "", "## 核验结论", ""]
-    if missing or conflicts:
+    if "baseline" in run.errors:
+        answer = "待核验。" + run.errors["baseline"]
+        lines.append(answer)
+    elif missing or conflicts:
         answer = "待核验。"
         if missing:
             answer += "缺少 " + "、".join(missing) + "。"

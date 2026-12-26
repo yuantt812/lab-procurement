@@ -1,20 +1,20 @@
 {
-  "source_tree_sha256": "d56a0a6abe66f4b16dfb480506ed2abfbd9429ebf598c1ef5aa749721a3574f7",
+  "source_tree_sha256": "a674660fbe95659aaba46689a5909bd26e935f2c06889defd33e6b77721c4f74",
   "source_tree_scope": "lab, static, data, tests, deployment, .gitignore, .env.example, requirements.lock, 启动演示.command. For each sorted relative POSIX path: UTF-8 path, NUL byte, then binary SHA-256 of content. Excludes caches, documentation and evidence.",
   "clean_python": "Python 3.12.16",
   "pip_check": "No broken requirements found.",
-  "configuration": "Copied .env.example into the extracted project. The local portable application was started from this copy.",
+  "configuration": "在仅含发布文件的副本中按 requirements.lock 创建独立环境，复制 .env.example 为 .env，启动便携配置。",
   "runs": [
     {
       "id": "T1",
-      "run_id": "c01561ae-6f51-488a-882f-1fd324d743cb",
+      "run_id": "775dd65f-2f51-499d-8461-07f2a84475fd",
       "providers": {
         "ROUTER_PROVIDER": "rules",
         "DB_PROVIDER": "portable",
         "WEB_PROVIDER": "snapshot",
         "RULE_PROVIDER": "local"
       },
-      "seconds": 0.162,
+      "seconds": 0.218,
       "assistants": 1,
       "tools": 3,
       "events": 18,
@@ -23,14 +23,14 @@
     },
     {
       "id": "T2",
-      "run_id": "6808cd3a-abfb-402c-ac70-80e5c6e83d8d",
+      "run_id": "078488aa-3ff5-4c02-ba8c-a2876a436c43",
       "providers": {
         "ROUTER_PROVIDER": "rules",
         "DB_PROVIDER": "portable",
         "WEB_PROVIDER": "snapshot",
         "RULE_PROVIDER": "local"
       },
-      "seconds": 0.112,
+      "seconds": 0.191,
       "assistants": 1,
       "tools": 2,
       "events": 13,
@@ -39,14 +39,14 @@
     },
     {
       "id": "T3",
-      "run_id": "a15893c1-fc2d-4b3b-a7c6-304abb5103f4",
+      "run_id": "7eb4f810-7486-4627-9b74-b411321e8be0",
       "providers": {
         "ROUTER_PROVIDER": "rules",
         "DB_PROVIDER": "portable",
         "WEB_PROVIDER": "snapshot",
         "RULE_PROVIDER": "local"
       },
-      "seconds": 0.209,
+      "seconds": 0.292,
       "assistants": 3,
       "tools": 6,
       "events": 39,
@@ -61,14 +61,14 @@
     },
     {
       "id": "T4",
-      "run_id": "4dadd55b-0ec9-48ef-b0bb-a866821a984f",
+      "run_id": "c86bd168-ac4d-452d-9d6f-6df64a769a85",
       "providers": {
         "ROUTER_PROVIDER": "rules",
         "DB_PROVIDER": "portable",
         "WEB_PROVIDER": "snapshot",
         "RULE_PROVIDER": "local"
       },
-      "seconds": 0.277,
+      "seconds": 0.517,
       "assistants": 3,
       "tools": 6,
       "events": 39,
@@ -83,14 +83,14 @@
     },
     {
       "id": "T5",
-      "run_id": "744d8ea8-d452-4b9e-af9e-df5e5a015b1d",
+      "run_id": "72b2ee3c-4222-48b2-b44e-6498dab2bd13",
       "providers": {
         "ROUTER_PROVIDER": "rules",
         "DB_PROVIDER": "portable",
         "WEB_PROVIDER": "snapshot",
         "RULE_PROVIDER": "local"
       },
-      "seconds": 0.194,
+      "seconds": 0.621,
       "assistants": 3,
       "tools": 6,
       "events": 39,
@@ -105,14 +105,14 @@
     },
     {
       "id": "T6",
-      "run_id": "8aaa0bd5-7081-455c-b951-32ab8611d1ad",
+      "run_id": "4ef03183-dcb5-4422-89cf-181b82ebae36",
       "providers": {
         "ROUTER_PROVIDER": "rules",
         "DB_PROVIDER": "portable",
         "WEB_PROVIDER": "snapshot",
         "RULE_PROVIDER": "local"
       },
-      "seconds": 0.171,
+      "seconds": 0.222,
       "assistants": 4,
       "tools": 6,
       "events": 39,
@@ -127,14 +127,14 @@
     },
     {
       "id": "T7b-1",
-      "run_id": "e079879a-f956-49c4-9530-9da23de5a910",
+      "run_id": "56a32ac3-f8a3-4338-8405-eb0c6853d4a6",
       "providers": {
         "ROUTER_PROVIDER": "rules",
         "DB_PROVIDER": "portable",
         "WEB_PROVIDER": "snapshot",
         "RULE_PROVIDER": "local"
       },
-      "seconds": 0.254,
+      "seconds": 0.779,
       "assistants": 3,
       "tools": 6,
       "events": 41,
@@ -149,14 +149,14 @@
     },
     {
       "id": "T7b-2",
-      "run_id": "25ce447e-0a59-4243-93ea-879dabdbbf27",
+      "run_id": "fd07b575-5d54-4b3a-928e-5ea6d8611bb1",
       "providers": {
         "ROUTER_PROVIDER": "rules",
         "DB_PROVIDER": "portable",
         "WEB_PROVIDER": "snapshot",
         "RULE_PROVIDER": "local"
       },
-      "seconds": 0.285,
+      "seconds": 0.709,
       "assistants": 3,
       "tools": 6,
       "events": 41,

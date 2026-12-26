@@ -16,6 +16,10 @@ class Conflict(ValueError):
     pass
 
 
+class BaselineMismatch(ValueError):
+    """Re-reading a source cannot repair a missing or changed baseline."""
+
+
 def canonical(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
 
@@ -122,6 +126,24 @@ def ensure_base(thread, case):
         db.execute("INSERT OR IGNORE INTO operations_base VALUES (?,?,?,?)", (*pair, provider, canonical(rows)))
 
 
+def pin_submission(thread, case, intent):
+    """Pin a direct API request even if the client never opened the case."""
+    if intent == "mixed":
+        ensure_base(thread, case)
+    snapshot = freeze(thread, case)
+    if intent == "stock" and "base_stock_sha256" not in snapshot:
+        # A stock-only request must not fetch quotes or register a partial
+        # operations_base that a subsequent purchase might treat as complete.
+        rows = ledger.fetch(runtime.DATA, case, True)
+        if not rows:
+            raise ValueError("未找到库存基线")
+        snapshot.update(
+            provider=os.getenv("DB_PROVIDER", "portable"),
+            base_stock_sha256=runtime.digest(canonical(rows)),
+        )
+    return snapshot
+
+
 def effective(rows, history, stock_only=False):
     for event in history:
         if stock_only and event["kind"] != "receipt":
@@ -135,14 +157,18 @@ def effective(rows, history, stock_only=False):
 
 def read_source(run, stock_only):
     pinned = run.case_snapshot
+    hash_key = "base_stock_sha256" if stock_only else "base_sha256"
+    if not pinned.get(hash_key):
+        raise BaselineMismatch("提交时未登记台账基线，请打开案例后重新核验。")
     try:
         rows = ledger.fetch(runtime.DATA, run.case, stock_only)
     except (sqlite3.Error, pymysql.MySQLError) as exc:
         raise ValueError("未取得数据库原始台账") from exc
-    hash_key = "base_stock_sha256" if stock_only else "base_sha256"
-    if pinned.get(hash_key):
-        if os.getenv("DB_PROVIDER", "portable") != pinned["provider"] or runtime.digest(canonical(rows)) != pinned[hash_key]:
-            raise ValueError("本次申请的原始数据源与冻结基线不符，请核对后再运行")
+    if (
+        os.getenv("DB_PROVIDER", "portable") != pinned["provider"]
+        or runtime.digest(canonical(rows)) != pinned[hash_key]
+    ):
+        raise BaselineMismatch("原始台账与提交时的基线不符，请核对数据来源与变更记录。")
     return effective(rows, pinned.get("history", []), stock_only)
 
 

@@ -5,10 +5,11 @@ import sqlite3
 import uuid
 from contextlib import asynccontextmanager
 from typing import Literal
+from urllib.parse import quote
 
 import pymysql
 from fastapi import FastAPI, HTTPException, Query, UploadFile, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, model_validator
 
@@ -17,6 +18,7 @@ from .agents import execute
 from .arrival_notices import BUSINESS_DAY, project_metadata
 from .finance import router as finance_router
 from .receipts import router as receipts_router
+from .routing import scope_of
 
 JOBS = set()
 
@@ -172,11 +174,10 @@ async def upload(thread: uuid.UUID, file: UploadFile, case_id: str | None = None
             raise HTTPException(404, "案例不存在")
         folder = folder / case_id
     try:
-        path = runtime.safe_child(folder, file.filename or "")
+        supplied = runtime.safe_child(folder, file.filename or "")
+        path = runtime.safe_child(folder, runtime.note_name(supplied))
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
-    if path.suffix.lower() != ".txt":
-        raise HTTPException(400, "仅接收 UTF-8 文本备注")
     content = await file.read(65537)
     if len(content) > 65536:
         raise HTTPException(413, "备注超过 64 KiB")
@@ -225,7 +226,13 @@ async def submit(thread: uuid.UUID, body: Input):
     case = body.case_id.upper() if body.case_id else next(iter(named), "LAB-001")
     if case not in ledger.CASES:
         raise HTTPException(404, "案例不存在")
-    snapshot = operations.freeze(str(thread), case)
+    intent = scope_of(q).intent
+    try:
+        snapshot = await asyncio.to_thread(operations.pin_submission, str(thread), case, intent)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except (sqlite3.Error, pymysql.MySQLError) as exc:
+        raise HTTPException(503, "无法固定本案例的台账基线，请稍后重试") from exc
     rid = runtime.new_run(str(thread), q)
     root = folder / "runs" / rid
     for area in ("input", "work", "output"):
@@ -233,8 +240,8 @@ async def submit(thread: uuid.UUID, body: Input):
     run = runtime.Run(str(thread), rid, case, q, root, case_snapshot=snapshot)
     run.file("write", "input", "case-revision.json", operations.canonical(snapshot))
     uploads = folder / "uploads"
-    notes = {p.name: p for p in uploads.glob("*.txt")}
-    notes.update({p.name: p for p in (uploads / case).glob("*.txt")})
+    notes = runtime.note_files(uploads)
+    notes.update(runtime.note_files(uploads / case))
     for name, path in sorted(notes.items()):
         run.file("write", "input", name, path.read_bytes())
     runtime.SIGNALS[rid] = (asyncio.get_running_loop(), asyncio.Event())
@@ -256,27 +263,45 @@ def info(thread: uuid.UUID, rid: uuid.UUID):
     return owned(thread, rid)
 
 
+def verified_output(folder, name, record):
+    try:
+        path = runtime.safe_child(folder, name)
+        body = path.read_bytes()
+    except (OSError, ValueError):
+        return None
+    if len(body) != record["bytes"] or runtime.digest(body) != record["sha256"]:
+        return None
+    return body
+
+
 @app.get("/api/sessions/{thread}/runs/{rid}/files")
 def files(thread: uuid.UUID, rid: uuid.UUID):
-    owned(thread, rid)
+    if owned(thread, rid)["state"] != "done":
+        return []
     folder = session_dir(thread) / "runs" / str(rid) / "output"
     return [
-        {"name": p.name, "bytes": p.stat().st_size, "sha256": runtime.digest(p.read_bytes())}
-        for p in sorted(folder.glob("*.md"))
-        if not p.is_symlink()
+        {"name": name, "bytes": record["bytes"], "sha256": record["sha256"]}
+        for name, record in sorted(runtime.output_manifest(str(rid)).items())
+        if verified_output(folder, name, record) is not None
     ]
 
 
 @app.get("/api/sessions/{thread}/runs/{rid}/files/{name}")
 def download(thread: uuid.UUID, rid: uuid.UUID, name: str):
-    owned(thread, rid)
-    try:
-        path = runtime.safe_child(session_dir(thread) / "runs" / str(rid) / "output", name)
-    except ValueError as exc:
-        raise HTTPException(400, str(exc)) from exc
-    if not path.is_file() or path.suffix != ".md":
+    if owned(thread, rid)["state"] != "done":
+        raise HTTPException(409, "核验没有成功结束，不能下载文件")
+    record = runtime.output_manifest(str(rid)).get(name)
+    if record is None:
         raise HTTPException(404, "交付文件不存在")
-    return FileResponse(path, media_type="text/markdown", filename=path.name)
+    folder = session_dir(thread) / "runs" / str(rid) / "output"
+    body = verified_output(folder, name, record)
+    if body is None:
+        raise HTTPException(409, "交付文件缺失或与写入摘要不一致，请重新核验")
+    # Send the verified bytes, even if another process later replaces the path.
+    return Response(body, media_type="text/markdown", headers={
+        "Content-Disposition": "attachment; filename*=UTF-8''" + quote(name, safe=""),
+        "Cache-Control": "no-store",
+    })
 
 
 @app.websocket("/ws/{thread}/{rid}")

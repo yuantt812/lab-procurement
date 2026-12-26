@@ -12,6 +12,7 @@ from contextlib import nullcontext
 from urllib.parse import urlparse
 
 from . import catalog, ledger, operations, policy
+from .routing import split_request
 from .runtime import CURRENT, DATA, digest
 
 MODELS = {"P2425H": "210-bmgh", "E2425H": "210-bnhs"}
@@ -211,6 +212,16 @@ def parse_spec(sku, url, body, method):
     }
 
 
+def target_models(run):
+    """A specification question can target one product. A purchase needs the full catalog."""
+    if run.intent == "web":
+        text, _ = split_request(run.question)
+        requested = [sku for sku in MODELS if re.search(rf"\b{sku}\b", text, re.I | re.ASCII)]
+        if requested:
+            return requested
+    return list(MODELS)
+
+
 def tavily_specs(sku):
     """Batch both products, with optional, explicitly disclosed reuse of public data."""
     run = CURRENT.get(None)
@@ -226,7 +237,7 @@ def tavily_specs(sku):
             time.sleep(wait + 0.2)
     targets = [sku]
     if run:
-        targets += [s for s in MODELS if s != sku and s not in run.skills.get("web", {})]
+        targets += [s for s in target_models(run) if s != sku and s not in run.skills.get("web", {})]
     # Do not let simultaneous keyless sessions spend each other's second request
     # (Extract). The lock protects only the network batch, never the cooldown.
     ttl = min(86400, max(0, int(os.getenv("TAVILY_CACHE_SECONDS") or "0"))) if run else 0

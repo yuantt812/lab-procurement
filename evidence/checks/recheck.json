@@ -1,0 +1,177 @@
+{
+  "version": "v1.1.1",
+  "model": "deepseek-flash",
+  "direct_scope": {
+    "question": "仅查 LAB-001 的库存和在途数量，不需要预算。",
+    "proposed": "stock",
+    "intent": "stock",
+    "corrected": false,
+    "model": "deepseek-flash",
+    "roles": [
+      "ledger"
+    ],
+    "tools": [
+      "query_ledger",
+      "publish_result"
+    ],
+    "sources": [
+      "mysql"
+    ],
+    "events": 14,
+    "files": 0,
+    "finance_http": 409,
+    "started_at": "2026-12-26T14:29:07Z",
+    "passed": true
+  },
+  "browser": {
+    "configuration": "MySQL、RAGFlow、DeepSeek Flash。隔离目录中用原 T3 请求对应的厂家摘录，T2 不查网页，T8 使用仅修改 R04 的对照库。用时为单次点击至页面终态。",
+    "tavily_cache_seconds": 36000,
+    "runs": [
+      {
+        "id": "T1",
+        "seconds": 1.416,
+        "assistants": 1,
+        "tools": 3,
+        "events": 19,
+        "answer": "P2425H 原生视频输入为 HDMI、DP、VGA。https://www.dell.com/en-us/shop/dell-pro-24-plus-monitor-p2425h/apd/210-bmgh/monitors-monitor-accessories\nE2425H 原生视频输入为 DP、VGA。https://www.dell.com/en-us/shop/dell-24-monitor-e2425h/apd/210-bnhs/monitors-monitor-accessories\n本次复用 Tavily 于 2026-12-26 06:00 UTC 取得的厂家规格，未重新请求网页。",
+        "passed": true,
+        "started_at": "2026-12-26T14:29:12Z",
+        "roles": [
+          "web"
+        ],
+        "sources": [
+          "tavily / cache_hit"
+        ],
+        "files": 0,
+        "finance_http": null
+      },
+      {
+        "id": "T2",
+        "seconds": 0.791,
+        "assistants": 1,
+        "tools": 2,
+        "events": 14,
+        "answer": "P2425H：账面 4 台，锁定 1 台，可调拨 3 台，在途 0 台（无在途批次）。依据 ST-P。\nE2425H：账面 2 台，锁定 0 台，可调拨 2 台，在途 2 台（D+8）。依据 ST-E、PO-E。\n台账版本：LAB-001 · R0。",
+        "passed": true,
+        "started_at": "2026-12-26T14:29:17Z",
+        "roles": [
+          "ledger"
+        ],
+        "sources": [
+          "mysql"
+        ],
+        "files": 0,
+        "finance_http": null
+      },
+      {
+        "id": "T3",
+        "seconds": 2.016,
+        "assistants": 3,
+        "tools": 6,
+        "events": 40,
+        "answer": "可按期交付。可安装 22/22 个工位，最低支出 12,082.00 元，预算 12,300.00 元，余额 218.00 元。 已生成 LAB-001-采购核验.md。",
+        "passed": true,
+        "started_at": "2026-12-26T14:29:22Z",
+        "roles": [
+          "ledger",
+          "rules",
+          "web"
+        ],
+        "sources": [
+          "mysql",
+          "ragflow / list_assistants",
+          "ragflow / retrieval",
+          "tavily / cache_hit"
+        ],
+        "files": 1,
+        "finance_http": 200
+      },
+      {
+        "id": "T6",
+        "seconds": 2.221,
+        "assistants": 4,
+        "tools": 8,
+        "events": 53,
+        "answer": "待核验。缺少 R01 制度原文、R02 制度原文、R03 制度原文、R04 制度原文、R05 制度原文。当前核算器仅支持已复核的 V1 制度。请复核制度后再核算。 已生成 LAB-004-采购核验.md。",
+        "passed": true,
+        "started_at": "2026-12-26T14:29:28Z",
+        "roles": [
+          "ledger",
+          "rules",
+          "rules",
+          "web"
+        ],
+        "sources": [
+          "mysql",
+          "ragflow / list_assistants",
+          "ragflow / retrieval",
+          "ragflow / list_assistants",
+          "ragflow / retrieval",
+          "tavily / cache_hit"
+        ],
+        "files": 1,
+        "finance_http": 409
+      },
+      {
+        "id": "T8",
+        "seconds": 4.585,
+        "assistants": 4,
+        "tools": 8,
+        "events": 53,
+        "answer": "待核验。R04 条款与已复核的 V1 制度不一致。请复核制度后再核算。 已生成 LAB-001-采购核验.md。",
+        "passed": true,
+        "started_at": "2026-12-26T14:29:41Z",
+        "roles": [
+          "ledger",
+          "rules",
+          "rules",
+          "web"
+        ],
+        "sources": [
+          "mysql",
+          "ragflow / list_assistants",
+          "ragflow / retrieval",
+          "ragflow / list_assistants",
+          "ragflow / retrieval",
+          "tavily / cache_hit"
+        ],
+        "files": 1,
+        "finance_http": 409
+      }
+    ]
+  },
+  "fresh_t3": {
+    "configuration": "修订期间关闭缓存后单独执行 T3。Tavily 免密钥服务未取得实时网页，测试记录不计入通过的用例。",
+    "tavily_cache_seconds": 0,
+    "runs": [
+      {
+        "started_at": "2026-12-26T14:16:47Z",
+        "events": 34,
+        "assistants": 3,
+        "tools": 5,
+        "tavily_http": 429,
+        "retry_after_seconds": 600,
+        "rate_limit_event": 24,
+        "finance_http": 409,
+        "files": 1,
+        "answer": "待核验。缺少 P2425H 厂家接口、E2425H 厂家接口。 已生成 LAB-001-采购核验.md。",
+        "fresh_search_passed": false,
+        "incomplete_evidence_blocked": true
+      },
+      {
+        "started_at": "2026-12-26T14:27:02Z",
+        "events": 34,
+        "assistants": 3,
+        "tools": 5,
+        "tavily_http": 429,
+        "retry_after_seconds": 600,
+        "rate_limit_event": 24,
+        "finance_http": 409,
+        "files": 1,
+        "answer": "待核验。缺少 P2425H 厂家接口、E2425H 厂家接口。 已生成 LAB-001-采购核验.md。",
+        "fresh_search_passed": false,
+        "incomplete_evidence_blocked": true
+      }
+    ]
+  }
+}

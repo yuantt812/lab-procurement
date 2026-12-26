@@ -51,6 +51,16 @@ def verify_source():
     assert digest.hexdigest() == record["source_tree_sha256"], "源码与解压复跑时的版本不同"
     assert [item["id"] for item in record["runs"] if item["passed"]] == RUNS[:-1]
     assert record["ui_checks"]["passed"] and not record["ui_checks"]["errors"]
+    scenarios = load(BASE, "checks/boundaries.json")
+    assert [x["roles"] for x in scenarios[:4]] == [["ledger"], ["ledger"], ["web"], []]
+    assert [x["extension"] for x in scenarios[4:]] == ["txt", "TXT", "Txt"]
+    for row in scenarios:
+        if row["extension"]:
+            assert row["cursors"] == [0, 8] and row["files"] == 1 and row["finance_http"] == 200
+            assert row["roles"] == ["ledger", "rules", "web"]
+        else:
+            assert row["files"] == 0 and row["finance_http"] == 409
+        assert row["passed"]
     print("源码与便携环境复跑版本一致。")
 
 

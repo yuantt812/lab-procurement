@@ -2,7 +2,7 @@
 
 from collections import defaultdict, deque
 from dataclasses import dataclass
-from itertools import combinations
+from itertools import combinations, product
 import json
 import math
 import os
@@ -143,6 +143,43 @@ class PortfolioTests(unittest.TestCase):
 
     def baseline_rooms(self, rows):
         return {row["room"]: row["qty"] for row in rows if row["kind"] == "room"}
+
+    def compare_objectives(self, rows, budget):
+        """Enumerate seat splits from most to fewest. Compare all three optima."""
+        rooms = self.baseline_rooms(rows)
+        splits = product(*(range(n + 1) for n in rooms.values()))
+        best = None
+        for counts in sorted(splits, key=sum, reverse=True):
+            if best and sum(counts) < best[0]:
+                break
+            price = independent_price(
+                rows, self.specs, dict(zip(rooms, counts)), math.inf if budget is None else budget
+            )
+            if price is not None:
+                candidate = (sum(counts), *price)
+                best = candidate if best is None else min(best, candidate)
+        plan = solve(rows, self.specs, budget_limit=budget)
+        bought = sum(
+            lot["qty"] for batch in plan["batches"] for lot in batch["picked"] if lot["kind"] == "offer"
+        )
+        self.assertEqual((plan["served"], bought, plan["total"]), best)
+
+    def test_ninety_delivery_stock_receipt_and_budget_combinations(self):
+        from lab.operations import project
+
+        for day, locked, budget in product((3, 4, 5, 6, 8, 12), (0, 1, 3), (None, 1200000, 1119900, 1119899)):
+            with self.subTest(day=day, locked=locked, budget=budget):
+                rows = self.fetch("LAB-001")
+                docs = {r["doc_id"]: r for r in rows}
+                docs["B-P"]["day_no"], docs["ST-P"]["locked_qty"] = day, locked
+                self.compare_objectives(rows, budget)
+        for quota, rejected, budget in product((10, 11, 13), (0, 2, 4), (None, 1420000)):
+            with self.subTest(quota=quota, rejected=rejected, budget=budget):
+                rows = self.fetch("LAB-005")
+                next(r for r in rows if r["doc_id"] == "QH-CAP")["qty"] = quota
+                project(rows, {"kind": "receipt", "doc_id": "TX-E", "revision": 1,
+                               "day": 8, "received": 4, "rejected": rejected})
+                self.compare_objectives(rows, budget)
 
     def test_joint_exam_matches_independent_transport_oracle(self):
         rows = self.fetch("LAB-005")
