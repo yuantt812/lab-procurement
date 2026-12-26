@@ -1,6 +1,6 @@
 # 机房采购核验助手
 
-[报告 PDF](https://github.com/yuantt812/lab-procurement/releases/download/v1.1.0/course-report.pdf "下载 15 页课程报告") · [提交包 ZIP](https://github.com/yuantt812/lab-procurement/releases/download/v1.1.0/course-submission.zip "下载课程报告和项目源码") · [文档](docs/README.md) · [实测](evidence/README.md)
+[报告 PDF](https://github.com/yuantt812/lab-procurement/releases/download/v1.1.0/course-report.pdf "下载 15 页课程报告") · [可编辑 Word](https://github.com/yuantt812/lab-procurement/releases/download/v1.1.0/course-report.docx "下载可编辑的课程设计报告") · [提交包 ZIP](https://github.com/yuantt812/lab-procurement/releases/download/v1.1.0/course-submission.zip "下载课程报告和项目源码") · [文档](docs/README.md) · [实测](evidence/README.md)
 
 为高校机房改造计算**按期可装的工位数和最低支出**。DeepAgents 核对库存、厂家规格和校内制度，整数规划求解器按房间和供应商生成采购分单。
 
