@@ -21,6 +21,7 @@ const labels = {
   tool_start: "调用工具",
   call_end: "调用结束",
   source_result: "读取证据",
+  rate_limited: "检索限流",
   file_read: "读取文件",
   file_write: "写入文件",
   evidence_gap: "证据缺口",
@@ -38,8 +39,36 @@ const names = {
   mixed: "综合核验",
   stock: "库存查询",
   public: "公开规格",
+  tavily: "Tavily",
+  local: "本地制度索引",
+  mysql: "MySQL",
+  ragflow: "RAGFlow",
+  portable: "SQLite",
 };
 const endpoint = (s) => "/api/sessions/" + s.thread + "/runs/" + s.run;
+// Keep the observed sources with this run. The settings dialog only describes configuration.
+function recordSource(state, event) {
+  const used = state.used || (state.used = {});
+  if (event.event === "model_choice" && event.model === "deepseek-flash")
+    used.router = "DeepSeek Flash";
+  if (event.event === "rate_limited") used.web = "Tavily 限流";
+  if (event.event !== "source_result") return;
+  const provider = names[event.source] || event.source;
+  if (event.rows) used.ledger = provider + " " + event.rows + " 行";
+  if (event.operation === "retrieval") {
+    const status = event.missing.length
+      ? "缺 " + event.missing.length + " 条"
+      : event.conflicts.length
+        ? "条款有冲突"
+        : event.clauses.length + " 条已核对";
+    used.rules = provider + " " + event.edition + " " + status;
+  }
+  if (event.source === "tavily")
+    used.web = event.operation === "cache_hit" ? "Tavily 缓存" : "Tavily 联网";
+  if (event.operation === "product")
+    used.web = event.source === "snapshot" ? "厂家规格快照" : "Exa 联网";
+}
+
 function link(label, url, name) {
   const a = node("a", "file-link");
   a.href = url;
@@ -63,6 +92,18 @@ function answerContent(text) {
   return fragment;
 }
 function labelOf(e) {
+  if (e.event === "cache_write_error") return "厂家资料缓存未写入，本次仍使用在线结果";
+  if (e.event === "source_result" && e.operation === "cache_hit") {
+    return "Tavily · 复用厂家规格（" + new Date(e.captured_at * 1000).toLocaleString("zh-CN") + "）";
+  }
+  if (e.event === "rate_limited") return "Tavily 限流，" + e.retry_after + " 秒后可重试";
+  if (e.event === "source_result" && e.operation === "retrieval") {
+    const check = e.conflicts?.length ? "制度需复核" : e.missing?.length ? "制度不全" : "制度已核对";
+    return check + " · " + (names[e.source] || e.source) + " " + e.edition;
+  }
+  if (e.event === "source_result" && e.source === "tavily") {
+    return "Tavily · " + (e.operation === "extract" ? "提取厂家原文" : "检索厂家页面");
+  }
   const key = e.name || e.intent || e.value || e.source || "";
   return (
     (labels[e.event] || e.event) + (key ? " · " + (names[key] || key) : "")
@@ -166,6 +207,19 @@ export function setupVerify(getState, selectCase, lockSelect) {
     $("runVersion").textContent = Number.isInteger(current.revision)
       ? "核验台账 R" + current.revision
       : "";
+    const review = current.done &&
+      (current.outcome !== "done" || (current.answer || "").includes("待核验"));
+    const icon = $("resultIcon");
+    icon.closest(".result-panel").classList.toggle("needs-review", Boolean(review));
+    const iconName = review ? "clock" : "verify";
+    if (icon.dataset.icon !== iconName) {
+      icon.dataset.icon = iconName;
+      icon.replaceChildren(renderIcon(iconName).firstElementChild);
+    }
+    const used = current.used || {};
+    const evidence = [used.ledger, used.rules, used.web, used.router].filter(Boolean);
+    $("sourcesUsed").hidden = !current.done || !evidence.length;
+    $("sourcesUsed").textContent = evidence.join("　·　");
     $("answer").classList.toggle("empty-answer", !current.answer);
     $("answer").replaceChildren(
       answerContent(
@@ -378,6 +432,7 @@ export function setupVerify(getState, selectCase, lockSelect) {
       }
       if (e.event === "assistant_call") current.assist++;
       if (e.event === "tool_start") current.tools++;
+      recordSource(current, e);
       if (e.event === "task_result") {
         current.done = true;
         current.answer = e.answer;

@@ -1307,7 +1307,7 @@
         4.54,
         4.48
       ],
-      "sampled": 40,
+      "sampled": 41,
       "lowest": {
         "text": "项目",
         "ratio": 5.376,
@@ -1489,7 +1489,7 @@
         4.54,
         4.48
       ],
-      "sampled": 35,
+      "sampled": 36,
       "lowest": {
         "text": "项目",
         "ratio": 5.376,
@@ -1853,7 +1853,7 @@
         4.54,
         4.48
       ],
-      "sampled": 16,
+      "sampled": 15,
       "lowest": {
         "text": "核验台账 R1",
         "ratio": 6.123,
@@ -1874,15 +1874,15 @@
     }
   ],
   "errors": [],
-  "started_at": "2026-11-29T10:16:24.158Z",
+  "started_at": "2026-12-26T05:59:11.436Z",
   "assets": {
-    "app.js": "ea5f3c6431ddbb03ce609a068d810148e01dd7ee53745721409413f2d399417a",
-    "desk-forms.css": "38105ee30a2fd4d345065afa33222d42c776301016ea39ab56943eda74a3ab98",
+    "app.js": "04166cab4f9311964ea78640c115eef605e13959149af2dab31df3bfe88fb2ea",
+    "desk-forms.css": "13cb78e3acf354cfbb983092e1a902c416975182e266806a7ce5831940214b11",
     "exceptions.css": "228d5a4ca118edf5ef784a1e284b72c11f4c1cd668b2401ec57f1e1327f0ae8e",
     "exceptions.js": "b5e3a3fd430a267f83d426124f5338e48641dc34a4fade57f4cc2aad731391b9",
     "followup.css": "a3fe53da91337533ccf35107dd32fd28b6f8b163f5f92658a9e40d63625e3db2",
     "icons.js": "aa4fd8001ba0b3030ee8d646873c2ee96a849f44e76b3da7a402c7026798034d",
-    "index.html": "515d62a59a39365d19bd0b09633cc23ba6e75708e845e7d765b823b038f0b921",
+    "index.html": "dd45039ae96265aae4d12a80a0ce138633bcca9a9703e9c5e3e84801078ab3ea",
     "intake.js": "0b17a025df3d9604a05a189a9da7220f1d6271a81d9e5683cafa7ec60543f65c",
     "ledger-view.js": "ec4c52f1ac2c113abb3be56141baef13b60e9f6fbf477dc3a48e6c39591b4bca",
     "overview.js": "fd970c30906abc4b5fe8e7635f895e653a59f9c427a96d0888d2f625bcb0843e",
@@ -1890,9 +1890,9 @@
     "shared.js": "9cdf4e5598604a3ff404bcf3f9a9f4dacfe38eb8b0820cda87d41fe1cb1ddccf",
     "shell.css": "59237a32b14607d5afef2ec3af9ecbed6375eecde21219507794513929a92440",
     "style.css": "2a3464e3b46d8191fba399e244244030b4a6ca879a2d6c0924fd83c45c00bbb9",
-    "verify-view.js": "8bad00b14b1091953b324475e12ee857ebd0f4f1a00146b7d9a5aa09c823a0a0",
+    "verify-view.js": "33c2e845ef1f51f90c58bbaa145f4feff41156e84d98dcf167b2a8741b1648f8",
     "workspaces.js": "3134c2b14bf41c0493ac7196608ee66643837fed0ee881dcc6ac1df1ec2f9bb3"
   },
-  "browser": "156.0.8078.80",
+  "browser": "159.0.8154.113",
   "passed": true
 }

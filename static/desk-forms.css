@@ -129,6 +129,15 @@
 #ledger .history-item small, #ledger .empty { color: var(--mute); font-size: 13px; }
 #verify .result-panel { border-top: 3px solid var(--blue); }
 #verify .result-panel .section-head > [data-icon] { color: var(--blue); }
+#verify .result-panel.needs-review { border-top-color: #a34423; }
+#verify .result-panel.needs-review :is(#resultIcon, #answer, #sourcesUsed) { color: #80401f; }
+#verify #sourcesUsed {
+  margin: 10px 0 6px;
+  color: #365847;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
 #verify .result-metrics, #verify .compare-metrics { font-variant-numeric: tabular-nums; }
 #verify :is(.result-metrics, .compare-metrics) strong { color: var(--ink); font-size: clamp(18px, 1.6vw, 24px); }
 #verify .input-scope > div { padding-block: 9px; font-size: 14px; }

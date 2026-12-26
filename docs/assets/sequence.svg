@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 1008" width="1810" height="1008" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>T3 浏览器、主智能体、业务工具与会话文件的时序</title><defs><marker id="arr" viewBox="0 0 12 12" refX="10.8" refY="6" markerWidth="3.7" markerHeight="3.7" orient="auto-start-reverse"><path d="M0 0L12 6L0 12Z" fill="#426886"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/>
+<text x="8" y="65" font-weight="650" font-size="39" fill="#142f4b" text-anchor="start">T3 阶段与事件序号</text>
+<rect x="688" y="13" width="174" height="74" rx="13" fill="#e9f1f9" stroke="#9ab1c4" stroke-width="2.7"/>
+<text x="775" y="64" font-weight="650" font-size="34" fill="#142f4b" text-anchor="middle">浏览器</text>
+<path d="M775 96 L775 955" fill="none" stroke="#93adbe" stroke-width="3" stroke-dasharray="11 10"/>
+<rect x="924" y="13" width="174" height="74" rx="13" fill="#e9f1f9" stroke="#9ab1c4" stroke-width="2.7"/>
+<text x="1011" y="64" font-weight="650" font-size="34" fill="#142f4b" text-anchor="middle">API / 日志</text>
+<path d="M1011 96 L1011 955" fill="none" stroke="#93adbe" stroke-width="3" stroke-dasharray="11 10"/>
+<rect x="1160" y="13" width="174" height="74" rx="13" fill="#e9f1f9" stroke="#9ab1c4" stroke-width="2.7"/>
+<text x="1247" y="64" font-weight="650" font-size="34" fill="#142f4b" text-anchor="middle">主智能体</text>
+<path d="M1247 96 L1247 955" fill="none" stroke="#93adbe" stroke-width="3" stroke-dasharray="11 10"/>
+<rect x="1396" y="13" width="174" height="74" rx="13" fill="#e9f1f9" stroke="#9ab1c4" stroke-width="2.7"/>
+<text x="1483" y="64" font-weight="650" font-size="34" fill="#142f4b" text-anchor="middle">专家工具</text>
+<path d="M1483 96 L1483 955" fill="none" stroke="#93adbe" stroke-width="3" stroke-dasharray="11 10"/>
+<rect x="1632" y="13" width="174" height="74" rx="13" fill="#e9f1f9" stroke="#9ab1c4" stroke-width="2.7"/>
+<text x="1719" y="64" font-weight="650" font-size="34" fill="#142f4b" text-anchor="middle">会话文件</text>
+<path d="M1719 96 L1719 955" fill="none" stroke="#93adbe" stroke-width="3" stroke-dasharray="11 10"/>
+<path d="M8 171 L1800 171" fill="none" stroke="#d3e0e4" stroke-width="2"/>
+<text x="12" y="149" font-weight="500" font-size="32" fill="#203d58" text-anchor="start">01  提交申请，冻结本次台账版本</text>
+<path d="M775 137 L1011 137" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<path d="M8 242 L1800 242" fill="none" stroke="#d3e0e4" stroke-width="2"/>
+<text x="12" y="220" font-weight="500" font-size="32" fill="#203d58" text-anchor="start">      建立 WebSocket 订阅</text>
+<path d="M775 208 L1011 208" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)"/>
+<path d="M8 313 L1800 313" fill="none" stroke="#d3e0e4" stroke-width="2"/>
+<text x="12" y="291" font-weight="500" font-size="32" fill="#203d58" text-anchor="start">02–04  Flash 分类，确定混合核验</text>
+<path d="M1011 279 L1247 279" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)"/>
+<path d="M8 384 L1800 384" fill="none" stroke="#d3e0e4" stroke-width="2"/>
+<text x="12" y="362" font-weight="500" font-size="32" fill="#203d58" text-anchor="start">05–10  台账专家读取 MySQL</text>
+<path d="M1247 350 L1483 350" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)"/>
+<path d="M8 455 L1800 455" fill="none" stroke="#d3e0e4" stroke-width="2"/>
+<text x="12" y="433" font-weight="500" font-size="32" fill="#203d58" text-anchor="start">07  写入 ledger.csv</text>
+<path d="M1483 421 L1719 421" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)"/>
+<path d="M8 526 L1800 526" fill="none" stroke="#d3e0e4" stroke-width="2"/>
+<text x="12" y="504" font-weight="500" font-size="32" fill="#203d58" text-anchor="start">11–20  核对助手，检索 RAGFlow</text>
+<path d="M1247 492 L1483 492" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)"/>
+<path d="M8 597 L1800 597" fill="none" stroke="#d3e0e4" stroke-width="2"/>
+<text x="12" y="575" font-weight="500" font-size="32" fill="#203d58" text-anchor="start">13、17  读取申请，保存五条制度</text>
+<path d="M1483 563 L1719 563" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<path d="M8 668 L1800 668" fill="none" stroke="#d3e0e4" stroke-width="2"/>
+<text x="12" y="646" font-weight="500" font-size="32" fill="#203d58" text-anchor="start">21–31  网络专家调用 Tavily</text>
+<path d="M1247 634 L1483 634" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)"/>
+<path d="M8 739 L1800 739" fill="none" stroke="#d3e0e4" stroke-width="2"/>
+<text x="12" y="717" font-weight="500" font-size="32" fill="#203d58" text-anchor="start">26、29  写入两个型号的厂家摘录</text>
+<path d="M1483 705 L1719 705" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)"/>
+<path d="M8 810 L1800 810" fill="none" stroke="#d3e0e4" stroke-width="2"/>
+<text x="12" y="788" font-weight="500" font-size="32" fill="#203d58" text-anchor="start">32–40  回读证据，核对条款并写单</text>
+<path d="M1247 776 L1719 776" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<path d="M8 881 L1800 881" fill="none" stroke="#d3e0e4" stroke-width="2"/>
+<text x="12" y="859" font-weight="500" font-size="32" fill="#203d58" text-anchor="start">41  写入 task_result 终态</text>
+<path d="M1247 847 L1011 847" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)"/>
+<path d="M8 952 L1800 952" fill="none" stroke="#d3e0e4" stroke-width="2"/>
+<text x="12" y="930" font-weight="500" font-size="32" fill="#203d58" text-anchor="start">      回传结论，查询清单并下载</text>
+<path d="M775 918 L1011 918" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<text x="12" y="992" font-weight="500" font-size="27" fill="#426886" text-anchor="start">同一运行内按序号核对。文件操作列在所属委派之下，订阅及下载为浏览器动作。</text>
+</svg>

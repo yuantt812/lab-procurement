@@ -1,0 +1,2 @@
+# Preserve the exact bytes of downloaded CSVs, including their CRLF records.
+evidence/**/*.csv -text whitespace=cr-at-eol

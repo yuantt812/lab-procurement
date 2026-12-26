@@ -1,50 +1,55 @@
 {
-  "source_tree_sha256": "dfe32cccf64571318cf9dd4954db22d5f480902825ae5b1e1dd94c7bbe8c457d",
+  "source_tree_sha256": "d56a0a6abe66f4b16dfb480506ed2abfbd9429ebf598c1ef5aa749721a3574f7",
+  "source_tree_scope": "lab, static, data, tests, deployment, .gitignore, .env.example, requirements.lock, 启动演示.command. For each sorted relative POSIX path: UTF-8 path, NUL byte, then binary SHA-256 of content. Excludes caches, documentation and evidence.",
   "clean_python": "Python 3.12.16",
   "pip_check": "No broken requirements found.",
+  "configuration": "Copied .env.example into the extracted project. The local portable application was started from this copy.",
   "runs": [
     {
       "id": "T1",
-      "run_id": "660626c2-8087-415e-ade2-c88164804926",
+      "run_id": "c01561ae-6f51-488a-882f-1fd324d743cb",
       "providers": {
         "ROUTER_PROVIDER": "rules",
         "DB_PROVIDER": "portable",
         "WEB_PROVIDER": "snapshot",
         "RULE_PROVIDER": "local"
       },
-      "seconds": 0.628,
+      "seconds": 0.162,
       "assistants": 1,
       "tools": 3,
+      "events": 18,
       "files": [],
       "passed": true
     },
     {
       "id": "T2",
-      "run_id": "21ac35da-4f9f-4460-9251-58cd422cee42",
+      "run_id": "6808cd3a-abfb-402c-ac70-80e5c6e83d8d",
       "providers": {
         "ROUTER_PROVIDER": "rules",
         "DB_PROVIDER": "portable",
         "WEB_PROVIDER": "snapshot",
         "RULE_PROVIDER": "local"
       },
-      "seconds": 0.712,
+      "seconds": 0.112,
       "assistants": 1,
       "tools": 2,
+      "events": 13,
       "files": [],
       "passed": true
     },
     {
       "id": "T3",
-      "run_id": "15d9368d-9b3d-47f4-91be-cb511437dfee",
+      "run_id": "a15893c1-fc2d-4b3b-a7c6-304abb5103f4",
       "providers": {
         "ROUTER_PROVIDER": "rules",
         "DB_PROVIDER": "portable",
         "WEB_PROVIDER": "snapshot",
         "RULE_PROVIDER": "local"
       },
-      "seconds": 0.437,
+      "seconds": 0.209,
       "assistants": 3,
       "tools": 6,
+      "events": 39,
       "files": [
         {
           "name": "LAB-001-采购核验.md",
@@ -55,167 +60,137 @@
       "passed": true
     },
     {
-      "id": "T3",
-      "run_id": "f9f7effb-d664-4e95-b2db-8f307f170be9",
+      "id": "T4",
+      "run_id": "4dadd55b-0ec9-48ef-b0bb-a866821a984f",
       "providers": {
-        "ROUTER_PROVIDER": "model",
-        "DB_PROVIDER": "mysql",
-        "WEB_PROVIDER": "exa",
+        "ROUTER_PROVIDER": "rules",
+        "DB_PROVIDER": "portable",
+        "WEB_PROVIDER": "snapshot",
         "RULE_PROVIDER": "local"
       },
-      "seconds": 1.841,
+      "seconds": 0.277,
       "assistants": 3,
       "tools": 6,
+      "events": 39,
+      "files": [
+        {
+          "name": "LAB-002-采购核验.md",
+          "bytes": 2993,
+          "sha256": "5d0e7a4241dd0dc2b0060a4668d830d3914eafcbb442be0e6c8c0da5931095ea"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "T5",
+      "run_id": "744d8ea8-d452-4b9e-af9e-df5e5a015b1d",
+      "providers": {
+        "ROUTER_PROVIDER": "rules",
+        "DB_PROVIDER": "portable",
+        "WEB_PROVIDER": "snapshot",
+        "RULE_PROVIDER": "local"
+      },
+      "seconds": 0.194,
+      "assistants": 3,
+      "tools": 6,
+      "events": 39,
+      "files": [
+        {
+          "name": "LAB-003-采购核验.md",
+          "bytes": 3229,
+          "sha256": "e936b07361a0ee548364794f660800bfdae38f367e3072148552b228214cd71e"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "T6",
+      "run_id": "8aaa0bd5-7081-455c-b951-32ab8611d1ad",
+      "providers": {
+        "ROUTER_PROVIDER": "rules",
+        "DB_PROVIDER": "portable",
+        "WEB_PROVIDER": "snapshot",
+        "RULE_PROVIDER": "local"
+      },
+      "seconds": 0.171,
+      "assistants": 4,
+      "tools": 6,
+      "events": 39,
+      "files": [
+        {
+          "name": "LAB-004-采购核验.md",
+          "bytes": 1087,
+          "sha256": "8d6c3b636bc7866235cb32fd4a11ad22b0c7ff8c9da494d7537b2bfc5e4eeac7"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "T7b-1",
+      "run_id": "e079879a-f956-49c4-9530-9da23de5a910",
+      "providers": {
+        "ROUTER_PROVIDER": "rules",
+        "DB_PROVIDER": "portable",
+        "WEB_PROVIDER": "snapshot",
+        "RULE_PROVIDER": "local"
+      },
+      "seconds": 0.254,
+      "assistants": 3,
+      "tools": 6,
+      "events": 41,
       "files": [
         {
           "name": "LAB-001-采购核验.md",
-          "bytes": 3000,
-          "sha256": "71a532102fdd661619823b3eac784db67ce00054eca45985b5356bf7be26adb5"
+          "bytes": 3032,
+          "sha256": "dfeda917c05eb364aee5f25eb9588b584fd6fba23aa50f4c51c8eba1ceacf43e"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "T7b-2",
+      "run_id": "25ce447e-0a59-4243-93ea-879dabdbbf27",
+      "providers": {
+        "ROUTER_PROVIDER": "rules",
+        "DB_PROVIDER": "portable",
+        "WEB_PROVIDER": "snapshot",
+        "RULE_PROVIDER": "local"
+      },
+      "seconds": 0.285,
+      "assistants": 3,
+      "tools": 6,
+      "events": 41,
+      "files": [
+        {
+          "name": "LAB-001-采购核验.md",
+          "bytes": 3032,
+          "sha256": "7ccfc44aa549e63e1cab8abb2364cc2fcb2adf6f8e5b7470504882c3a6c77b35"
         }
       ],
       "passed": true
     }
   ],
-  "portable_exception": {
-    "voucher": {
-      "number": "SH-005-0001",
-      "notice_no": "DH-1121-052",
-      "file": "收货回单.pdf"
+  "ui_checks": {
+    "viewports": {
+      "desktop": [
+        1440,
+        900
+      ],
+      "tablet": [
+        768,
+        1024
+      ],
+      "mobile": [
+        390,
+        844
+      ],
+      "compact": [
+        320,
+        740
+      ]
     },
-    "inventory_after_closure": "a82c06135784994802d2a50a1a3e69d31cd84fc0012607924fa19e2b6f06bd0c",
-    "action_count": 3
-  },
-  "portable_receiving": {
-    "providers": {
-      "ROUTER_PROVIDER": "rules",
-      "DB_PROVIDER": "portable",
-      "WEB_PROVIDER": "snapshot",
-      "RULE_PROVIDER": "local"
-    },
-    "runs": [
-      {
-        "run_id": "61c83ca9-1c9f-4107-a420-43f4ceb7ae2d",
-        "case_id": "LAB-005",
-        "revision": 0,
-        "decision": "可按期交付",
-        "total": 1397500,
-        "budget": 1420000,
-        "balance": 22500,
-        "served": 32,
-        "demand": 32,
-        "thread_id": "ad367d3e-c221-4bd7-a9a2-00d6681ca457",
-        "finance_sha256": "f09e027c872bebe273c3190737cee076b17785fc7514f627d0a870dc6ed11921",
-        "rooms": {}
-      },
-      {
-        "run_id": "21efd8c7-b6dd-435b-8522-c5445b9e2904",
-        "case_id": "LAB-005",
-        "revision": 1,
-        "decision": "超预算",
-        "total": 1506500,
-        "budget": 1420000,
-        "balance": -86500,
-        "served": 32,
-        "demand": 32,
-        "funded_plan": {
-          "total": 1410200,
-          "budget": 1420000,
-          "balance": 9800,
-          "served": 31,
-          "demand": 32
-        },
-        "thread_id": "ad367d3e-c221-4bd7-a9a2-00d6681ca457",
-        "finance_sha256": "c9a96fad951e0b4810fef9e0e75945b60fb0ab81e0a1272df40ca85631a0c933",
-        "rooms": {
-          "东楼考场": 14,
-          "实训工坊": 8,
-          "西楼制图": 10
-        },
-        "comparison": {
-          "before": {
-            "run_id": "61c83ca9-1c9f-4107-a420-43f4ceb7ae2d",
-            "case_id": "LAB-005",
-            "revision": 0,
-            "decision": "可按期交付",
-            "total": 1397500,
-            "budget": 1420000,
-            "balance": 22500,
-            "served": 32,
-            "demand": 32
-          },
-          "after": {
-            "run_id": "21efd8c7-b6dd-435b-8522-c5445b9e2904",
-            "case_id": "LAB-005",
-            "revision": 1,
-            "decision": "超预算",
-            "total": 1506500,
-            "budget": 1420000,
-            "balance": -86500,
-            "served": 32,
-            "demand": 32,
-            "funded_plan": {
-              "total": 1410200,
-              "budget": 1420000,
-              "balance": 9800,
-              "served": 31,
-              "demand": 32
-            }
-          },
-          "delta": {
-            "total": 109000,
-            "budget": 0,
-            "balance": -109000,
-            "served": 0,
-            "demand": 0
-          },
-          "vendors": [
-            {
-              "vendor": "启衡",
-              "before": 898800,
-              "after": 898800,
-              "delta": 0
-            },
-            {
-              "vendor": "星联",
-              "before": 155800,
-              "after": 155800,
-              "delta": 0
-            },
-            {
-              "vendor": "运维组",
-              "before": 110000,
-              "after": 110000,
-              "delta": 0
-            },
-            {
-              "vendor": "远桥",
-              "before": 232900,
-              "after": 341900,
-              "delta": 109000
-            }
-          ],
-          "rooms": [
-            {
-              "room": "东楼考场",
-              "before": 14,
-              "after": 14,
-              "delta": 0
-            },
-            {
-              "room": "实训工坊",
-              "before": 8,
-              "after": 8,
-              "delta": 0
-            },
-            {
-              "room": "西楼制图",
-              "before": 10,
-              "after": 10,
-              "delta": 0
-            }
-          ]
-        }
-      }
-    ]
+    "checks": 160,
+    "errors": 0,
+    "passed": true
   }
 }

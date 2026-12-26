@@ -1,0 +1,4 @@
+doc_id,kind,sku,room,vendor,qty,locked_qty,day_no,end_day,price_cents,port_name,edition
+PO-E,transit,E2425H,,,2,0,8,0,0,,
+ST-E,stock,E2425H,,,2,0,0,0,0,,
+ST-P,stock,P2425H,,,4,1,0,0,0,,

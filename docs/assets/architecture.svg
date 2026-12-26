@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1790 719" width="1790" height="719" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>采购核验的三类来源、调度与交付</title><defs><marker id="arr" viewBox="0 0 12 12" refX="10.8" refY="6" markerWidth="3.7" markerHeight="3.7" orient="auto-start-reverse"><path d="M0 0L12 6L0 12Z" fill="#426886"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="30" y="10" width="456" height="119" rx="13" fill="#f4f7fa" stroke="#a6bdce" stroke-width="2.7"/>
+<text x="258" y="60" font-weight="650" font-size="42" fill="#142f4b" text-anchor="middle">浏览器</text>
+<text x="258" y="106" font-weight="500" font-size="32.5" fill="#2c4b65" text-anchor="middle">收货、核验、下载</text>
+<rect x="635" y="10" width="520" height="119" rx="13" fill="#f4f7fa" stroke="#a6bdce" stroke-width="2.7"/>
+<text x="895" y="60" font-weight="650" font-size="42" fill="#142f4b" text-anchor="middle">FastAPI</text>
+<text x="895" y="106" font-weight="500" font-size="32.5" fill="#2c4b65" text-anchor="middle">HTTP 提交与 WebSocket 回传</text>
+<rect x="1304" y="10" width="456" height="119" rx="13" fill="#f4f7fa" stroke="#a6bdce" stroke-width="2.7"/>
+<text x="1532" y="60" font-weight="650" font-size="42" fill="#142f4b" text-anchor="middle">运行日志与文件</text>
+<text x="1532" y="106" font-weight="500" font-size="32.5" fill="#2c4b65" text-anchor="middle">按会话、运行分目录</text>
+<path d="M488 70 L633 70" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<path d="M1157 70 L1301 70" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="430" y="192" width="930" height="119" rx="13" fill="#e7f0f9" stroke="#a6bdce" stroke-width="2.7"/>
+<text x="895" y="242" font-weight="650" font-size="42" fill="#142f4b" text-anchor="middle">DeepAgents 主智能体</text>
+<text x="895" y="288" font-weight="500" font-size="32.5" fill="#2c4b65" text-anchor="middle">Flash 判断意图，程序派工、补查、核算与发布</text>
+<path d="M895 131 L895 189" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<path d="M895 312 L895 351" fill="none" stroke="#426886" stroke-width="5"/>
+<path d="M292 351 L1498 351" fill="none" stroke="#426886" stroke-width="5"/>
+<path d="M292 349 L292 399" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)"/>
+<rect x="30" y="401" width="524" height="119" rx="13" fill="#e7f0f9" stroke="#a6bdce" stroke-width="2.7"/>
+<text x="292" y="451" font-weight="650" font-size="42" fill="#142f4b" text-anchor="middle">台账专家</text>
+<text x="292" y="497" font-weight="500" font-size="32.5" fill="#2c4b65" text-anchor="middle">query_ledger</text>
+<path d="M292 521 L292 576" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)"/>
+<rect x="30" y="578" width="524" height="119" rx="13" fill="#e7f6f2" stroke="#7cafa6" stroke-width="2.7"/>
+<text x="292" y="628" font-weight="650" font-size="42" fill="#006358" text-anchor="middle">MySQL</text>
+<text x="292" y="674" font-weight="500" font-size="32.5" fill="#24594f" text-anchor="middle">只读申请、库存、报价、班次</text>
+<path d="M895 349 L895 399" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)"/>
+<rect x="633" y="401" width="524" height="119" rx="13" fill="#e7f0f9" stroke="#a6bdce" stroke-width="2.7"/>
+<text x="895" y="451" font-weight="650" font-size="42" fill="#142f4b" text-anchor="middle">制度专家</text>
+<text x="895" y="497" font-weight="500" font-size="32.5" fill="#2c4b65" text-anchor="middle">list_assistants / find_clauses</text>
+<path d="M895 521 L895 576" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)"/>
+<rect x="633" y="578" width="524" height="119" rx="13" fill="#e7f6f2" stroke="#7cafa6" stroke-width="2.7"/>
+<text x="895" y="628" font-weight="650" font-size="42" fill="#006358" text-anchor="middle">RAGFlow</text>
+<text x="895" y="674" font-weight="500" font-size="32.5" fill="#24594f" text-anchor="middle">核对助手绑定，检索制度原文</text>
+<path d="M1498 349 L1498 399" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)"/>
+<rect x="1236" y="401" width="524" height="119" rx="13" fill="#e7f0f9" stroke="#a6bdce" stroke-width="2.7"/>
+<text x="1498" y="451" font-weight="650" font-size="42" fill="#142f4b" text-anchor="middle">网络专家</text>
+<text x="1498" y="497" font-weight="500" font-size="32.5" fill="#2c4b65" text-anchor="middle">model_ports</text>
+<path d="M1498 521 L1498 576" fill="none" stroke="#426886" stroke-width="5" marker-end="url(#arr)"/>
+<rect x="1236" y="578" width="524" height="119" rx="13" fill="#e7f6f2" stroke="#7cafa6" stroke-width="2.7"/>
+<text x="1498" y="628" font-weight="650" font-size="42" fill="#006358" text-anchor="middle">Tavily</text>
+<text x="1498" y="674" font-weight="500" font-size="32.5" fill="#24594f" text-anchor="middle">Search 检索，Extract 补取原文</text>
+</svg>

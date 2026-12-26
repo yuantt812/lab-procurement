@@ -1,0 +1,133 @@
+# Course knowledge base only. The procurement ledger uses a separate account
+# and database outside this network. See docs/运行与复现.md for the model URLs.
+name: lab-ragflow
+x-service: &service
+  restart: unless-stopped
+  logging:
+    options:
+      max-size: 8m
+      max-file: "2"
+
+services:
+  mysql:
+    <<: *service
+    image: mysql:8.0.40
+    environment:
+      MYSQL_DATABASE: rag_flow
+      MYSQL_USER: rag_flow
+      MYSQL_PASSWORD: ${RF_MYSQL:?}
+      MYSQL_ROOT_PASSWORD: ${RF_ROOT:?}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --max-connections=90
+      - --max-allowed-packet=128M
+      - --innodb-buffer-pool-size=96M
+      - --performance-schema=OFF
+      - --skip-log-bin
+    volumes: [db:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h127.0.0.1"]
+      interval: 4s
+      timeout: 3s
+      retries: 45
+
+  es01:
+    <<: *service
+    image: elasticsearch:8.11.3
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "true"
+      xpack.security.http.ssl.enabled: "false"
+      xpack.security.transport.ssl.enabled: "false"
+      xpack.ml.enabled: "false"
+      xpack.watcher.enabled: "false"
+      ingest.geoip.downloader.enabled: "false"
+      ELASTIC_PASSWORD: ${RF_ES:?}
+      ES_JAVA_OPTS: -Xms384m -Xmx384m -XX:ActiveProcessorCount=2
+    volumes: [index:/usr/share/elasticsearch/data]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -u elastic:$$ELASTIC_PASSWORD http://localhost:9200/_cluster/health >/dev/null"]
+      interval: 5s
+      timeout: 4s
+      retries: 45
+
+  kvrocks:
+    <<: *service
+    image: apache/kvrocks:2.16.0
+    user: "0"
+    environment:
+      REDIS_PASSWORD: ${RF_CACHE:?}
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        cd /var/lib/kvrocks
+        umask 077
+        printf 'bind 0.0.0.0\nport 6379\ndir /var/lib/kvrocks\nrequirepass %s\n' "$$REDIS_PASSWORD" > kvrocks.conf
+        exec kvrocks -c /var/lib/kvrocks/kvrocks.conf --dir /var/lib/kvrocks
+    volumes: [cache:/var/lib/kvrocks]
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_PASSWORD redis-cli -p 6379 ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  nats:
+    <<: *service
+    image: nats:2.14.2
+    command: ["-js", "-sd", "/data"]
+    volumes: [queue:/data]
+
+  minio:
+    <<: *service
+    image: pgsty/silo:RELEASE.2026-08-06T00-00-00Z
+    environment:
+      MINIO_ROOT_USER: rag_flow
+      MINIO_ROOT_PASSWORD: ${RF_STORAGE:?}
+    command: ["server", "--console-address", ":9001", "/data"]
+    volumes: [files:/data]
+
+  ragflow:
+    <<: *service
+    image: infiniflow/ragflow:v1.1.0
+    depends_on:
+      mysql: {condition: service_healthy}
+      es01: {condition: service_healthy}
+      minio: {condition: service_started}
+      kvrocks: {condition: service_healthy}
+      nats: {condition: service_started}
+    ports:
+      - 127.0.0.1:19380:9380
+      - 127.0.0.1:19379:80
+    extra_hosts:
+      - "host.docker.internal:${MODEL_GATEWAY:-host-gateway}"
+    environment:
+      TZ: Asia/Shanghai
+      DB_TYPE: mysql
+      DOC_ENGINE: elasticsearch
+      MYSQL_HOST: mysql
+      MYSQL_USER: rag_flow
+      MYSQL_DBNAME: rag_flow
+      MYSQL_PASSWORD: ${RF_MYSQL:?}
+      MYSQL_MAX_PACKET: "134217728"
+      MINIO_USER: rag_flow
+      MINIO_HOST: minio
+      MINIO_PASSWORD: ${RF_STORAGE:?}
+      ES_HOST: es01
+      ELASTIC_PASSWORD: ${RF_ES:?}
+      KVROCKS_HOST: kvrocks
+      REDIS_PASSWORD: ${RF_CACHE:?}
+      NATS_HOST: nats
+      ADMIN_DEFAULT_PASSWORD: ${RF_ADMIN:?}
+      REGISTER_ENABLED: "${RF_REGISTER:-0}"
+      ENABLE_REGISTER: "${RF_REGISTER:-0}"
+      GOMAXPROCS: "2"
+      GOMEMLIMIT: 630MiB
+    command: []
+volumes:
+  db:
+  index:
+  files:
+  cache:
+  queue:

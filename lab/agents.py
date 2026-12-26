@@ -13,9 +13,9 @@ from langchain_core.messages import AIMessage, ToolMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 from langchain_core.tools import tool
 
-from . import sources
+from . import policy, sources
 from .delivery import finish
-from .runtime import CURRENT, PARENT, call
+from .runtime import CURRENT, PARENT, call, digest
 
 DESCRIPTIONS = {
     "ledger": "读取校内申请、库存、报价和预约班次。",
@@ -32,6 +32,13 @@ ROUTES = {"web": ["web"], "stock": ["ledger"], "mixed": ["ledger", "rules", "web
 
 def choose(system, prompt, choices, field, demonstrations=()):
     run = CURRENT.get()
+    deepseek = os.getenv("ROUTER_PROVIDER") == "deepseek"
+    if deepseek:
+        example = json.dumps({field: choices[0]}, ensure_ascii=False)
+        system += (
+            f"\n只输出一个 JSON 对象，格式示例 {example}。"
+            f"{field} 的可选值为 {json.dumps(choices, ensure_ascii=False)}。"
+        )
     schema = {
         "type": "object",
         "properties": {field: {"type": "string", "enum": choices}},
@@ -57,16 +64,42 @@ def choose(system, prompt, choices, field, demonstrations=()):
             "json_schema": {"name": "choice", "strict": True, "schema": schema},
         },
     }
-    key = os.getenv("MODEL_API_KEY")
+    if deepseek:
+        # The official service accepts JSON mode. The enum is validated locally
+        # and its token is never forwarded to a user-selected local base URL.
+        key = os.getenv("DEEPSEEK_API_KEY", "").strip()
+        if not key:
+            raise ValueError("缺少 DeepSeek 凭据")
+        url = "https://api.deepseek.com/chat/completions"
+        body.update(
+            model="deepseek-flash",
+            max_tokens=96,
+            thinking={"type": "disabled"},
+            response_format={"type": "json_object"},
+        )
+    else:
+        url = (
+            os.getenv("MODEL_BASE_URL", "http://127.0.0.1:18881/v1").rstrip("/")
+            + "/chat/completions"
+        )
+        key = os.getenv("MODEL_API_KEY")
     headers = {"Authorization": "Bearer " + key} if key else {}
-    data = sources.request_json(
-        os.getenv("MODEL_BASE_URL", "http://127.0.0.1:18881/v1").rstrip("/") + "/chat/completions",
-        body,
-        headers,
-    )
-    value = json.loads(data["choices"][0]["message"]["content"])[field]
-    if value not in choices:
+    data = sources.request_json(url, body, headers)
+    if deepseek and data.get("model") not in (None, "deepseek-flash"):
+        raise ValueError("DeepSeek 接口返回了非 Flash 模型")
+    try:
+        response = data["choices"][0]
+        parsed = json.loads(response["message"]["content"])
+    except (IndexError, KeyError, TypeError, ValueError) as exc:
+        raise ValueError("模型未返回有效 JSON") from exc
+    if (
+        response.get("finish_reason") not in (None, "stop")
+        or not isinstance(parsed, dict)
+        or set(parsed) != {field}
+        or parsed[field] not in choices
+    ):
         raise ValueError("模型返回了未注册的动作")
+    value = parsed[field]
     run.emit(
         "model_choice",
         field=field,
@@ -88,9 +121,12 @@ def detect_intent():
         hint = "web"
     else:
         hint = "other"
-    if os.getenv("ROUTER_PROVIDER", "rules") != "model":
+    router = os.getenv("ROUTER_PROVIDER", "rules")
+    if router == "rules":
         run.emit("route", intent=hint, provider="rules")
         return hint
+    if router not in ("model", "deepseek"):
+        raise ValueError("未注册的意图路由")
     system = "你负责判断用户要交付的最终成果。如果要报价、预算、安装、分单，选择综合采购。仅查现货或在途是库存台账，仅查公开型号参数是厂家规格。按示例选择一个类别。"
     examples = [
         ("只想知道显示器的原生 HDMI 输入", "web"),
@@ -103,7 +139,7 @@ def detect_intent():
         hint == "mixed" and re.search("采购|预算|分单", q)
     )
     intent = hint if explicit and hint != "other" else guess
-    run.emit("route", intent=intent, provider="model", proposed=guess, corrected=guess != intent)
+    run.emit("route", intent=intent, provider=router, proposed=guess, corrected=guess != intent)
     return intent
 
 
@@ -145,6 +181,10 @@ def model_ports(sku: str) -> dict:
 
     def query(sku):
         evidence = sources.lookup(sku)
+        if evidence["provider"] in ("snapshot", "exa"):
+            CURRENT.get().emit(
+                "source_result", source=evidence["provider"], operation="product", sku=sku
+            )
         CURRENT.get().file(
             "write", "work", sku + ".json", json.dumps(evidence, ensure_ascii=False).encode()
         )
@@ -163,6 +203,16 @@ def edition():
     return next(r["edition"] for r in sources.ledger_from_file() if r["kind"] == "request")
 
 
+def source_binding(assistant):
+    """Link the lookup and retrieval without disclosing the tenant configuration."""
+    if "dataset" not in assistant:
+        return {}
+    return {
+        "assistant_sha256": digest(assistant["id"].encode()),
+        "dataset_sha256": digest(assistant["dataset"].encode()),
+    }
+
+
 @tool
 def list_assistants() -> dict:
     """列出与本单制度版本相符的助手。"""
@@ -175,6 +225,14 @@ def list_assistants() -> dict:
         if not items:
             raise ValueError(ver + " 无可用的已绑定助手")
         run.skills["_assistant"] = items[0]
+        run.emit(
+            "source_result",
+            source=os.getenv("RULE_PROVIDER", "local"),
+            operation="list_assistants",
+            edition=ver,
+            bound=True,
+            **source_binding(items[0]),
+        )
         return {"assistant": items[0]["id"], "edition": ver}
 
     return business("list_assistants", query)
@@ -187,10 +245,30 @@ def find_clauses() -> dict:
 
     def query():
         rows = sources.retrieve(run.skills["_assistant"], run.skills["_edition"])
-        run.file("write", "work", "rules.json", json.dumps(rows, ensure_ascii=False).encode())
+        raw = json.dumps(rows, ensure_ascii=False).encode()
+        run.file("write", "work", "rules.json", raw)
         run.skills["rules"] = rows
-        if set(rows) != set(sources.CLAUSES):
-            raise ValueError("适用制度条款不完整")
+        provider = os.getenv("RULE_PROVIDER", "local")
+        missing, conflicts = policy.assess(run.skills["_edition"], rows, provider)
+        # A conflicting clause is evidence worth retaining, even if a retry omits it.
+        if conflicts:
+            run.file("write", "work", f"rules-conflict-{run.attempts['rules']}.json", raw)
+        seen = run.skills.setdefault("_policy_conflicts", set())
+        seen.update(conflicts)
+        conflicts = sorted(seen)
+        run.emit(
+            "source_result",
+            source=provider,
+            operation="retrieval",
+            edition=run.skills["_edition"],
+            clauses=sorted(rows),
+            refs=[r["ref"] for r in rows.values()],
+            missing=missing,
+            conflicts=conflicts,
+            **source_binding(run.skills["_assistant"]),
+        )
+        if missing or conflicts:
+            raise ValueError("、".join(missing + conflicts))
         return rows
 
     return business("find_clauses", query)
@@ -219,7 +297,9 @@ def complete(run, role):
     if role == "web":
         return set(run.skills.get(role, {})) == set(sources.MODELS)
     if role == "rules":
-        return set(run.skills.get(role, {})) == set(sources.CLAUSES)
+        return not run.skills.get("_policy_conflicts") and set(run.skills.get(role, {})) == set(
+            sources.CLAUSES
+        )
     return role in run.skills
 
 
@@ -252,6 +332,9 @@ class ProcurementPolicy(BaseChatModel):
             n = run.attempts.get(role, 0)
             if complete(run, role) or n >= 2:
                 continue
+            if role == "web" and run.skills.get("_tavily_delay", 0) > 65:
+                # A long Retry-After cannot be satisfied within this interactive run.
+                continue
             run.attempts[role] = n + 1
             cid = uuid.uuid4().hex[:12]
             run.skills["_active"] = {"name": role, "id": cid}
@@ -277,7 +360,7 @@ class ProcurementPolicy(BaseChatModel):
             return message("find_clauses" if recent else "list_assistants", {})
         left = [sku for sku in sources.MODELS if sku not in run.skills.get("web", {})]
         first = left[0]
-        if len(left) > 1 and os.getenv("ROUTER_PROVIDER") == "model":
+        if len(left) > 1 and os.getenv("ROUTER_PROVIDER") in ("model", "deepseek"):
             with agent_parent(run):
                 first = choose(
                     PROMPTS[role], run.question + " 选择第一个要核对的完整型号。", left, "sku"

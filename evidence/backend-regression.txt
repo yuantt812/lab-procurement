@@ -2,10 +2,9 @@ test_binding_edition_and_citations (contracts.Contracts.test_binding_edition_and
 test_model_match_and_raw_content (contracts.Contracts.test_model_match_and_raw_content) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.002s
+Ran 2 tests in 0.003s
 
 OK
-
 test_budget_boundaries_and_idempotent_seed (portfolio.PortfolioTests.test_budget_boundaries_and_idempotent_seed) ... ok
 test_combined_carrier_quota_affects_supplier_choice (portfolio.PortfolioTests.test_combined_carrier_quota_affects_supplier_choice) ... ok
 test_delivery_delay_creates_a_provable_seven_seat_gap (portfolio.PortfolioTests.test_delivery_delay_creates_a_provable_seven_seat_gap) ... ok
@@ -14,10 +13,9 @@ test_joint_exam_matches_independent_transport_oracle (portfolio.PortfolioTests.t
 test_rejected_receipt_changes_nominal_and_funded_plans (portfolio.PortfolioTests.test_rejected_receipt_changes_nominal_and_funded_plans) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.273s
+Ran 6 tests in 0.263s
 
 OK
-
 test_budget_funded_alternative_is_computed (operations.Operations.test_budget_funded_alternative_is_computed) ... ok
 test_carrier_quota_reprices_cross_model_allocation (operations.Operations.test_carrier_quota_reprices_cross_model_allocation) ... ok
 test_case_specific_uploads_are_isolated_within_a_session (operations.Operations.test_case_specific_uploads_are_isolated_within_a_session) ... ok
@@ -29,10 +27,12 @@ test_submission_freezes_business_revision_before_agent_execution (operations.Ope
 test_three_room_acceptance_and_hard_budget (operations.Operations.test_three_room_acceptance_and_hard_budget) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 1.253s
+Ran 9 tests in 1.341s
 
 OK
-
+test_expiry_or_modification_forces_new_request (test_catalog.Catalog.test_expiry_or_modification_forces_new_request) ... ok
+test_fresh_cache_is_disclosed_and_holds_only_public_evidence (test_catalog.Catalog.test_fresh_cache_is_disclosed_and_holds_only_public_evidence) ... ok
+test_long_cooldown_stops_retry_and_never_substitutes_an_archive (test_catalog.Catalog.test_long_cooldown_stops_retry_and_never_substitutes_an_archive) ... ok
 test_concurrent_claim_and_scoped_identifiers (test_exceptions.ArrivalExceptions.test_concurrent_claim_and_scoped_identifiers) ... ok
 test_fixed_teaching_calendar_with_legacy_horizon (test_exceptions.ArrivalExceptions.test_fixed_teaching_calendar_with_legacy_horizon) ... ok
 test_guarded_state_transitions_keep_inventory_unchanged (test_exceptions.ArrivalExceptions.test_guarded_state_transitions_keep_inventory_unchanged) ... ok
@@ -45,8 +45,18 @@ test_historical_print_uses_frozen_notice_after_catalog_changes (test_receipts.Pr
 test_legacy_receipt_renders_only_information_on_its_original_record (test_receipts.PrintedReceipts.test_legacy_receipt_renders_only_information_on_its_original_record) ... ok
 test_other_sessions_projects_and_nonreceipt_revisions_are_scoped (test_receipts.PrintedReceipts.test_other_sessions_projects_and_nonreceipt_revisions_are_scoped) ... ok
 test_two_partial_receipts_keep_per_lot_remaining_and_first_print (test_receipts.PrintedReceipts.test_two_partial_receipts_keep_per_lot_remaining_and_first_print) ... ok
+test_complete_document (test_services.CheckBeforeSolving.test_complete_document) ... ok
+test_contradictory_duplicate_even_if_valid_chunk_is_last (test_services.CheckBeforeSolving.test_contradictory_duplicate_even_if_valid_chunk_is_last) ... ok
+test_missing_clause (test_services.CheckBeforeSolving.test_missing_clause) ... ok
+test_same_code_changed_fee_then_clean_retry (test_services.CheckBeforeSolving.test_same_code_changed_fee_then_clean_retry) ... ok
+test_deepseek_only_uses_official_endpoint_and_validated_actions (test_services.Providers.test_deepseek_only_uses_official_endpoint_and_validated_actions) ... ok
+test_frozen_policy (test_services.Providers.test_frozen_policy) ... ok
+test_keyless_search_then_extract (test_services.Providers.test_keyless_search_then_extract) ... ok
+test_tavily_rejected_key_is_not_silently_replaced (test_services.Providers.test_tavily_rejected_key_is_not_silently_replaced) ... ok
+test_wrong_page_or_partial_table_is_not_usable (test_services.Providers.test_wrong_page_or_partial_table_is_not_usable) ... ok
+test_wrong_source_or_invalid_citation (test_services.Providers.test_wrong_source_or_invalid_citation) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 0.546s
+Ran 25 tests in 1.094s
 
 OK

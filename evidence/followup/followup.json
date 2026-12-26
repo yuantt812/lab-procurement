@@ -1,11 +1,11 @@
 {
   "passed": true,
   "case": "LAB-005",
-  "thread_id": "599a32dd-314a-4d10-956d-e3d523a38c34",
+  "thread_id": "b0cc6062-f34a-4f4d-88e3-412394e77789",
   "case_revision": 1,
   "lot": "TX-E",
   "receipt": {
-    "request_id": "9427c069-6c91-4388-bdda-c79bd1b17617",
+    "request_id": "16093b3e-d3a5-4575-8d29-27a82f5eaff0",
     "kind": "receipt",
     "doc_id": "TX-E",
     "note": "开箱通电时发现两台显示器无法正常点亮，现场拒收并留存检测记录。",
@@ -27,7 +27,7 @@
       "context": "课程情景到货通知"
     },
     "revision": 1,
-    "ts": 1795947392.308718,
+    "ts": 1798264749.670076,
     "before": "待到货 4",
     "after": "D+8 合格 2、拒收 2、待到货 0"
   },
@@ -35,7 +35,7 @@
     "id": "YC-005-0001",
     "case_id": "LAB-005",
     "source_revision": 1,
-    "source_request_id": "9427c069-6c91-4388-bdda-c79bd1b17617",
+    "source_request_id": "16093b3e-d3a5-4575-8d29-27a82f5eaff0",
     "doc_id": "TX-E",
     "sku": "E2425H",
     "vendor": null,
@@ -57,8 +57,8 @@
       "unit": "台"
     },
     "project_start": "2026-11-21",
-    "created_at": 1795947392.308718,
-    "updated_at": 1795947403.9651132,
+    "created_at": 1798264749.670076,
+    "updated_at": 1798264750.5314329,
     "status": "closed",
     "assignee": "设备科采购岗",
     "version": 3,
@@ -68,16 +68,16 @@
         "action": "claim",
         "actor": "设备科采购岗",
         "note": "",
-        "request_id": "0c02b19a-97b7-4ada-94e6-3c0c3fa68ecf",
-        "ts": 1795947402.645772,
+        "request_id": "56e6a71d-e32b-4775-8307-7801343cb06f",
+        "ts": 1798264750.3340642,
         "version": 1
       },
       {
         "action": "progress",
         "actor": "设备科采购岗",
         "note": "已将故障清单交调出库，登记退回单 TH-1129-02。",
-        "request_id": "d1af95e3-6dfa-4068-bfdd-e0bacdf20982",
-        "ts": 1795947403.7674901,
+        "request_id": "e9fd1867-fa06-44f9-85d0-71960035f042",
+        "ts": 1798264750.464473,
         "version": 2
       },
       {
@@ -85,8 +85,8 @@
         "action": "close",
         "actor": "设备科采购岗",
         "note": "调出库已签认两台退回清单。采购岗归档退回单 TH-1129-02，后续补调另立单据。",
-        "ts": 1795947403.9651132,
-        "request_id": "c9ddb953-663b-4c0c-aac8-3a7a0a30a9f4"
+        "ts": 1798264750.5314329,
+        "request_id": "81150810-1e5a-4f80-88c3-6610c0c0c70a"
       }
     ]
   },

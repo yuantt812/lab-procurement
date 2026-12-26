@@ -1,0 +1,26 @@
+vmType: "vz"
+os: "Linux"
+arch: "aarch64"
+images:
+- location: "https://cloud.debian.org/images/cloud/trixie/20261217-2695/debian-13-genericcloud-arm64-20261217-2695.qcow2"
+  arch: aarch64
+  digest: "sha512:d9edec26f04bb196caa6d49e351be5b2b1e34db01cfb954b4a70da605b4c64e2128b7520c8ca25e226da2c504ca56c35df186c3ee62368aa62b5a615c283135c"
+cpus: 3
+memory: "3GiB"
+disk: "20GiB"
+mounts: []
+containerd:
+  system: false
+  user: false
+ssh:
+  loadDotSSHPubKeys: false
+portForwards:
+- guestPort: 19380
+  hostIP: "127.0.0.1"
+  hostPort: 19380
+- guestPort: 19379
+  hostIP: "127.0.0.1"
+  hostPort: 19379
+- guestIP: "0.0.0.0"
+  ignore: true
+propagateProxyEnv: false

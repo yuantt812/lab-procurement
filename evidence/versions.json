@@ -15,11 +15,22 @@
     "GRANT USAGE ON *.* TO `lab_reader`@`127.0.0.1`",
     "GRANT SELECT ON `procurement_lab`.* TO `lab_reader`@`127.0.0.1`"
   ],
-  "model": "Qwen3-0.6B-Q8_0.gguf",
-  "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
-  "data_sha256": "b560b1ec78fda74f40a85fafa4ac95b057ab818b725908ea61bc9a6dbf34b179",
+  "ledger_rows": {
+    "LAB-001": 22,
+    "LAB-002": 22,
+    "LAB-003": 22,
+    "LAB-004": 22,
+    "LAB-005": 31
+  },
+  "model": "deepseek-flash",
+  "ragflow": "v1.1.0",
+  "embedding": "bge-small-zh-v1.5-f16.gguf",
+  "embedding_sha256": "ab9b81d9cd329c712eee379cf0068eabe6a5e2a01d0def61535eba9384085e2c",
   "seed_files_sha256": {
-    "joint-exam.csv": "28e10421439d06b6b3e6c562843ec660ab0c0a5151231d909d8fb11df7c86ae0",
-    "ledger.csv": "b560b1ec78fda74f40a85fafa4ac95b057ab818b725908ea61bc9a6dbf34b179"
+    "ledger.csv": "b560b1ec78fda74f40a85fafa4ac95b057ab818b725908ea61bc9a6dbf34b179",
+    "LAB-RULE-V1.md": "02725ca4c45b367b9366907601250543d9757d6367e147b99c2857b80d9ca12d",
+    "spec-snapshot.json": "91ee95e65ad5b0e1754277a26e03b07db4b062d3b56f88fb84719e6b2f5d0c7f",
+    "arrival-notices.csv": "e35d0f5ec4ba19ca3a5f38cb4635693fb39e13519178bd5be75a526d1e86ccd2",
+    "joint-exam.csv": "28e10421439d06b6b3e6c562843ec660ab0c0a5151231d909d8fb11df7c86ae0"
   }
 }

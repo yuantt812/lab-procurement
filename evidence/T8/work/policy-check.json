@@ -1,0 +1,32 @@
+{
+  "edition": "V1",
+  "provider": "ragflow",
+  "solver_policy": "V1",
+  "accepted": false,
+  "missing": [],
+  "conflicts": [
+    "R04 条款与已复核的 V1 制度不一致"
+  ],
+  "clauses": {
+    "R01": {
+      "ref": "d886743a78da4f4db37db7ab857e71c7/e398f90a4ddd1a91#R01",
+      "sha256": "a8d64ee602379e759122775a69e54c438339eae07df94e86bed6b52c2d666514"
+    },
+    "R02": {
+      "ref": "d886743a78da4f4db37db7ab857e71c7/e398f90a4ddd1a91#R02",
+      "sha256": "755b8b76ef98f70ca3c21b9c410e78ea0c126e8f552310b5a8cdb4a489a7d0ae"
+    },
+    "R03": {
+      "ref": "d886743a78da4f4db37db7ab857e71c7/e398f90a4ddd1a91#R03",
+      "sha256": "3ec75f2dfcbef19fe1bf2e8b6b5dc917d1b0599ab57eccb27977d01d1138332d"
+    },
+    "R04": {
+      "ref": "d886743a78da4f4db37db7ab857e71c7/e398f90a4ddd1a91#R04",
+      "sha256": "c8527f6854ef24529d9986ec47addbd01bc214a342c9d66493ddf4581ac3b901"
+    },
+    "R05": {
+      "ref": "d886743a78da4f4db37db7ab857e71c7/e398f90a4ddd1a91#R05",
+      "sha256": "4595df8035453b2395b06e62b71fd390c1afa4401abcdadd24f4d610992c84c6"
+    }
+  }
+}

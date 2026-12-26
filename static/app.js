@@ -238,6 +238,7 @@ async function boot() {
     tavily: "Tavily",
     rules: "规则路由",
     model: "模型路由",
+    deepseek: "DeepSeek 官方模型",
   };
   $("providers").textContent = [
     config.DB_PROVIDER,

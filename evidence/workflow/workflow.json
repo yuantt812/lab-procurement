@@ -1,14 +1,14 @@
 {
   "case": "LAB-005",
   "providers": {
-    "ROUTER_PROVIDER": "model",
-    "DB_PROVIDER": "mysql",
-    "WEB_PROVIDER": "exa",
+    "ROUTER_PROVIDER": "rules",
+    "DB_PROVIDER": "portable",
+    "WEB_PROVIDER": "snapshot",
     "RULE_PROVIDER": "local"
   },
   "runs": [
     {
-      "run_id": "51d610cd-1ada-418b-8769-0d4b835c3446",
+      "run_id": "d7f56840-c890-4e19-bfd8-a7e925ca14ba",
       "case_id": "LAB-005",
       "revision": 0,
       "decision": "可按期交付",
@@ -17,12 +17,12 @@
       "balance": 22500,
       "served": 32,
       "demand": 32,
-      "thread_id": "1ddd6eac-f799-4d81-8858-a911d07b532d",
-      "finance_sha256": "7a104287df69c5a1d092bcb6c2d835fe9cc207068d15844eb47ca90fafc9168a",
+      "thread_id": "5ad692c7-ac4d-4732-8656-f53e7787a1bf",
+      "finance_sha256": "b734e602a96731bcf909cafa602ac27022ace3ff291a44baa838dcdcd6fe666a",
       "rooms": {}
     },
     {
-      "run_id": "34d55c7f-3441-41cb-b80f-9da2bef0af9e",
+      "run_id": "456548b9-a6ac-4224-8473-08fc0208a550",
       "case_id": "LAB-005",
       "revision": 1,
       "decision": "工期缺口",
@@ -31,8 +31,8 @@
       "balance": 607600,
       "served": 25,
       "demand": 32,
-      "thread_id": "1ddd6eac-f799-4d81-8858-a911d07b532d",
-      "finance_sha256": "2fa4fc08833b46f3c40d079dd15d7da77b46fb60d357dd2c6e311104440a8b5a",
+      "thread_id": "5ad692c7-ac4d-4732-8656-f53e7787a1bf",
+      "finance_sha256": "0d7987a608ab929fdbbd009d0217b0d495a908e2c1bdbde7e581692ba6a85b79",
       "rooms": {
         "东楼考场": 7,
         "实训工坊": 8,
@@ -40,7 +40,7 @@
       },
       "comparison": {
         "before": {
-          "run_id": "51d610cd-1ada-418b-8769-0d4b835c3446",
+          "run_id": "d7f56840-c890-4e19-bfd8-a7e925ca14ba",
           "case_id": "LAB-005",
           "revision": 0,
           "decision": "可按期交付",
@@ -51,7 +51,7 @@
           "demand": 32
         },
         "after": {
-          "run_id": "34d55c7f-3441-41cb-b80f-9da2bef0af9e",
+          "run_id": "456548b9-a6ac-4224-8473-08fc0208a550",
           "case_id": "LAB-005",
           "revision": 1,
           "decision": "工期缺口",
@@ -117,7 +117,7 @@
       }
     },
     {
-      "run_id": "70087931-db25-4316-baeb-2f05b2a7241f",
+      "run_id": "92bbb5c9-d4e6-4d53-ad42-ea21e15d4612",
       "case_id": "LAB-005",
       "revision": 2,
       "decision": "工期缺口",
@@ -126,8 +126,8 @@
       "balance": 344400,
       "served": 28,
       "demand": 32,
-      "thread_id": "1ddd6eac-f799-4d81-8858-a911d07b532d",
-      "finance_sha256": "5f0b8b585a28867629d4575133764ffcccfc6b5e7f9b02ba722f60f1fdf20226",
+      "thread_id": "5ad692c7-ac4d-4732-8656-f53e7787a1bf",
+      "finance_sha256": "148c1d7df61862abe9019e2f9a4846a0e667a57ec0e94a0424bb553057c70d11",
       "rooms": {
         "东楼考场": 10,
         "实训工坊": 8,
@@ -135,7 +135,7 @@
       },
       "comparison": {
         "before": {
-          "run_id": "34d55c7f-3441-41cb-b80f-9da2bef0af9e",
+          "run_id": "456548b9-a6ac-4224-8473-08fc0208a550",
           "case_id": "LAB-005",
           "revision": 1,
           "decision": "工期缺口",
@@ -146,7 +146,7 @@
           "demand": 32
         },
         "after": {
-          "run_id": "70087931-db25-4316-baeb-2f05b2a7241f",
+          "run_id": "92bbb5c9-d4e6-4d53-ad42-ea21e15d4612",
           "case_id": "LAB-005",
           "revision": 2,
           "decision": "工期缺口",
@@ -212,7 +212,7 @@
       }
     },
     {
-      "run_id": "6f8437d7-e0c1-4781-9030-76ee4e7e4bd9",
+      "run_id": "96146cc9-eed8-4c33-a54a-e721727c447c",
       "case_id": "LAB-005",
       "revision": 3,
       "decision": "工期缺口",
@@ -228,8 +228,8 @@
         "served": 23,
         "demand": 32
       },
-      "thread_id": "1ddd6eac-f799-4d81-8858-a911d07b532d",
-      "finance_sha256": "ff66a9d1ec50a30a478978bba239d6c4a1de5935cf4ac9ce804268b291d406cb",
+      "thread_id": "5ad692c7-ac4d-4732-8656-f53e7787a1bf",
+      "finance_sha256": "6a4c949c8b3a82423d466c748f4cc39993af44ee6455b526dfc448d195a0612c",
       "rooms": {
         "东楼考场": 10,
         "实训工坊": 8,
@@ -237,7 +237,7 @@
       },
       "comparison": {
         "before": {
-          "run_id": "70087931-db25-4316-baeb-2f05b2a7241f",
+          "run_id": "92bbb5c9-d4e6-4d53-ad42-ea21e15d4612",
           "case_id": "LAB-005",
           "revision": 2,
           "decision": "工期缺口",
@@ -248,7 +248,7 @@
           "demand": 32
         },
         "after": {
-          "run_id": "6f8437d7-e0c1-4781-9030-76ee4e7e4bd9",
+          "run_id": "96146cc9-eed8-4c33-a54a-e721727c447c",
           "case_id": "LAB-005",
           "revision": 3,
           "decision": "工期缺口",
@@ -323,18 +323,18 @@
   ],
   "changes": [
     {
-      "request_id": "327fbfa0-2807-47e3-990a-bbaf20c85a0f",
+      "request_id": "a745da7f-8255-40ea-95cd-80a2da73b3f3",
       "kind": "quote_day",
       "doc_id": "QH-P",
       "note": "启衡来函确认车辆延至第四天到校，错过东楼第三天班次。",
       "value": 4,
       "revision": 1,
-      "ts": 1795947403.2018719,
+      "ts": 1798264743.818055,
       "before": "D+2",
       "after": "D+4"
     },
     {
-      "request_id": "710f13b8-1e45-4f02-b49d-bd249246c598",
+      "request_id": "4d97b603-ef81-4e2f-b67b-8a0daa6174ef",
       "kind": "receipt",
       "doc_id": "TX-P",
       "note": "在途显示器提前到校，四台实收，其中一台因面板损坏拒收。",
@@ -356,18 +356,18 @@
         "context": "课程情景到货通知"
       },
       "revision": 2,
-      "ts": 1795947407.084223,
+      "ts": 1798264744.2868,
       "before": "待到货 4",
       "after": "D+3 合格 3、拒收 1、待到货 0"
     },
     {
-      "request_id": "775be59d-265c-4d90-bbf6-a5890f3c1a87",
+      "request_id": "21c7540c-2e41-41fe-ab53-92cd4545b31d",
       "kind": "budget",
       "doc_id": "REQ-EXAM",
       "note": "本轮财务只批付七千元，请核对可保留的工位。",
       "value": 700000,
       "revision": 3,
-      "ts": 1795947413.7224991,
+      "ts": 1798264744.767916,
       "before": "14,200.00 元",
       "after": "7,000.00 元"
     }

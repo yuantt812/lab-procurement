@@ -368,7 +368,7 @@
                       <h2>核验结论</h2>
                       <p id="runVersion">等待提交</p>
                     </div>
-                    <span data-icon="verify"></span>
+                    <span data-icon="verify" id="resultIcon"></span>
                   </div>
                   <div class="panel-body">
                     <div
@@ -377,6 +377,7 @@
                       id="resultMetrics"
                     ></div>
                     <p aria-live="polite" id="answer"></p>
+                    <p hidden id="sourcesUsed" aria-label="本次实际来源"></p>
                     <dl
                       aria-label="当前核验准备范围"
                       class="input-scope"

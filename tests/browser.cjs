@@ -7,6 +7,38 @@ const assert = require("node:assert/strict");
 const out = path.resolve(process.env.EVIDENCE_DIR || "var/retest/browser");
 const origin = process.env.APP_URL || "http://127.0.0.1:18765";
 const digest = (b) => crypto.createHash("sha256").update(b).digest("hex");
+async function verifyRules(contents, providers, events) {
+  const clauses = (await fs.readFile(path.join(__dirname, "../data/LAB-RULE-V1.md"), "utf8"))
+    .split(/\r?\n/).filter(line => /^R\d\d\s/.test(line));
+  assert.equal(clauses.length, 5);
+  const isRag = providers.RULE_PROVIDER === "ragflow";
+  assert.ok(isRag || providers.RULE_PROVIDER === "local");
+  const accepted = events.filter(e => e.event === "source_result" &&
+    e.operation === "retrieval" && e.source === providers.RULE_PROVIDER).at(-1);
+  const binding = events.find(e => e.event === "source_result" &&
+    e.operation === "list_assistants" && e.source === providers.RULE_PROVIDER);
+  assert.ok(binding?.bound && binding.seq < accepted?.seq);
+  if (isRag) {
+    for (const key of ["assistant_sha256", "dataset_sha256"]) {
+      assert.match(binding[key], /^[a-f0-9]{64}$/);
+      assert.equal(binding[key], accepted[key]);
+    }
+  }
+  assert.equal(accepted?.edition, "V1");
+  assert.deepEqual(accepted?.conflicts, []);
+  assert.deepEqual(accepted?.missing, []);
+  assert.ok(events.some(e => e.event === "file_write" && e.name === "policy-check.json"));
+  const lines = contents.split(/\r?\n/);
+  for (const clause of clauses) {
+    const code = clause.slice(0, 3);
+    const pattern = isRag ? new RegExp("^- [\\w.-]+/[\\w.-]+#" + code + "　")
+                          : new RegExp("^- LAB-RULE-V1/" + code + "　");
+    const matches = lines.filter(line => pattern.test(line));
+    assert.equal(matches.length, 1, "制度引用不匹配 " + code);
+    assert.ok(accepted.refs.includes(matches[0].slice(2).split("　")[0]));
+    assert.equal(matches[0].replace(pattern, "").replace(/\s/g, ""), clause.replace(/\s/g, ""));
+  }
+}
 const inputs = {
   T1: "只查厂家公开资料，列出 Dell P2425H 和 Dell E2425H 的原生视频输入，附出处，直接在页面回答。",
   T2: "仅查 LAB-001 台账，分别列出 Dell P2425H 和 Dell E2425H 的账面量、锁定量、可调拨量、在途数量和到货日。",
@@ -120,6 +152,45 @@ async function run(browser, id, question, marker) {
     const roles = events
       .filter((e) => e.event === "assistant_call")
       .map((e) => e.name);
+    const sourceText = await page.locator("#sourcesUsed").innerText();
+    if (roles.includes("rules") && result.providers.RULE_PROVIDER === "ragflow")
+      assert.match(sourceText, /RAGFlow/);
+    if (["T6", "T8"].includes(id)) {
+      assert.equal(await page.locator(".result-panel.needs-review").count(), 1);
+      assert.equal(await page.locator("#finance a").count(), 0);
+    }
+    if (process.env.REQUIRE_COURSE_SERVICES === "1") {
+      assert.deepEqual(result.providers, {
+        DB_PROVIDER: "mysql", WEB_PROVIDER: "tavily",
+        RULE_PROVIDER: "ragflow", ROUTER_PROVIDER: "deepseek",
+      });
+    }
+    if (result.providers.ROUTER_PROVIDER === "deepseek") {
+      const choices = events.filter(e => e.event === "model_choice");
+      assert.ok(choices.some(e => e.field === "category"));
+      assert.ok(choices.every(e => e.model === "deepseek-flash" && e.usage.total_tokens > 0));
+      if (roles.includes("web")) assert.ok(choices.some(e => e.field === "sku"));
+    }
+    if (roles.includes("ledger"))
+      assert.ok(events.some(e => e.event === "source_result" &&
+        e.source === result.providers.DB_PROVIDER && e.rows > 0));
+    if (roles.includes("web") && result.providers.WEB_PROVIDER === "tavily") {
+      const web = events.filter(e => e.event === "source_result" && e.source === "tavily");
+      const hit = web.find(e => e.operation === "cache_hit");
+      result.tavily = hit ? "cached" : "live";
+      if (hit) {
+        assert.match(sourceText, /Tavily 缓存/);
+        assert.notEqual(process.env.REQUIRE_FRESH_TAVILY, "1", "要求本次直接访问 Tavily");
+        assert.ok(hit.requests.some(r => r.operation === "search" && r.id));
+        assert.ok(hit.ts >= hit.captured_at && hit.ts - hit.captured_at < hit.ttl + 1);
+        assert.match(contents || result.answer, /复用 Tavily/);
+      } else {
+        assert.match(sourceText, /Tavily 联网/);
+        assert.ok(web.some(e => e.operation === "search" && e.request_id));
+      }
+    }
+    if (["T3", "T4", "T5"].includes(id) || marker)
+      await verifyRules(contents, result.providers, events);
     if (id === "T1") {
       assert.deepEqual([...new Set(roles)], ["web"]);
       assert.ok(roles.length <= 2);
@@ -143,7 +214,6 @@ async function run(browser, id, question, marker) {
         "7,062.00",
         "D+5",
         "D+11",
-        "LAB-RULE-V1/R01",
         "210-bmgh",
         "210-bnhs",
       ])
@@ -158,6 +228,34 @@ async function run(browser, id, question, marker) {
       assert.match(result.answer, /待核验/);
       assert.match(contents, /R01 制度原文/);
       assert.doesNotMatch(contents, /可按期交付/);
+      assert.ok(!events.some(e => e.event === "file_write" && e.name === "allocation.json"));
+    }
+    if (id === "T8") {
+      assert.equal(result.providers.RULE_PROVIDER, "ragflow");
+      assert.match(result.answer, /待核验.*R04/);
+      assert.doesNotMatch(contents, /可按期交付|12,082\.00|## 供应商分单/);
+      const hits = events.filter(e => e.event === "source_result" && e.operation === "retrieval");
+      assert.equal(hits.length, 2);
+      for (const hit of hits) {
+        assert.deepEqual(hit.clauses, ["R01", "R02", "R03", "R04", "R05"]);
+        assert.deepEqual(hit.missing, []);
+        assert.equal(hit.conflicts.length, 1);
+        assert.match(hit.conflicts[0], /^R04/);
+      }
+      assert.ok(!events.some(e => e.event === "file_write" && e.name === "allocation.json"));
+      await page.locator(".result-panel").screenshot({ path: path.join(dir, "result-panel.png") });
+    }
+    if (["T3", "T6", "T8"].includes(id)) {
+      const finance = await page.request.get(
+        `${origin}/api/sessions/${state.thread}/runs/${state.run}/finance.csv`,
+      );
+      result.finance_http = finance.status();
+      assert.equal(result.finance_http, id === "T3" ? 200 : 409);
+      if (id === "T3") {
+        const csv = await finance.body();
+        result.finance_sha256 = digest(csv);
+        await fs.writeFile(path.join(dir, "finance.csv"), csv);
+      }
     }
     if (marker) {
       assert.ok(contents.includes(marker));
@@ -177,6 +275,7 @@ async function run(browser, id, question, marker) {
       await page.reload();
       await page.locator('[data-nav="verify"]').click();
       await page.getByRole("link", { name: /下载/ }).waitFor();
+      assert.equal(await page.locator("#sourcesUsed").innerText(), sourceText);
       assert.equal(
         await page.locator("#assist").textContent(),
         String(result.assistants),
@@ -233,6 +332,8 @@ async function run(browser, id, question, marker) {
       assert.notEqual(pair[0].files[0].sha256, pair[1].files[0].sha256);
       results.push(...pair);
     }
+    // An explicit T8 run must target a separate knowledge base with a changed R04.
+    if (selected.includes("T8")) results.push(await run(browser, "T8", inputs.T3));
     if (!selected.length)
       await fs.writeFile(
         path.join(out, "browser-results.json"),

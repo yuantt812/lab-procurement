@@ -1,0 +1,17 @@
+{
+  "edition": "V2",
+  "provider": "ragflow",
+  "solver_policy": "V1",
+  "accepted": false,
+  "missing": [
+    "R01 制度原文",
+    "R02 制度原文",
+    "R03 制度原文",
+    "R04 制度原文",
+    "R05 制度原文"
+  ],
+  "conflicts": [
+    "当前核算器仅支持已复核的 V1 制度"
+  ],
+  "clauses": {}
+}

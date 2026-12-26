@@ -1,14 +1,14 @@
 {
   "case": "LAB-005",
   "providers": {
-    "ROUTER_PROVIDER": "model",
-    "DB_PROVIDER": "mysql",
-    "WEB_PROVIDER": "exa",
+    "ROUTER_PROVIDER": "rules",
+    "DB_PROVIDER": "portable",
+    "WEB_PROVIDER": "snapshot",
     "RULE_PROVIDER": "local"
   },
   "runs": [
     {
-      "run_id": "dae635e5-5d7d-460f-bdbc-d34a4b85c071",
+      "run_id": "e69862e7-2947-447d-81e5-716ddb103229",
       "case_id": "LAB-005",
       "revision": 0,
       "decision": "可按期交付",
@@ -17,12 +17,12 @@
       "balance": 22500,
       "served": 32,
       "demand": 32,
-      "thread_id": "2b934433-b560-41c6-aa42-587aaf0159b5",
-      "finance_sha256": "793d29ce5df979c0ccbe4a0de9af0aebe69e1be474786f24cad5338852ff0647",
+      "thread_id": "3fa969d2-52be-4f3d-96fe-87a47d4ba8df",
+      "finance_sha256": "135f78236b4c068134b48487c82db48284457150fd039811993f5b6f79c9a9e3",
       "rooms": {}
     },
     {
-      "run_id": "0f2dbda0-630d-4c67-97b2-b82f714e606c",
+      "run_id": "3c3b6ea3-6f19-4f52-baab-21a395de7c3f",
       "case_id": "LAB-005",
       "revision": 1,
       "decision": "超预算",
@@ -38,8 +38,8 @@
         "served": 31,
         "demand": 32
       },
-      "thread_id": "2b934433-b560-41c6-aa42-587aaf0159b5",
-      "finance_sha256": "ccc688791ef1dd68baf197d10d8b3ae9f4c6a643d122ddb37a273c1f95d35e6f",
+      "thread_id": "3fa969d2-52be-4f3d-96fe-87a47d4ba8df",
+      "finance_sha256": "35a7482224766f52cc8130329abbb535a73870b9879f73b5d4c9478f882e7e26",
       "rooms": {
         "东楼考场": 14,
         "实训工坊": 8,
@@ -47,7 +47,7 @@
       },
       "comparison": {
         "before": {
-          "run_id": "dae635e5-5d7d-460f-bdbc-d34a4b85c071",
+          "run_id": "e69862e7-2947-447d-81e5-716ddb103229",
           "case_id": "LAB-005",
           "revision": 0,
           "decision": "可按期交付",
@@ -58,7 +58,7 @@
           "demand": 32
         },
         "after": {
-          "run_id": "0f2dbda0-630d-4c67-97b2-b82f714e606c",
+          "run_id": "3c3b6ea3-6f19-4f52-baab-21a395de7c3f",
           "case_id": "LAB-005",
           "revision": 1,
           "decision": "超预算",
@@ -133,7 +133,7 @@
   ],
   "changes": [
     {
-      "request_id": "2969b341-a82e-4cd3-857a-a2b848305d6a",
+      "request_id": "17eed581-93d8-4a83-a64b-e731329b373f",
       "kind": "receipt",
       "doc_id": "TX-E",
       "note": "八日到校四台，通电验收发现两台失效，退回后由其他报价替补。",
@@ -155,7 +155,7 @@
         "context": "课程情景到货通知"
       },
       "revision": 1,
-      "ts": 1795947403.410472,
+      "ts": 1798264747.4075022,
       "before": "待到货 4",
       "after": "D+8 合格 2、拒收 2、待到货 0"
     }

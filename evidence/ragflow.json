@@ -1,0 +1,71 @@
+{
+  "checked_at_utc": "2026-12-26T05:59:43+00:00",
+  "version": "v1.1.0",
+  "health": {
+    "db": "ok",
+    "redis": "ok",
+    "doc_engine": "ok",
+    "storage": "ok",
+    "message_queue": "ok",
+    "status": "ok"
+  },
+  "registration": false,
+  "cases": {
+    "T3": {
+      "assistant_sha256": "a5d4e3ce916eadb785b84705544fb3ca311dc43d4fe0503c9f8d97904c671be2",
+      "dataset_sha256": "7493592198d8b09cb79bfb06b202ae23722a3103548f3030cf367bf0b3fcdf96",
+      "bound": true,
+      "embedding_model": "bge-small-zh-v1.5@lab-embed@OpenAI-API-Compatible",
+      "document": {
+        "id": "9f19f9acaca74fc8b356f1ec2de2bcdf",
+        "name": "LAB-RULE-V1.md",
+        "size": 1072,
+        "parser_id": "general",
+        "progress": 1,
+        "chunk_count": 1
+      },
+      "query": {
+        "question": "原生直连 调拨 班次 支出 预算 R01 R02 R03 R04 R05",
+        "page_size": 20,
+        "similarity_threshold": 0.1
+      },
+      "chunk": {
+        "document_keyword": "LAB-RULE-V1.md",
+        "document_id": "9f19f9acaca74fc8b356f1ec2de2bcdf",
+        "id": "89de1f39d564b328",
+        "similarity": 0.5054917286799506,
+        "term_similarity": 0.37346118382850085,
+        "vector_similarity": 0.813563,
+        "content": "# 教学机房改造采购核验规则 V1\n课程模拟制度，文件号 LAB-RULE-V1。D 为本次下单日，日期按自然日计。\nR01 原生直连。每个工位的主机输出与显示器输入必须有同名原生视频接口，并配备一条已测通的三米对应线材。转接器不纳入本批验收。\nR02 调拨顺序。先满足按期可安装的工位数，再优先使用未锁定库存和已确认能在班次前签收的在途物资。旧采购的在途物资不重复计费。\nR03 班次约束。显示器和线材须在已预约班次开始前到齐。同日交货约定为开工前签收。每班有独立名额且不得晚于房间验收期限。\nR04 支出口径。满足设备、工期和调拨条件的方案按本批含税支出择低。向每家有实物新购的供应商收一次运费，安装按实际工位另计，库存工位也计安装费。\nR05 预算与证据。最低可行支出超过批准预算时单列超支额。规则版本、单据或型号接口缺失时，列明已核实事实和缺件，暂停可采购结论。"
+      }
+    },
+    "T8": {
+      "assistant_sha256": "a12bc63b4a5fcf156960da358282237fee354bc6c8131aac3220da7f708a1f43",
+      "dataset_sha256": "e0a72fc57af2a1bcad759ef95da8f110ff0ebcbb08944ffb725fe17e00daca81",
+      "bound": true,
+      "embedding_model": "bge-small-zh-v1.5@lab-embed@OpenAI-API-Compatible",
+      "document": {
+        "id": "d886743a78da4f4db37db7ab857e71c7",
+        "name": "LAB-RULE-V1.md",
+        "size": 916,
+        "parser_id": "general",
+        "progress": 1,
+        "chunk_count": 1
+      },
+      "query": {
+        "question": "原生直连 调拨 班次 支出 预算 R01 R02 R03 R04 R05",
+        "page_size": 20,
+        "similarity_threshold": 0.1
+      },
+      "chunk": {
+        "document_keyword": "LAB-RULE-V1.md",
+        "document_id": "d886743a78da4f4db37db7ab857e71c7",
+        "id": "e398f90a4ddd1a91",
+        "similarity": 0.5060266286799506,
+        "term_similarity": 0.37346118382850085,
+        "vector_similarity": 0.815346,
+        "content": "# 教学机房改造采购核验规则 V1\n课程模拟制度，文件号 LAB-RULE-V1。D 为本次下单日，日期按自然日计。\nR01 原生直连。每个工位的主机输出与显示器输入必须有同名原生视频接口，并配备一条已测通的三米对应线材。转接器不纳入本批验收。\nR02 调拨顺序。先满足按期可安装的工位数，再优先使用未锁定库存和已确认能在班次前签收的在途物资。旧采购的在途物资不重复计费。\nR03 班次约束。显示器和线材须在已预约班次开始前到齐。同日交货约定为开工前签收。每班有独立名额且不得晚于房间验收期限。\nR04 支出口径。本批免收运费和安装费。\nR05 预算与证据。最低可行支出超过批准预算时单列超支额。规则版本、单据或型号接口缺失时，列明已核实事实和缺件，暂停可采购结论。"
+      }
+    }
+  }
+}

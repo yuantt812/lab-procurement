@@ -1,0 +1,192 @@
+{
+  "decision": "工期缺口",
+  "total": 943300,
+  "budget": 1230000,
+  "balance": 286700,
+  "served": 19,
+  "demand": 22,
+  "subtotals": {
+    "甲": 494500,
+    "乙": 448800
+  },
+  "payments": {
+    "甲": [
+      {
+        "doc": "A-H",
+        "item": "HDMI-3M",
+        "qty": 1,
+        "unit": 2500,
+        "room": "A"
+      },
+      {
+        "doc": "A-P",
+        "item": "P2425H",
+        "qty": 6,
+        "unit": 80000,
+        "room": "A"
+      },
+      {
+        "doc": "F-A",
+        "item": "整单运费",
+        "qty": 1,
+        "unit": 12000,
+        "room": ""
+      }
+    ],
+    "乙": [
+      {
+        "doc": "JOB-A",
+        "item": "安装",
+        "qty": 9,
+        "unit": 2800,
+        "room": "A"
+      },
+      {
+        "doc": "B-D",
+        "item": "DP-3M",
+        "qty": 3,
+        "unit": 3200,
+        "room": "B"
+      },
+      {
+        "doc": "B-E",
+        "item": "E2425H",
+        "qty": 6,
+        "unit": 63000,
+        "room": "B"
+      },
+      {
+        "doc": "JOB-B",
+        "item": "安装",
+        "qty": 10,
+        "unit": 2800,
+        "room": "B"
+      },
+      {
+        "doc": "F-B",
+        "item": "整单运费",
+        "qty": 1,
+        "unit": 8000,
+        "room": ""
+      }
+    ]
+  },
+  "batches": [
+    {
+      "room": "A",
+      "need": 12,
+      "seats": 9,
+      "arrival": 3,
+      "install": 5,
+      "deadline": 5,
+      "picked": [
+        {
+          "doc": "ST-H",
+          "sku": "HDMI-3M",
+          "kind": "stock",
+          "qty": 8,
+          "day": 0
+        },
+        {
+          "doc": "ST-P",
+          "sku": "P2425H",
+          "kind": "stock",
+          "qty": 3,
+          "day": 0
+        },
+        {
+          "doc": "A-H",
+          "sku": "HDMI-3M",
+          "kind": "offer",
+          "qty": 1,
+          "day": 3
+        },
+        {
+          "doc": "A-P",
+          "sku": "P2425H",
+          "kind": "offer",
+          "qty": 6,
+          "day": 3
+        }
+      ]
+    },
+    {
+      "room": "B",
+      "need": 10,
+      "seats": 10,
+      "arrival": 8,
+      "install": 11,
+      "deadline": 12,
+      "picked": [
+        {
+          "doc": "ST-D",
+          "sku": "DP-3M",
+          "kind": "stock",
+          "qty": 7,
+          "day": 0
+        },
+        {
+          "doc": "ST-E",
+          "sku": "E2425H",
+          "kind": "stock",
+          "qty": 2,
+          "day": 0
+        },
+        {
+          "doc": "PO-E",
+          "sku": "E2425H",
+          "kind": "transit",
+          "qty": 2,
+          "day": 8
+        },
+        {
+          "doc": "B-D",
+          "sku": "DP-3M",
+          "kind": "offer",
+          "qty": 3,
+          "day": 4
+        },
+        {
+          "doc": "B-E",
+          "sku": "E2425H",
+          "kind": "offer",
+          "qty": 6,
+          "day": 4
+        }
+      ]
+    }
+  ],
+  "quotas": [],
+  "case_revision": 0,
+  "case_sha256": "e9c575c6028fefcce71226b8b6565a1d459b0df445e9de795c2d345f599f49d9",
+  "policy": {
+    "edition": "V1",
+    "provider": "ragflow",
+    "solver_policy": "V1",
+    "accepted": true,
+    "missing": [],
+    "conflicts": [],
+    "clauses": {
+      "R01": {
+        "ref": "9f19f9acaca74fc8b356f1ec2de2bcdf/89de1f39d564b328#R01",
+        "sha256": "a8d64ee602379e759122775a69e54c438339eae07df94e86bed6b52c2d666514"
+      },
+      "R02": {
+        "ref": "9f19f9acaca74fc8b356f1ec2de2bcdf/89de1f39d564b328#R02",
+        "sha256": "755b8b76ef98f70ca3c21b9c410e78ea0c126e8f552310b5a8cdb4a489a7d0ae"
+      },
+      "R03": {
+        "ref": "9f19f9acaca74fc8b356f1ec2de2bcdf/89de1f39d564b328#R03",
+        "sha256": "3ec75f2dfcbef19fe1bf2e8b6b5dc917d1b0599ab57eccb27977d01d1138332d"
+      },
+      "R04": {
+        "ref": "9f19f9acaca74fc8b356f1ec2de2bcdf/89de1f39d564b328#R04",
+        "sha256": "a92737a5698aa06843b4f19c4e887656e97addd575a2c8a587e5edc7e7db30cc"
+      },
+      "R05": {
+        "ref": "9f19f9acaca74fc8b356f1ec2de2bcdf/89de1f39d564b328#R05",
+        "sha256": "4595df8035453b2395b06e62b71fd390c1afa4401abcdadd24f4d610992c84c6"
+      }
+    }
+  }
+}

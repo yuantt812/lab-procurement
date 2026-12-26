@@ -1,0 +1,28 @@
+{
+  "id": "T8",
+  "question": "核验 LAB-001，结合校内规则和厂家规格，给出采购分单、分批安装与预算结论，生成采购核验文件供下载。",
+  "thread_id": "d2ddfabf-5a2c-4e43-8bfb-8986980417be",
+  "run_id": "98eb13e2-1809-418c-afe2-3be1b44f43b8",
+  "seconds": 1.677,
+  "providers": {
+    "ROUTER_PROVIDER": "deepseek",
+    "DB_PROVIDER": "mysql",
+    "WEB_PROVIDER": "tavily",
+    "RULE_PROVIDER": "ragflow"
+  },
+  "state": "done",
+  "answer": "待核验。R04 条款与已复核的 V1 制度不一致。请复核制度后再核算。 已生成 LAB-001-采购核验.md。",
+  "assistants": 4,
+  "tools": 8,
+  "events": 53,
+  "files": [
+    {
+      "name": "LAB-001-采购核验.md",
+      "bytes": 2142,
+      "sha256": "b50cf70fb6f8920f505e65c12f870fc347b1383a750f761a247cfceb3bc01632"
+    }
+  ],
+  "tavily": "cached",
+  "finance_http": 409,
+  "passed": true
+}

@@ -4,14 +4,23 @@ import json
 import os
 import re
 import sqlite3
+import threading
+import time
+import urllib.error
 import urllib.request
+from contextlib import nullcontext
 from urllib.parse import urlparse
 
-from . import ledger, operations
+from . import catalog, ledger, operations, policy
 from .runtime import CURRENT, DATA, digest
 
 MODELS = {"P2425H": "210-bmgh", "E2425H": "210-bnhs"}
-CLAUSES = tuple(f"R{i:02d}" for i in range(1, 6))
+PRODUCT_URLS = {
+    "P2425H": "https://www.dell.com/en-us/shop/dell-pro-24-plus-monitor-p2425h/apd/210-bmgh/monitors-monitor-accessories",
+    "E2425H": "https://www.dell.com/en-us/shop/dell-24-monitor-e2425h/apd/210-bnhs/monitors-monitor-accessories",
+}
+CLAUSES = policy.CLAUSES
+_PUBLIC_BATCH = threading.Lock()
 
 
 def request_json(url, body=None, headers=None, mcp=False):
@@ -21,10 +30,16 @@ def request_json(url, body=None, headers=None, mcp=False):
         headers={
             "User-Agent": "procurement-course/1.0",
             "Content-Type": "application/json",
-            **(headers or {}),
         },
     )
-    with urllib.request.urlopen(request, timeout=15) as result:
+    for name, value in (headers or {}).items():
+        request.add_unredirected_header(name, value)
+    # Local model and knowledge base requests must stay on the loopback interface.
+    if urlparse(url).hostname in {"127.0.0.1", "localhost", "::1"}:
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    else:
+        opener = urllib.request.build_opener()
+    with opener.open(request, timeout=30) as result:
         raw = result.read(5_000_001)
     if len(raw) > 5_000_000:
         raise ValueError("响应超出读取上限")
@@ -71,21 +86,6 @@ def search_results(sku, provider):
         + ("HDMI VGA" if sku == "P2425H" else "VGA")
         + " site:dell.com"
     )
-    if provider == "tavily":
-        token = os.getenv("TAVILY_API_KEY")
-        if not token:
-            raise ValueError("缺少 Tavily 凭据")
-        answer = request_json(
-            "https://api.tavily.com/search",
-            {
-                "query": name,
-                "include_domains": ["dell.com"],
-                "max_results": 4,
-                "include_raw_content": "markdown",
-            },
-            {"Authorization": "Bearer " + token},
-        )
-        return [(r["url"], r.get("raw_content") or r.get("content", "")) for r in answer["results"]]
     if provider != "exa":
         raise ValueError("未知公开检索服务")
     answer = request_json(
@@ -108,47 +108,212 @@ def search_results(sku, provider):
     return docs
 
 
+def tavily(operation, parameters):
+    """One real provider request. Only a missing key selects official keyless access."""
+    key = os.getenv("TAVILY_API_KEY", "").strip()
+    headers = {"Authorization": "Bearer " + key} if key else {"X-Tavily-Access-Mode": "keyless"}
+    run = CURRENT.get(None)
+    try:
+        answer = request_json("https://api.tavily.com/" + operation, parameters, headers)
+    except urllib.error.HTTPError as exc:
+        if run and exc.code == 429:
+            retry = exc.headers.get("Retry-After", "")
+            delay = int(retry) if retry.isdigit() else 60
+            run.skills["_tavily_until"] = time.monotonic() + max(1, delay)
+            run.skills["_tavily_delay"] = delay
+            run.emit("rate_limited", source="tavily", retry_after=delay)
+        raise
+    if not isinstance(answer, dict) or not isinstance(answer.get("results"), list):
+        raise ValueError("Tavily 未返回结果列表")
+    items = [
+        (r["url"], r.get("raw_content") or "")
+        for r in answer["results"]
+        if isinstance(r, dict)
+        and isinstance(r.get("url"), str)
+        and isinstance(r.get("raw_content"), str)
+    ]
+    if run:
+        run.skills.setdefault("_tavily_requests", []).append(
+            {"operation": operation, "id": answer.get("request_id")}
+        )
+        run.emit(
+            "source_result",
+            source="tavily",
+            operation=operation,
+            request_id=answer.get("request_id"),
+            results=len(items),
+            access="key" if key else "keyless",
+            query=parameters.get("query"),
+            urls=parameters.get("urls", []),
+        )
+    return items
+
+
+def parse_spec(sku, url, body, method):
+    """Require a matching US part, a full model token and a bounded port list."""
+    loc = urlparse(url)
+    if loc.scheme != "https" or loc.netloc.lower() != "www.dell.com":
+        return None
+    if MODELS[sku] not in loc.path.lower().split("/"):
+        return None
+    title = body.lstrip().split("\n", 1)[0]
+    token = rf"(?<![A-Z0-9]){re.escape(sku)}(?![A-Z0-9])"
+    if not re.search(token, loc.path + " " + title, re.I):
+        return None
+    if any(model.upper() != sku for model in re.findall(r"\b[PE]24\d{2}[A-Z]+\b", title, re.I)):
+        return None
+    match = re.search(
+        r"(?im)^[ \t]*#{0,6}[ \t]*Ports[ \t]*\r?$([\s\S]{1,1600}?)"
+        r"^[ \t]*#{0,6}[ \t]*(?:Included )?Cables(?: Included)?[ \t]*\r?$",
+        body,
+    )
+    if match:
+        section = match[1]
+    elif method == "extract" and re.search(rf"\bDell part\s+{MODELS[sku]}\b", body, re.I):
+        # Tavily Extract sometimes removes headings. Dell lists numbered inputs
+        # between the stand adjustments and the first supplied power cable.
+        match = re.search(
+            r"(?im)^(?:Height, Tilt, Swivel, Pivot|Tilt)\s*$([\s\S]{1,1200}?)"
+            r"^[ \t*-]*1\s*x\s*Power (?:cord|cable)\b",
+            body,
+        )
+        if not match:
+            return None
+        section = match[1]
+    else:
+        return None
+    if re.search(r"(?m)^\s*(?:\.\.\.|…)\s*$", section):
+        return None
+    lines = [
+        line.strip(" \t-*")
+        for line in section.splitlines()
+        if not re.search(r"\b(?:cables?|adapters?|converters?)\b", line, re.I)
+    ]
+    patterns = {"HDMI": r"HDMI", "DP": r"(?:DP|DisplayPort)", "VGA": r"VGA"}
+    quotes = {}
+    for port, pattern in patterns.items():
+        for line in lines:
+            if re.match(rf"^(?:(?:One|\d+\s*x)\s+)?{pattern}\b", line, re.I):
+                quotes[port] = line.split(" (")[0][:88]
+                break
+    # The reviewed catalog is a guard against incomplete or changed tables.
+    # It must never supply a missing port, even in a partial provider response.
+    baseline = json.loads((ledger.ROOT / "data/spec-snapshot.json").read_text())[sku]
+    if not quotes or set(quotes) != set(baseline["ports"]):
+        return None
+    return {
+        "sku": sku,
+        "ports": list(quotes),
+        "url": loc._replace(query="", fragment="").geturl(),
+        "excerpt": " | ".join(quotes.values()),
+        "method": method,
+        "section_sha256": digest(section.encode("utf8")),
+    }
+
+
+def tavily_specs(sku):
+    """Batch both products, with optional, explicitly disclosed reuse of public data."""
+    run = CURRENT.get(None)
+    attempt = run.attempts.get("web", 1) if run else 1
+    key = ("tavily", attempt)
+    if run and key in run.skills:
+        return run.skills[key]
+    if run:
+        wait = run.skills.get("_tavily_until", 0) - time.monotonic()
+        if wait > 65:
+            raise ValueError("Tavily 限流，稍后再试")
+        if wait > 0:
+            time.sleep(wait + 0.2)
+    targets = [sku]
+    if run:
+        targets += [s for s in MODELS if s != sku and s not in run.skills.get("web", {})]
+    # Do not let simultaneous keyless sessions spend each other's second request
+    # (Extract). The lock protects only the network batch, never the cooldown.
+    ttl = min(86400, max(0, int(os.getenv("TAVILY_CACHE_SECONDS") or "0"))) if run else 0
+    lock = _PUBLIC_BATCH if ttl or not os.getenv("TAVILY_API_KEY", "").strip() else nullcontext()
+    with lock:
+        cache = DATA / "public" / "tavily-dell.json"
+        cached = None
+        if ttl:
+            baseline = json.loads((ledger.ROOT / "data/spec-snapshot.json").read_text())
+            cached = catalog.read(cache, ttl, MODELS, baseline)
+        if cached:
+            captured = cached["captured_at"]
+            run.emit(
+                "source_result",
+                source="tavily",
+                operation="cache_hit",
+                captured_at=captured,
+                requests=cached["requests"],
+                ttl=ttl,
+            )
+            found = {k: dict(v, cached_at=captured) for k, v in cached["products"].items()}
+        else:
+            if run:
+                run.skills["_tavily_requests"] = []
+            found = _tavily_batch(targets)
+            if ttl and set(found) == set(MODELS):
+                try:
+                    catalog.store(cache, found, run.skills["_tavily_requests"])
+                except OSError:
+                    run.emit("cache_write_error", source="tavily")
+    if run:
+        run.skills[key] = found
+    return found
+
+
+def _tavily_batch(targets):
+    pages = tavily(
+        "search",
+        {
+            "query": "Dell "
+            + " ".join(targets)
+            + " monitor Dell official DisplayPort HDMI VGA site:dell.com",
+            "include_domains": ["dell.com"],
+            "max_results": 6,
+            "include_raw_content": "markdown",
+        },
+    )
+    found = {}
+
+    def collect(pages, method):
+        for target in targets:
+            for url, body in pages:
+                record = parse_spec(target, url, body, method)
+                if record:
+                    found.setdefault(target, record)
+                    break
+
+    collect(pages, "search")
+    unresolved = [s for s in targets if s not in found]
+    if unresolved:
+        # This list contains only source URLs. All excerpts come from this request.
+        urls = [PRODUCT_URLS[s] for s in unresolved]
+        collect(tavily("extract", {"urls": urls, "format": "markdown"}), "extract")
+    return found
+
+
 def lookup(sku):
+    if sku not in MODELS:
+        raise ValueError("未登记的设备型号")
     provider = os.getenv("WEB_PROVIDER", "exa")
     if provider == "snapshot":
         item = json.loads((ledger.ROOT / "data/spec-snapshot.json").read_text())[sku]
         return {**item, "provider": "snapshot"}
-    for url, body in search_results(sku, provider):
-        loc = urlparse(url)
-        if loc.hostname != "www.dell.com" or MODELS[sku] not in loc.path.lower():
-            continue
-        identity = loc.path + " " + body.split("\n", 1)[0]
-        if not re.search(rf"(?<![A-Z0-9]){re.escape(sku)}(?![A-Z0-9])", identity, re.I):
-            continue
-        # Compare only the device's own Ports section, which excludes accessories and related models.
-        match = re.search(
-            r"(?im)^\s*#{0,5}\s*Ports\s*$([\s\S]{1,1400}?)^\s*#{0,5}\s*Cables\s*$", body
+    if provider == "tavily":
+        item = tavily_specs(sku).get(sku)
+    else:
+        item = next(
+            (
+                proof
+                for url, body in search_results(sku, provider)
+                if (proof := parse_spec(sku, url, body, "search"))
+            ),
+            None,
         )
-        if not match:
-            continue
-        section = match[1]
-        if re.search(r"(?m)^\s*(?:\.\.\.|…)\s*$", section):
-            continue
-        patterns = {"HDMI": r"\bHDMI\b", "DP": r"\b(?:DP|DisplayPort)\b", "VGA": r"\bVGA\b"}
-        ports = [key for key, p in patterns.items() if re.search(p, section, re.I)]
-        if not ports:
-            continue
-        snippets = [
-            next(
-                line.strip(" -")
-                for line in section.splitlines()
-                if re.search(patterns[p], line, re.I)
-            )
-            for p in ports
-        ]
-        return {
-            "sku": sku,
-            "ports": ports,
-            "url": url,
-            "excerpt": " | ".join(s.split(" (")[0] for s in snippets),
-            "provider": provider,
-        }
-    raise ValueError(f"{sku} 未检得完整型号对应的厂家接口表")
+    if not item:
+        raise ValueError(f"{sku} 未取得与登记货号和接口清单一致的厂家证据")
+    return {**item, "provider": provider}
 
 
 def rag(path, body=None):
@@ -156,24 +321,37 @@ def rag(path, body=None):
     key = os.getenv("RAGFLOW_API_KEY")
     if not base or not key:
         raise ValueError("RAGFlow 地址或凭据缺失")
+    if base.endswith("/api/v1"):
+        base = base[:-7]
     answer = request_json(base + "/api/v1/" + path, body, {"Authorization": "Bearer " + key})
-    if answer.get("code") != 0:
+    if not isinstance(answer, dict) or answer.get("code") != 0 or "data" not in answer:
         raise ValueError("RAGFlow 返回业务错误")
     return answer["data"]
 
 
 def assistants(edition):
-    if os.getenv("RULE_PROVIDER", "local") == "local":
+    provider = os.getenv("RULE_PROVIDER", "local")
+    if provider == "local":
         return [{"id": "local-rules", "edition": "V1"}] if edition == "V1" else []
-    chat, dataset = os.environ["RAGFLOW_CHAT_ID"], os.environ["RAGFLOW_DATASET_ID"]
+    if provider != "ragflow":
+        raise ValueError("未知制度检索服务")
+    chat = os.getenv("RAGFLOW_CHAT_ID", "")
+    dataset = os.getenv("RAGFLOW_DATASET_ID", "")
+    if not chat or not dataset:
+        raise ValueError("缺少 RAGFlow 助手或数据集编号")
     import urllib.parse
 
     data = rag("chats?" + urllib.parse.urlencode({"id": chat, "page_size": 100}))
-    items = data if isinstance(data, list) else data.get("chats", [])
+    items = data.get("chats", []) if isinstance(data, dict) else data
+    if not isinstance(items, list):
+        raise ValueError("RAGFlow 助手列表格式异常")
     return [
         dict(id=chat, edition=edition, dataset=dataset)
         for row in items
-        if row["id"] == chat and dataset in row.get("dataset_ids", row.get("kb_ids", []))
+        if isinstance(row, dict)
+        and row.get("id") == chat
+        and isinstance(ids := row.get("dataset_ids", row.get("kb_ids")), list)
+        and dataset in ids
     ]
 
 
@@ -188,14 +366,30 @@ def init_rules():
         )
 
 
+def remember_clause(result, code, item):
+    previous = result.get(code)
+    if not previous:
+        result[code] = item
+    elif policy.fingerprint(previous["text"]) != policy.fingerprint(item["text"]):
+        # Never let the order of two conflicting hits decide the policy.
+        previous["conflict"] = True
+        previous["conflicting_ref"] = item["ref"]
+        previous["conflicting_text"] = item["text"]
+
+
 def retrieve(assistant, edition):
-    if assistant["id"] == "local-rules":
+    if assistant.get("edition") != edition:
+        raise ValueError("助手与本次申请的制度版本不符")
+    result = {}
+    if assistant["id"] == "local-rules" and os.getenv("RULE_PROVIDER", "local") == "local":
         with sqlite3.connect((DATA / "rules.sqlite").as_uri() + "?mode=ro", uri=True) as db:
             rows = db.execute(
                 "SELECT code,body FROM clauses WHERE clauses MATCH ? AND edition=? ORDER BY code",
                 (" OR ".join(CLAUSES), edition),
             ).fetchall()
-        return {key: {"text": line, "ref": f"LAB-RULE-{edition}/{key}"} for key, line in rows}
+        for key, line in rows:
+            remember_clause(result, key, {"text": line, "ref": f"LAB-RULE-{edition}/{key}"})
+        return result
     data = rag(
         "retrieval",
         {
@@ -205,17 +399,38 @@ def retrieve(assistant, edition):
             "similarity_threshold": 0.1,
         },
     )
-    result = {}
-    for chunk in data.get("chunks", []):
-        if (
-            chunk.get("document_keyword", chunk.get("document_name", "")).split(".")[0]
-            != f"LAB-RULE-{edition}"
-        ):
+    if not isinstance(data, dict) or not isinstance(data.get("chunks"), list):
+        raise ValueError("RAGFlow 检索结果格式异常")
+    for chunk in data["chunks"]:
+        if not isinstance(chunk, dict):
+            continue
+        document = chunk.get("document_keyword") or chunk.get("document_name")
+        if document != f"LAB-RULE-{edition}.md":
+            continue
+        dataset = chunk.get("dataset_id") or chunk.get("kb_id")
+        if dataset and dataset != assistant["dataset"]:
+            continue
+        doc_id, chunk_id = chunk.get("document_id"), chunk.get("id")
+        if not all(isinstance(v, str) and re.fullmatch(r"[\w.-]+", v) for v in (doc_id, chunk_id)):
             continue
         text = chunk.get("content", "")
-        for code, body in re.findall(r"(?s)\b(R0[1-5])\s+(.+?)(?=\s*R0[1-5]\s|$)", text):
-            result[code] = {
-                "text": code + " " + body.strip(),
-                "ref": f"{chunk.get('document_id')}/{chunk['id']}#{code}",
-            }
-    return result
+        if not isinstance(text, str):
+            continue
+        scores = {
+            k: chunk[k]
+            for k in ("similarity", "term_similarity", "vector_similarity")
+            if type(chunk.get(k)) in (float, int) and -1 <= chunk[k] <= 1
+        }
+        for code, body in re.findall(r"(?s)\b(R\d\d)\s+(.+?)(?=\s*R\d\d\s|$)", text):
+            remember_clause(
+                result,
+                code,
+                {
+                    "text": code + " " + " ".join(body.split()),
+                    "document": document,
+                    "ref": f"{doc_id}/{chunk_id}#{code}",
+                    "chunk_sha256": digest(text.encode()),
+                    "scores": scores,
+                },
+            )
+    return dict(sorted(result.items()))
